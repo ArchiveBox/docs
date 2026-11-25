@@ -1,8 +1,6 @@
 # Archiving URLs from Google Sheets
 
-Save a spreadsheet and the pages linked inside it. Start with a running [ArchiveBox server](Quickstart) with Chrome installed.
-
-*Requires the development build with saved-document discovery in `parse_txt_urls`.*
+Save a spreadsheet and the pages linked inside it. Make sure you have a running [ArchiveBox server](Quickstart) with a Persona set up.
 
 ## 1. Put your links in a sheet
 
