@@ -278,6 +278,7 @@ abxpkg run rclone mount \
     --allow-other \
     --vfs-cache-mode=full \
     --vfs-links \
+    --use-server-modtime \
     --transfers=16 \
     --checkers=4
 ```
@@ -344,6 +345,7 @@ volumes:
             allow_other: 'true'
             vfs_cache_mode: full
             vfs_links: 'true'
+            use_server_modtime: 'true'  # Use upload times; avoid per-file metadata requests.
             # Match these to the numeric owner of ./data; 911:911 is the image default.
             uid: 911
             gid: 911
