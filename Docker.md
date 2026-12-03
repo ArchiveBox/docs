@@ -31,15 +31,16 @@ docker pull archivebox/archivebox:dev
 - [`docker-compose.yml`](https://github.com/ArchiveBox/ArchiveBox/blob/dev/docker-compose.yml)
 
 Published [Docker tags](https://hub.docker.com/r/archivebox/archivebox/tags):
-- `:dev` for unstable alpha builds (breaks often, only for developers and willing beta testers)
-- `:x.xrcN` and `:x.x.xrcN` for specific RC versions
+- `:dev` and `:dev-unstable` for nightly/hourly bleeding-edge builds (breaks often, only for developers and willing beta testers)
+- `:x.xrcN` and `:x.x.xrcN` for tagged pre-release alpha versions
 - `:sha-xxxxxxx` for builds of specific git commits (to test or pin specific PRs or commits)
+- `:latest` or `:main` for most recent stable release
 
 <br/>
 
 > [!IMPORTANT]
 > *Make sure Docker is **[installed](https://docs.docker.com/install/#supported-platforms)** and up-to-date before following any instructions below!*  ➡️  
-> Check both commands before continuing: `docker --version` and `docker compose version` (Compose v2 is required).
+> Check both commands before continuing: `docker --version` and `docker compose version` (Compose >= v2 is required).
 
 <br/>
 
