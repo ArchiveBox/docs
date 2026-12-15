@@ -101,7 +101,7 @@ If Changedetection and ArchiveBox share a trusted Docker network, use the intern
 
 For separate hosts, use the public HTTPS hostname and the following setup. These instructions assume a build with the JSON-envelope support described above.
 
-For our actual multi-hostname production layout, use the [redacted Cloudflare Tunnel example](Docker#cloudflare-tunnel-production-example), including certificate creation, DNS routing, and isolated JavaScript replay. The simpler single-hostname alternative follows below.
+For our actual multi-hostname production layout, use the [redacted Cloudflare Tunnel example](Production-Setup#cloudflared), including certificate creation, DNS routing, and isolated JavaScript replay. The simpler single-hostname alternative follows below.
 
 ### 1. Connect the public hostname
 

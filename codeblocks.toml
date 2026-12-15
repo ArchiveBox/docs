@@ -152,6 +152,16 @@ version = 2
 "25f5a83ce92e6b8d-2" = "transcript"
 "3ecf97d15d7e8ae9-1" = "illustration"
 
+# docs/Production-Setup.md
+"12817f2cfd0f6415-1" = "illustration"
+"f022b94b3d44d835-1" = "run"
+"5fa20b3b4cc3e0c4-1" = "illustration"
+"f6270d341bb9edfe-1" = "illustration"
+"86031b5d2698d539-1" = "illustration"
+"3023d21568deae68-1" = "illustration"
+"fdc602d90bb10e32-1" = "illustration"
+"36aebcb969cd4c42-1" = "illustration"
+
 # docs/Publishing-Your-Archive.md
 "714c2beb6eb0d159-1" = "illustration"
 "9cf635e7d35fd992-1" = "illustration"
@@ -257,6 +267,7 @@ version = 2
 "2b0a185cae36f67d-1" = "illustration"
 
 [scenarios]
+"f022b94b3d44d835-1" = "project"
 "dbbcf99c3829e104-1" = "docker"
 "39bc0d99ed165be2-1" = "system"
 "d5ae3240405670bb-1" = "collection"
@@ -337,6 +348,7 @@ version = 2
 "85f531841ec3e169-1" = "collection"
 
 [environments]
+"f022b94b3d44d835-1" = "ubuntu"
 "dbbcf99c3829e104-1" = "docker"
 "39bc0d99ed165be2-1" = "ubuntu"
 "d5ae3240405670bb-1" = "ubuntu"

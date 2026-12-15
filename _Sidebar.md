@@ -49,6 +49,7 @@
  - ↗️ [[Upgrading]]
  - [[Merging Collections]]
  - [[Troubleshooting]]
+ - [[Production Setup]]
 
 # More Info
 
