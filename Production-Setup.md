@@ -50,8 +50,8 @@ sudo chmod 700 ./etc/cloudflared
 sudo chmod 600 ./etc/cloudflared/cert.pem
 ```
 
-Save this as `docker-compose.yml`. The `argo` service creates the tunnel, routes the wildcard,
-and connects directly to `http://archivebox:5797`.
+Save this as `docker-compose.yml`. The `argo` service creates the tunnel,
+routes the wildcard, and connects directly to `http://archivebox:5797`.
 
 **For a private collection**, set `PERMISSIONS: private` and
 `PUBLIC_INDEX: "False"` before the first capture. Cloudflare Tunnel provides
@@ -78,8 +78,9 @@ services:
 
     argo:
         image: cloudflare/cloudflared
+        # An empty --output keeps tunnel creation from treating the log format as an export format.
         command: >-
-            tunnel --no-autoupdate --loglevel info --retries 15 --protocol http2
+            tunnel --output= --no-autoupdate --loglevel info --retries 15 --protocol http2
             --overwrite-dns --hostname *.example.org --url http://archivebox:5797
             --name archivebox.example.org
         volumes:
