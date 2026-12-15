@@ -4,13 +4,18 @@
 
 ## docker-compose
 
-On your Linux Docker host, download the file and replace `example.org` with
-a dedicated domain in your Cloudflare account. Starting the tunnel replaces
-any existing wildcard DNS record for that domain.
+Create a deployment directory on your Linux Docker host.
 
 ```bash
 mkdir -p ~/archivebox-cloudflare/etc/cloudflared
 cd ~/archivebox-cloudflare
+```
+
+Download the file and replace `example.org` with a dedicated domain in your
+Cloudflare account. Starting the tunnel replaces any existing wildcard DNS
+record for that domain.
+
+```bash
 curl -fsSL https://raw.githubusercontent.com/ArchiveBox/docker-archivebox/main/production/docker-compose.yml -o docker-compose.yml
 ```
 
@@ -120,6 +125,43 @@ in the same Compose file. These related projects have their own deployments.
 | [ArchiveBox Live](https://github.com/ArchiveBox/ArchiveBox/tree/dev/bin/live) | Let visitors try ArchiveBox in a virtual machine in their browser. Each visitor gets a separate collection. |
 | [Gatus](https://github.com/ArchiveBox/docker-archivebox/tree/main/status) | Monitor availability and response times for the web UI, admin, API, and other public services. |
 
+For automatic updates on Linux, install the [systemd service and timer](https://github.com/ArchiveBox/docker-archivebox/tree/main/systemd)
+from a [docker-archivebox checkout](https://github.com/ArchiveBox/docker-archivebox). Before installing, set `WorkingDirectory` in `systemd/archivebox-dev-image.service`
+to the absolute path containing your Compose file. The timer checks the
+configured ArchiveBox image every two minutes. The example tracks `dev`.
+It recreates only the ArchiveBox container when the image changes, waits for
+its health check, and prunes dangling ArchiveBox images.
+
+```bash
+sudo install -m 644 systemd/archivebox-dev-image.{service,timer} /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl enable --now archivebox-dev-image.timer
+```
+
+On hosts with limited disk space, the optional [disk guard](https://github.com/ArchiveBox/docker-archivebox/blob/main/bin/archivebox-disk-guard)
+checks free space every five seconds. Below 2 GiB it pauses updates and stops
+ArchiveBox, including the web UI. At 2.1 GiB it resumes the container it stopped.
+It preserves the collection and the container’s restart policy.
+
+Set `DEPLOYMENT_DIR` in `/etc/default/archivebox-disk-guard` to the same absolute
+path as `WorkingDirectory`. Both default to `/opt/archivebox`. The guard checks
+`/`, `/var/lib/docker`, the collection’s `data` directory, and `/var/lib/containerd`
+when present. Set `DISK_PATHS` to a space-separated list to override these paths.
+Run the following from the same checkout.
+
+```bash
+sudo install -m 755 bin/archivebox-disk-guard /usr/local/sbin/archivebox-disk-guard
+sudo install -m 644 systemd/archivebox-disk-guard.{service,timer} /etc/systemd/system/
+sudo mkdir -p /etc/systemd/system/archivebox-dev-image.service.d
+sudo install -m 644 systemd/archivebox-dev-image-disk-guard.conf /etc/systemd/system/archivebox-dev-image.service.d/disk-guard.conf
+sudo systemctl daemon-reload
+sudo systemctl enable --now archivebox-disk-guard.timer
+sudo systemctl start archivebox-disk-guard.service
+```
+
+Check update and pause events with
+`journalctl -u archivebox-dev-image.service -u archivebox-disk-guard.service`.
+
 ## Domain and DNS
 
 | Hostname | Purpose |
@@ -136,13 +178,31 @@ and follow the setup wizard’s DNS and TLS checks.
 
 ## rclone
 
-For remote storage, [install the rclone Docker volume plugin](Setting-Up-Storage#option-b-running-rclone-with-the-docker-storage-plugin)
+Mount only `/data/archive` remotely. Keep SQLite, browser profiles, logs,
+and the Sonic index on local storage. For S3, B2, or R2,
+[install the rclone Docker volume plugin](Setting-Up-Storage#option-b-running-rclone-with-the-docker-storage-plugin)
 and configure your remote before the first start. Uncomment `- archive:/data/archive`
 and the bottom `volumes` block in `docker-compose.yml`. Set `remote` to your
 archive path and match `uid` and `gid` to the owner of `./data`.
 
-For an existing collection, [move and verify the captures](Setting-Up-Storage#rclone)
-before enabling the volume. Mounting it hides the local contents of `./data/archive`.
+For an existing collection, stop writers and [copy and verify the captures](Setting-Up-Storage#rclone)
+before enabling the volume. Use `--links` with `rclone copy` and `rclone check`,
+and `vfs_links` on the mount to preserve snapshot symlinks. Keep the original
+files until capture and replay work after a restart. Mounting the volume hides
+the local contents of `./data/archive`.
+
+If you already [mount storage on the host](Setting-Up-Storage#option-a-running-rclone-on-a-bare-metal-host),
+bind the mounted directory to `/data/archive` instead. Start ArchiveBox only
+after the mount is ready. For a systemd-managed rclone mount, use `Type=notify`
+and install the [readiness drop-in](https://github.com/ArchiveBox/docker-archivebox/blob/main/systemd/rclone-mount-readiness.conf)
+under `/etc/systemd/system/YOUR-MOUNT.service.d/readiness.conf`. Run
+`sudo systemctl daemon-reload` so large VFS caches can finish loading before
+the mount reports ready. If the mount fails, stop ArchiveBox, restore and
+verify the mount, then recreate the container.
+
+Update rclone separately from ArchiveBox. Before a [Docker plugin upgrade](https://docs.docker.com/reference/cli/docker/plugin/upgrade/),
+stop writers, let pending uploads finish, and stop all containers using the
+volume. Preserve the rclone configuration and VFS cache.
 
 For large S3 or Backblaze B2 mounts, [ArchiveBox’s patched rclone](https://github.com/ArchiveBox/rclone#readme)
 can look up a snapshot without listing every sibling directory.
