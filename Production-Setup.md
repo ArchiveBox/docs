@@ -209,12 +209,28 @@ docker compose run --rm --no-deps argo tunnel --config /etc/cloudflared/config.y
 docker compose up -d
 docker compose ps
 docker compose logs --tail=50 argo
+docker compose exec -T archivebox sh -c 'ulimit -n'
 ```
+
+The last command should print `8192` with the example Compose file. Loading
+a grid of snapshots can open hundreds of files and sockets at once for
+thumbnails, SQLite, and remote storage.
 
 Open `https://admin.example.org/admin/` to complete setup and create your admin.
 Check `https://web.example.org`, sign in on the admin hostname, and open a saved
 capture. Confirm its raw HTML loads from a `snap-…` hostname with valid HTTPS.
 Unmatched hostnames should return a 404.
+
+If the grid or previews return HTTP 500, check `docker compose logs archivebox`
+for `[Errno 24] Too many open files`. If the limit is low, set `ulimits.nofile`
+on the `archivebox` service as shown above and run `docker compose up -d archivebox`.
+Recheck the limit and page through the grid while the thumbnails load.
+
+Outside Docker, use `archivebox server` with debug and reload disabled to
+run the Uvicorn worker. Set the file limit in the service that starts
+ArchiveBox. For example, a macOS `launchd` job can inherit a limit of just
+`256` even when your terminal allows more. Put `ulimit -Sn 8192` in the
+job’s shell script before `exec archivebox server` and restart the job.
 
 ## Notifications and private access
 
