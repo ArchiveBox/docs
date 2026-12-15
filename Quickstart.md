@@ -68,6 +68,7 @@ docker run --ulimit nofile=8192:8192 -v $PWD:/data -it -p 5797:5797 archivebox/a
 docker compose up -d
 
 # or without Docker:
+ulimit -Sn 8192  # Allow concurrent previews, SQLite connections, and capture hooks.
 archivebox server
 
 # Open /admin/ on the hostname or IP used to reach ArchiveBox.
