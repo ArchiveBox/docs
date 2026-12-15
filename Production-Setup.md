@@ -122,7 +122,6 @@ in the same Compose file. These related projects have their own deployments.
 | --- | --- |
 | [ArchiveBox Hub](https://github.com/ArchiveBox/archivebox-hub#initial-setup) | Share services such as TLSNotary, favicons, AI inference, and Sonic across multiple ArchiveBox servers. Deploy Hub once for the fleet. |
 | [ArchiveBox Proxy](https://github.com/ArchiveBox/archivebox-proxy#installation) | Capture pages as you browse, cache downloads, and replay archived responses. Use the [Proxy Compose file](https://github.com/ArchiveBox/archivebox-proxy/blob/main/docker-compose.yml) for a server with recording enabled, or run the [Proxy plugin on Hub](https://github.com/ArchiveBox/abx-plugins/tree/main/abx_plugins/plugins/proxy/hub). |
-| [ArchiveBox Live](https://github.com/ArchiveBox/ArchiveBox/tree/dev/bin/live) | Let visitors try ArchiveBox in a virtual machine in their browser. Each visitor gets a separate collection. |
 | [Gatus](https://github.com/ArchiveBox/docker-archivebox/tree/main/status) | Monitor availability and response times for the web UI, admin, API, and other public services. |
 
 For automatic updates on Linux, install the [systemd service and timer](https://github.com/ArchiveBox/docker-archivebox/tree/main/systemd)
