@@ -61,8 +61,7 @@ You can uncomment sections within it to enable extra features, or run the basic 
 mkdir -p ~/archivebox/data && cd ~/archivebox
 
 # download the compose file into the directory
-curl -fsSL 'https://docker-compose.archivebox.io' > docker-compose.yml
-# (shortcut for getting https://raw.githubusercontent.com/ArchiveBox/ArchiveBox/dev/docker-compose.yml)
+curl -fsSL 'https://raw.githubusercontent.com/ArchiveBox/ArchiveBox/dev/docker-compose.yml' > docker-compose.yml
 
 # pull and start the current image
 # (the server initializes a new collection automatically)
@@ -185,7 +184,7 @@ Never enable on-demand TLS or request individual certificates for `snap-*` hostn
 
 ### Cloudflare Tunnel: production example
 
-See [Production Setup](Production-Setup) for the public demo’s Docker Compose, rclone, Cloudflare Tunnel, DNS, and isolated replay configuration.
+See [Production Setup](Production-Setup) to set up Docker Compose, rclone, Cloudflare Tunnel, DNS, and isolated snapshot replay.
 
 <br/>
 
@@ -205,7 +204,7 @@ Fetch and run the ArchiveBox Docker image. Starting the server creates the initi
 docker pull archivebox/archivebox:dev
 
 mkdir -p ~/archivebox/data && cd ~/archivebox/data
-docker run -d --name archivebox -v "$PWD:/data" -p 5797:5797 archivebox/archivebox:dev
+docker run -d --name archivebox --ulimit nofile=8192:8192 -v "$PWD:/data" -p 5797:5797 archivebox/archivebox:dev
 ```
 
 Then open `/admin/` on the hostname or IP used to reach ArchiveBox (local example: <http://admin.archivebox.localhost:5797/admin/>) to create the first admin. If `BASE_URL` is not configured yet, continue through the web setup wizard.
@@ -264,7 +263,7 @@ docker run -it -v /media/USB-DRIVE/archivebox/data:/data archivebox/archivebox:d
 
 Then to view your data, you can look in the folder on the host `/media/USB-DRIVE/archivebox/data`, or use the Web UI:
 ```bash
-docker run -it -v /media/USB-DRIVE/archivebox/data:/data -p 5797:5797 archivebox/archivebox:dev
+docker run -it --ulimit nofile=8192:8192 -v /media/USB-DRIVE/archivebox/data:/data -p 5797:5797 archivebox/archivebox:dev
 # then open http://web.archivebox.localhost:5797
 ```
 

@@ -62,7 +62,7 @@ Open `./archive` to view your archive data in the filesystem.
 You can also use the interactive Web UI to view/manage/add links to your archive:
 ```bash
 # with plain Docker:
-docker run -v $PWD:/data -it -p 5797:5797 archivebox/archivebox:dev
+docker run --ulimit nofile=8192:8192 -v $PWD:/data -it -p 5797:5797 archivebox/archivebox:dev
 
 # with Docker Compose:
 docker compose up -d
