@@ -188,7 +188,9 @@ volumes:
 
 ArchiveBox stores snapshot content under `data/archive/users/<user>/snapshots/<date>/<domain>/<uuid>/` and keeps backwards-compatible `data/archive/<timestamp>` symlinks. Object-storage mounts must enable Rclone's VFS symlink translation so both parts of this layout work.
 
-Use an [official Rclone build](https://rclone.org/install/) (v1.69 or newer) with `mount` support. On Linux x86-64:
+For large S3 or Backblaze B2 archives, [ArchiveBox’s patched rclone](https://github.com/ArchiveBox/rclone#readme) can look up a snapshot without listing every sibling directory.
+
+To install an [official Rclone build](https://rclone.org/install/) (v1.69 or newer) with `mount` support on Linux x86-64:
 
 ```bash
 (

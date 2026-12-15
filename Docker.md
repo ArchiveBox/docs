@@ -185,8 +185,8 @@ Never enable on-demand TLS or request individual certificates for `snap-*` hostn
 
 ### Cloudflare Tunnel: production example
 
-This is a redacted example of the running ArchiveBox deployment inspected on
-2026-10-09. Domain names, tunnel identifiers, host paths, and credentials are
+This is a redacted example of the running ArchiveBox deployment.
+Domain names, tunnel identifiers, host paths, and credentials are
 replaced or omitted. It uses a locally managed named tunnel, a `cloudflared`
 sidecar named `argo`, and ArchiveBox on their shared Compose network:
 
@@ -205,6 +205,8 @@ omits unrelated services, deployment overrides, and legacy CSRF settings. The
 production database stays local; its separately mounted archive storage is shown
 as an optional volume. The example mounts tunnel configuration read-only and
 installs only the tunnel's JSON credential with restricted permissions.
+
+For large S3 or Backblaze B2 mounts at `/data/archive`, [ArchiveBox’s patched rclone](https://github.com/ArchiveBox/rclone#readme) can look up a snapshot without listing every sibling directory.
 
 #### 1. Choose the domain and create the configuration
 
