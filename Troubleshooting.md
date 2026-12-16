@@ -156,6 +156,8 @@ archivebox shell                # access the Python API / Django management shel
 sqlite3 index.sqlite3           # access the SQLite3 SQL database shell
 ```
 
+If SQLite reports `no such function: archivebox_reversed_domain` during `VACUUM`, use `archivebox manage vacuum`. ArchiveBox registers the functions SQLite needs to rebuild generated columns. Stop the server and workers and back up the collection first. To keep the original and write a compact copy to a new file, run `archivebox manage vacuum --into compact.sqlite3`.
+
 Don't be scared by the volume of content here. Almost all of these issues linked below are duplicates or old resolved bugs, but they contain valuable context and troubleshooting steps if you're trying to figure out the cause of a problem with your setup.
 
 #### Filesystem doesn't support FSYNC (e.g. network mounts)

@@ -63,6 +63,8 @@ For [the ConfigSet upgrade](https://github.com/ArchiveBox/ArchiveBox/pull/2030),
 
 ![ArchiveBox scanning 2,930,092 Process rows during archivebox update --migrate-only](screenshots/upgrading/update-process.gif)
 
+SQLite reuses the space freed by the backfill. To shrink `index.sqlite3` on disk, stop the server and workers, back up the collection, and run `archivebox manage vacuum` from the data directory. With Docker Compose, run `docker compose run --rm archivebox manage vacuum` before restarting the services. Allow extra disk space for the temporary database and journal.
+
 There are three main areas on disk that ArchiveBox modifies during upgrades:
 - `index.sqlite3` contains the SQLite3 DB index that gets upgraded automatically by Django based on the changes in [`archivebox/core/models.py`](https://github.com/ArchiveBox/ArchiveBox/blob/dev/archivebox/core/models.py).
 - `archive/users/<user>/snapshots/<date>/<domain>/<uuid>/index.jsonl` stores per-Snapshot metadata alongside plugin-namespaced output. `archivebox update --migrate-only` may rewrite metadata, migrate older layouts, and remove obsolete timestamp projections after verified migration.

@@ -308,6 +308,8 @@ For more info about troubleshooting filesystem permissions, performance, or issu
 
 ## SQL Shell Usage
 
+To compact a SQLite collection, stop the server and workers, back up the collection, then run `archivebox manage vacuum` in the data directory. Use `archivebox manage vacuum --into compact.sqlite3` to write a separate copy. Both commands load ArchiveBox’s SQL functions for generated columns.
+
 Explore the SQLite3 DB a bit to see what's available using the SQLite3 shell:
 ```bash
 cd ~/archivebox/data
