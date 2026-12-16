@@ -131,6 +131,10 @@ archivebox update --index-only
 archivebox search 'some text to search'
 ```
 
+To fill in missing search indexes for a selection, use `archivebox search --reindex` or `archivebox list --reindex` with snapshot filters. For example, `archivebox search --reindex --search=meta django` selects snapshots by metadata.
+
+![ArchiveBox indexing a batch of 12 snapshots with Sonic](screenshots/upgrading/update-index-only.gif)
+
 Run the same commands as `docker compose run --rm archivebox ...` when using Docker Compose.
 
 *Fore more detailed instructions [see here](https://github.com/ArchiveBox/ArchiveBox/issues/956#issuecomment-1320587158)...*
