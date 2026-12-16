@@ -59,6 +59,10 @@ PostgreSQL can report blocks scanned while building an index. A `~` marks an est
 
 ![PostgreSQL scanning blocks and sorting rows during an index build](screenshots/upgrading/init-postgresql.gif)
 
+For [the ConfigSet upgrade](https://github.com/ArchiveBox/ArchiveBox/pull/2030), run `archivebox update --migrate-only` without snapshot filters. The `Process.env` bar counts all process rows scanned, including rows that already use a ConfigSet. The summary reports how many environments changed.
+
+![ArchiveBox scanning 2,930,092 Process rows during archivebox update --migrate-only](screenshots/upgrading/update-process.gif)
+
 There are three main areas on disk that ArchiveBox modifies during upgrades:
 - `index.sqlite3` contains the SQLite3 DB index that gets upgraded automatically by Django based on the changes in [`archivebox/core/models.py`](https://github.com/ArchiveBox/ArchiveBox/blob/dev/archivebox/core/models.py).
 - `archive/users/<user>/snapshots/<date>/<domain>/<uuid>/index.jsonl` stores per-Snapshot metadata alongside plugin-namespaced output. `archivebox update --migrate-only` may rewrite metadata, migrate older layouts, and remove obsolete timestamp projections after verified migration.
