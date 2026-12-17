@@ -285,6 +285,7 @@ rclone mount \
     archivebox-s3:data/archive/ \
     /opt/archivebox/data/archive/ \
     --allow-other \
+    --dir-cache-time=10m \
     --vfs-cache-mode=full \
     --vfs-links \
     --use-server-modtime \
@@ -352,6 +353,7 @@ volumes:
         driver_opts:
             remote: 'archivebox-s3:data/archive'
             allow_other: 'true'
+            dir_cache_time: 10m
             vfs_cache_mode: full
             vfs_links: 'true'
             use_server_modtime: 'true'  # Use upload times; avoid per-file metadata requests.

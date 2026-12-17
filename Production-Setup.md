@@ -114,7 +114,7 @@ services:
 #         driver_opts:
 #             remote: "archivebox-s3:data/archive"
 #             allow_other: "true"
-#             dir_cache_time: 1h
+#             dir_cache_time: 10m
 #             vfs_cache_mode: full
 #             # Leave space for SQLite and Docker when the cache shares their disk.
 #             vfs_cache_max_size: 32G
@@ -168,8 +168,10 @@ Use the same `BASE_URL`, `SECRET_KEY`, permissions, and capture defaults on
 every server. Each machine has its own configuration in the database.
 Changes to one machine do not automatically update the others. With separate
 rclone mounts, give each host its own cache. Set `vfs_write_back: 0s` to start
-uploads when files close. A short `dir_cache_time` such as `20s` limits how
-long peers cache stale directory listings.
+uploads when files close. Use `dir_cache_time: 10m` (`--dir-cache-time=10m`
+on a host mount) so capture and indexing tools can reuse directory listings
+without repeated requests to the bucket. Other hosts may see an older listing
+for up to ten minutes after a change.
 
 Route the public hostnames, including `snap-…`, through a load balancer
 that preserves the original `Host` header. For Cloudflare Tunnel, run a
