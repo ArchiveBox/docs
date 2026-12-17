@@ -139,6 +139,37 @@ Open `https://admin.example.org/admin/` to complete setup and create your admin.
 Check `https://web.example.org`, sign in on the admin hostname, and open a saved
 capture. Confirm its raw HTML loads from a `snap-…` hostname with valid HTTPS.
 
+ArchiveBox supports multiple servers for one collection. Each server runs
+the web UI, admin, REST API, and crawler. Servers run separate crawls in
+parallel. One server handles all URLs in a crawl while it owns that crawl.
+If it stops renewing its claim, another server can resume unfinished work.
+
+| Deployment | What to share |
+| --- | --- |
+| Two or more containers on one Docker host with SQLite | Mount the same local Docker volume at `/data` in every container. This shares `index.sqlite3`, `ArchiveBox.conf`, and captures. Keep SQLite on a local filesystem with working file locks. Never put it on NFS, SMB, or an object storage mount. |
+| Multiple hosts with PostgreSQL and Backblaze B2 or S3 | Give each server its own local `/data`. Set `ARCHIVEBOX_DATABASE_ENGINE=postgresql` and point `ARCHIVEBOX_DATABASE_HOST`, `ARCHIVEBOX_DATABASE_PORT`, `ARCHIVEBOX_DATABASE_NAME`, `ARCHIVEBOX_DATABASE_USER`, and `ARCHIVEBOX_DATABASE_PASSWORD` at the same database. Mount the same bucket prefix at `/data/archive` on each host using [rclone](#rclone). |
+
+Initialize or upgrade the collection on one server first. If moving from
+SQLite to PostgreSQL, migrate the existing data separately. Changing the
+database settings alone leaves the collection in SQLite.
+
+Run the same ArchiveBox version with [multi-server support](https://github.com/ArchiveBox/ArchiveBox/commit/8edac3a2431a23c59a55cca1bca239725d6beff3)
+on every server. Give each service a distinct, stable
+`ARCHIVEBOX_MACHINE_ID` such as `lime` or `lemon`, including for CLI commands
+run in that service. On SQLite, setting this on every container enables
+coordination between runners. Keep temporary directories local to each node.
+
+Use the same `BASE_URL`, `SECRET_KEY`, permissions, and capture defaults on
+every server. Each machine has its own configuration in the database.
+Changes to one machine do not automatically update the others. With separate
+rclone mounts, give each host its own cache and set `dir_cache_time: 1s` and
+`vfs_write_back: 0s` so new files become visible to peers promptly.
+
+Route the public hostnames, including `snap-…`, through a load balancer
+that preserves the original `Host` header. Verify that you can sign in through
+one server and open the admin on another. Submit two separate crawls and
+check that both servers can replay the results.
+
 To save links from chats, enable [ArchiveBox Chat Bot](#notifications-and-private-access)
 in the same Compose file. These related projects have their own deployments.
 
