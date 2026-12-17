@@ -161,6 +161,33 @@ sudo systemctl start archivebox-disk-guard.service
 Check update and pause events with
 `journalctl -u archivebox-dev-image.service -u archivebox-disk-guard.service`.
 
+If SQLite lives on compressed ZFS and switching folders is slow, check
+`cache_target_bytes` in `/proc/spl/kstat/zfs/dbufstats` on the host. On one
+server with a 3 GiB ARC limit and 128 KiB ZFS records, changing
+[`dbuf_cache_shift`](https://openzfs.github.io/openzfs-docs/man/v2.2/4/zfs.4.html#dbuf_cache_shift)
+from `5` to `3` let ZFS keep more decompressed blocks available for reuse.
+Across eight smart folders, median time to load the ArchiveResults for 50 rows
+fell from about 500 ms to 80–110 ms on repeat visits.
+
+This host-wide setting raises the dbuf target from 1/32 to 1/8 of the current
+ARC target, leaving less room for other cached data. It keeps the ARC limit
+unchanged. Record the original value and compare the same folders under
+similar capture load before keeping the change.
+
+```bash
+cat /sys/module/zfs/parameters/dbuf_cache_shift
+echo 3 | sudo tee /sys/module/zfs/parameters/dbuf_cache_shift
+```
+
+On Linux hosts where ZFS loads before `systemd-tmpfiles-setup.service`,
+add this line to `/etc/tmpfiles.d/archivebox-zfs.conf` to apply it at boot.
+
+```text
+w /sys/module/zfs/parameters/dbuf_cache_shift - - - - 3
+```
+
+To roll back, remove that line and repeat the `tee` command with the original value.
+
 ## Domain and DNS
 
 | Hostname | Purpose |
