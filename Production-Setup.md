@@ -42,7 +42,11 @@ services:
         stop_grace_period: 40s
         shm_size: 1gb
         ulimits:
-            nofile: 8192  # concurrent replay files, SQLite connections, and capture hooks
+            nofile:
+                soft: 8192  # concurrent replay files, SQLite connections, and capture hooks
+                hard: 524288
+        labels:
+            com.centurylinklabs.watchtower.scope: "${COMPOSE_PROJECT_NAME}"
         volumes:
             - ./data:/data
             # Optional rclone storage. Enable the volumes block below too.
@@ -52,6 +56,19 @@ services:
             SERVER_SECURITY_MODE: safe-subdomains-fullreplay
             PERMISSIONS: public
             PUBLIC_ADD_VIEW: "False"
+
+    # Opt in with COMPOSE_PROFILES=watchtower in .env. The socket grants control of Docker.
+    watchtower:
+        profiles: [watchtower]
+        image: nickfedor/watchtower:1.23.2
+        restart: unless-stopped
+        # Limit updates to this project's ArchiveBox server, including on shared hosts.
+        command: --scope ${COMPOSE_PROJECT_NAME} --cleanup --interval 120 --stop-timeout 40s
+        labels:
+            com.centurylinklabs.watchtower.scope: "${COMPOSE_PROJECT_NAME}"
+            com.centurylinklabs.watchtower.enable: "false"
+        volumes:
+            - /var/run/docker.sock:/var/run/docker.sock
 
     argo:
         image: cloudflare/cloudflared
@@ -97,7 +114,14 @@ services:
 #         driver_opts:
 #             remote: "archivebox-s3:data/archive"
 #             allow_other: "true"
+#             dir_cache_time: 1h
 #             vfs_cache_mode: full
+#             # Leave space for SQLite and Docker when the cache shares their disk.
+#             vfs_cache_max_size: 32G
+#             vfs_cache_min_free_space: 20G
+#             vfs_cache_max_age: 168h
+#             vfs_read_chunk_size: 8M
+#             vfs_read_chunk_size_limit: 64M
 #             vfs_links: "true"
 #             uid: "911"
 #             gid: "911"
@@ -123,43 +147,6 @@ in the same Compose file. These related projects have their own deployments.
 | [ArchiveBox Hub](https://github.com/ArchiveBox/archivebox-hub#initial-setup) | Share services such as TLSNotary, favicons, AI inference, and Sonic across multiple ArchiveBox servers. Deploy Hub once for the fleet. |
 | [ArchiveBox Proxy](https://github.com/ArchiveBox/archivebox-proxy#installation) | Capture pages as you browse, cache downloads, and replay archived responses. Use the [Proxy Compose file](https://github.com/ArchiveBox/archivebox-proxy/blob/main/docker-compose.yml) for a server with recording enabled, or run the [Proxy plugin on Hub](https://github.com/ArchiveBox/abx-plugins/tree/main/abx_plugins/plugins/proxy/hub). |
 | [Gatus](https://github.com/ArchiveBox/docker-archivebox/tree/main/status) | Monitor availability and response times for the web UI, admin, API, and other public services. |
-
-For automatic updates on Linux, install the [systemd service and timer](https://github.com/ArchiveBox/docker-archivebox/tree/main/systemd)
-from a [docker-archivebox checkout](https://github.com/ArchiveBox/docker-archivebox). Before installing, set `WorkingDirectory` in `systemd/archivebox-dev-image.service`
-to the absolute path containing your Compose file. The timer checks the
-configured ArchiveBox image every two minutes. The example tracks `dev`.
-It recreates only the ArchiveBox container when the image changes, waits for
-its health check, and prunes dangling ArchiveBox images.
-
-```bash
-sudo install -m 644 systemd/archivebox-dev-image.{service,timer} /etc/systemd/system/
-sudo systemctl daemon-reload
-sudo systemctl enable --now archivebox-dev-image.timer
-```
-
-On hosts with limited disk space, the optional [disk guard](https://github.com/ArchiveBox/docker-archivebox/blob/main/bin/archivebox-disk-guard)
-checks free space every five seconds. Below 2 GiB it pauses updates and stops
-ArchiveBox, including the web UI. At 2.1 GiB it resumes the container it stopped.
-It preserves the collection and the container’s restart policy.
-
-Set `DEPLOYMENT_DIR` in `/etc/default/archivebox-disk-guard` to the same absolute
-path as `WorkingDirectory`. Both default to `/opt/archivebox`. The guard checks
-`/`, `/var/lib/docker`, the collection’s `data` directory, and `/var/lib/containerd`
-when present. Set `DISK_PATHS` to a space-separated list to override these paths.
-Run the following from the same checkout.
-
-```bash
-sudo install -m 755 bin/archivebox-disk-guard /usr/local/sbin/archivebox-disk-guard
-sudo install -m 644 systemd/archivebox-disk-guard.{service,timer} /etc/systemd/system/
-sudo mkdir -p /etc/systemd/system/archivebox-dev-image.service.d
-sudo install -m 644 systemd/archivebox-dev-image-disk-guard.conf /etc/systemd/system/archivebox-dev-image.service.d/disk-guard.conf
-sudo systemctl daemon-reload
-sudo systemctl enable --now archivebox-disk-guard.timer
-sudo systemctl start archivebox-disk-guard.service
-```
-
-Check update and pause events with
-`journalctl -u archivebox-dev-image.service -u archivebox-disk-guard.service`.
 
 If SQLite lives on compressed ZFS and switching folders is slow, check
 `cache_target_bytes` in `/proc/spl/kstat/zfs/dbufstats` on the host. On one
@@ -219,11 +206,7 @@ the local contents of `./data/archive`.
 
 If you already [mount storage on the host](Setting-Up-Storage#option-a-running-rclone-on-a-bare-metal-host),
 bind the mounted directory to `/data/archive` instead. Start ArchiveBox only
-after the mount is ready. For a systemd-managed rclone mount, use `Type=notify`
-and install the [readiness drop-in](https://github.com/ArchiveBox/docker-archivebox/blob/main/systemd/rclone-mount-readiness.conf)
-under `/etc/systemd/system/YOUR-MOUNT.service.d/readiness.conf`. Run
-`sudo systemctl daemon-reload` so large VFS caches can finish loading before
-the mount reports ready. If the mount fails, stop ArchiveBox, restore and
+after the mount is ready. If the mount fails, stop ArchiveBox, restore and
 verify the mount, then recreate the container.
 
 Update rclone separately from ArchiveBox. Before a [Docker plugin upgrade](https://docs.docker.com/reference/cli/docker/plugin/upgrade/),
