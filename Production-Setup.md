@@ -141,15 +141,20 @@ capture. Confirm its raw HTML loads from a `snap-…` hostname with valid HTTPS.
 
 ArchiveBox supports multiple servers for one collection. Each server runs
 the web UI, admin, REST API, and crawler. Servers run separate crawls in
-parallel. One server handles all URLs in a crawl while it owns that crawl.
-If it stops renewing its claim, another server can resume unfinished work.
+parallel. Once a server claims a crawl, it keeps all its URLs through retries,
+pauses, and local runner restarts. Another server can resume unfinished work
+when the owner's claim expires. Run `archivebox add` inside the server
+container to capture locally, or use `archivebox add --bg` to let any server
+claim the new crawl.
 
 | Deployment | What to share |
 | --- | --- |
 | Two or more containers on one Docker host with SQLite | Mount the same local Docker volume at `/data` in every container. This shares `index.sqlite3`, `ArchiveBox.conf`, and captures. Keep SQLite on a local filesystem with working file locks. Never put it on NFS, SMB, or an object storage mount. |
 | Multiple hosts with PostgreSQL and Backblaze B2 or S3 | Give each server its own local `/data`. Set `ARCHIVEBOX_DATABASE_ENGINE=postgresql` and point `ARCHIVEBOX_DATABASE_HOST`, `ARCHIVEBOX_DATABASE_PORT`, `ARCHIVEBOX_DATABASE_NAME`, `ARCHIVEBOX_DATABASE_USER`, and `ARCHIVEBOX_DATABASE_PASSWORD` at the same database. Mount the same bucket prefix at `/data/archive` on each host using [rclone](#rclone). |
 
-Initialize or upgrade the collection on one server first. If moving from
+When servers start together, `archivebox init` serializes migrations using a
+PostgreSQL advisory lock or a local file lock on SQLite. Use a direct
+PostgreSQL connection or session pooling during migrations. To move from
 SQLite to PostgreSQL, migrate the existing data separately. Changing the
 database settings alone leaves the collection in SQLite.
 
@@ -162,11 +167,16 @@ coordination between runners. Keep temporary directories local to each node.
 Use the same `BASE_URL`, `SECRET_KEY`, permissions, and capture defaults on
 every server. Each machine has its own configuration in the database.
 Changes to one machine do not automatically update the others. With separate
-rclone mounts, give each host its own cache and set `dir_cache_time: 1s` and
-`vfs_write_back: 0s` so new files become visible to peers promptly.
+rclone mounts, give each host its own cache. Set `vfs_write_back: 0s` to start
+uploads when files close. A short `dir_cache_time` such as `20s` limits how
+long peers cache stale directory listings.
 
 Route the public hostnames, including `snap-…`, through a load balancer
-that preserves the original `Host` header. Verify that you can sign in through
+that preserves the original `Host` header. For Cloudflare Tunnel, run a
+connector on each public server with the same tunnel ID and point it at
+the local ArchiveBox service. Check the `X-ArchiveBox-Node` response header
+in your browser's Network panel to identify the server that handled a
+request. Verify that you can sign in through
 one server and open the admin on another. Submit two separate crawls and
 check that both servers can replay the results.
 
