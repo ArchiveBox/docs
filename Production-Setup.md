@@ -32,7 +32,7 @@ sudo chmod 600 ./etc/cloudflared/cert.pem
 The default configuration stores the collection in `./data` and makes captures
 public. **For a private collection**, set `PERMISSIONS: private` and
 `PUBLIC_INDEX: "False"` before starting ArchiveBox. For remote storage,
-open [Tools → Storage setup](#storage-setup) after signing in.
+open [Admin → Machine → Storage setup](#storage-setup) after signing in.
 
 ```yaml
 services:
@@ -211,7 +211,7 @@ and follow the setup wizard’s DNS and TLS checks.
 
 ## Storage setup
 
-Keep the `./data:/data` volume. As a superuser, open [Tools → Storage setup](Setting-Up-Storage), select a provider and click **Continue**. Enter the destination and credentials, then check the list time and upload and download speeds. Leave the local cache limit at `0` to keep all local copies.
+Keep the `./data:/data` volume. As a superuser, open [Admin → Machine → Storage setup](Setting-Up-Storage), choose a destination and click **Continue**. Enter the destination and credentials, then check the list time and upload and download speeds. Leave the local cache limit at `0` to keep all local copies.
 
 ![Choosing a storage provider in the Admin UI](screenshots/storage/storage-provider.png)
 
