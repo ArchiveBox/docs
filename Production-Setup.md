@@ -147,7 +147,12 @@ coordination between runners. Keep temporary directories local to each node.
 Use the same `BASE_URL`, `SECRET_KEY`, permissions, and capture defaults on
 every server. The storage connection is shared through the database and
 encrypted using `SECRET_KEY`. Keep this key stable across restarts and
-back it up with the database. Each server writes new captures locally.
+back it up with the database. With uploads enabled, the storage worker
+mirrors import originals from `sources/` and portable persona files
+(`cookies.txt` and `auth.json`) through encrypted objects in the same bucket.
+After an extension sync, each server refreshes its local persona files.
+A crawl copies the current version into local temporary storage at startup
+and keeps that version until it finishes. Each server writes new captures locally.
 Wait for uploads to finish before checking replay on another host.
 
 Route the public hostnames, including `snap-…`, through a load balancer
