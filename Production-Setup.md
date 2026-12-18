@@ -32,7 +32,7 @@ sudo chmod 600 ./etc/cloudflared/cert.pem
 The default configuration stores the collection in `./data` and makes captures
 public. **For a private collection**, set `PERMISSIONS: private` and
 `PUBLIC_INDEX: "False"` before starting ArchiveBox. For remote storage,
-configure [rclone](#rclone) before the first capture.
+open [Tools → Storage setup](#storage-setup) after signing in.
 
 ```yaml
 services:
@@ -49,8 +49,6 @@ services:
             com.centurylinklabs.watchtower.scope: "${COMPOSE_PROJECT_NAME}"
         volumes:
             - ./data:/data
-            # Optional rclone storage. Enable the volumes block below too.
-            # - archive:/data/archive
         environment:
             BASE_URL: https://example.org
             SERVER_SECURITY_MODE: safe-subdomains-fullreplay
@@ -107,24 +105,6 @@ services:
             - ./etc/cloudflared:/etc/cloudflared
         restart: always
 
-# Optional rclone storage for captures. Keep SQLite and browser profiles local.
-# volumes:
-#     archive:
-#         driver: rclone
-#         driver_opts:
-#             remote: "archivebox-s3:data/archive"
-#             allow_other: "true"
-#             dir_cache_time: 10m
-#             vfs_cache_mode: full
-#             # Leave space for SQLite and Docker when the cache shares their disk.
-#             vfs_cache_max_size: 32G
-#             vfs_cache_min_free_space: 20G
-#             vfs_cache_max_age: 168h
-#             vfs_read_chunk_size: 8M
-#             vfs_read_chunk_size_limit: 64M
-#             vfs_links: "true"
-#             uid: "911"
-#             gid: "911"
 ```
 
 ## Start and verify
@@ -150,7 +130,7 @@ claim the new crawl.
 | Deployment | What to share |
 | --- | --- |
 | Two or more containers on one Docker host with SQLite | Mount the same local Docker volume at `/data` in every container. This shares `index.sqlite3`, `ArchiveBox.conf`, and captures. Keep SQLite on a local filesystem with working file locks. Never put it on NFS, SMB, or an object storage mount. |
-| Multiple hosts with PostgreSQL and Backblaze B2 or S3 | Give each server its own local `/data`. Set `ARCHIVEBOX_DATABASE_ENGINE=postgresql` and point `ARCHIVEBOX_DATABASE_HOST`, `ARCHIVEBOX_DATABASE_PORT`, `ARCHIVEBOX_DATABASE_NAME`, `ARCHIVEBOX_DATABASE_USER`, and `ARCHIVEBOX_DATABASE_PASSWORD` at the same database. Mount the same bucket prefix at `/data/archive` on each host using [rclone](#rclone). |
+| Multiple hosts with PostgreSQL and Backblaze B2 or S3 | Give each server its own local `/data`. Set `ARCHIVEBOX_DATABASE_ENGINE=postgresql` and point `ARCHIVEBOX_DATABASE_HOST`, `ARCHIVEBOX_DATABASE_PORT`, `ARCHIVEBOX_DATABASE_NAME`, `ARCHIVEBOX_DATABASE_USER`, and `ARCHIVEBOX_DATABASE_PASSWORD` at the same database. Configure [Storage setup](#storage-setup) once for the collection and restart all servers. |
 
 When servers start together, `archivebox init` serializes migrations using a
 PostgreSQL advisory lock or a local file lock on SQLite. Use a direct
@@ -165,13 +145,10 @@ run in that service. On SQLite, setting this on every container enables
 coordination between runners. Keep temporary directories local to each node.
 
 Use the same `BASE_URL`, `SECRET_KEY`, permissions, and capture defaults on
-every server. Each machine has its own configuration in the database.
-Changes to one machine do not automatically update the others. With separate
-rclone mounts, give each host its own cache. Set `vfs_write_back: 0s` to start
-uploads when files close. Use `dir_cache_time: 10m` (`--dir-cache-time=10m`
-on a host mount) so capture and indexing tools can reuse directory listings
-without repeated requests to the bucket. Other hosts may see an older listing
-for up to ten minutes after a change.
+every server. The storage connection is shared through the database and
+encrypted using `SECRET_KEY`. Keep this key stable across restarts and
+back it up with the database. Each server writes new captures locally.
+Wait for uploads to finish before checking replay on another host.
 
 Route the public hostnames, including `snap-…`, through a load balancer
 that preserves the original `Host` header. For Cloudflare Tunnel, run a
@@ -232,32 +209,13 @@ Check that your edge certificate covers `*.example.org`. If you choose
 `*.archive.example.org`. See [Cloudflare certificate coverage](https://developers.cloudflare.com/ssl/edge-certificates/universal-ssl/limitations/)
 and follow the setup wizard’s DNS and TLS checks.
 
-## rclone
+## Storage setup
 
-Mount only `/data/archive` remotely. Keep SQLite, browser profiles, logs,
-and the Sonic index on local storage. For S3, B2, or R2,
-[install the rclone Docker volume plugin](Setting-Up-Storage#option-b-running-rclone-with-the-docker-storage-plugin)
-and configure your remote before the first start. Uncomment `- archive:/data/archive`
-and the bottom `volumes` block in `docker-compose.yml`. Set `remote` to your
-archive path and match `uid` and `gid` to the owner of `./data`.
+Keep the `./data:/data` volume. As a superuser, open [Tools → Storage setup](Setting-Up-Storage), select a provider and click **Continue**. Enter the destination and credentials, then check the list time and upload and download speeds. Leave the local cache limit at `0` to keep all local copies.
 
-For an existing collection, stop writers and [copy and verify the captures](Setting-Up-Storage#rclone)
-before enabling the volume. Use `--links` with `rclone copy` and `rclone check`,
-and `vfs_links` on the mount to preserve snapshot symlinks. Keep the original
-files until capture and replay work after a restart. Mounting the volume hides
-the local contents of `./data/archive`.
+![Choosing a storage provider in the Admin UI](screenshots/storage/storage-provider.png)
 
-If you already [mount storage on the host](Setting-Up-Storage#option-a-running-rclone-on-a-bare-metal-host),
-bind the mounted directory to `/data/archive` instead. Start ArchiveBox only
-after the mount is ready. If the mount fails, stop ArchiveBox, restore and
-verify the mount, then recreate the container.
-
-Update rclone separately from ArchiveBox. Before a [Docker plugin upgrade](https://docs.docker.com/reference/cli/docker/plugin/upgrade/),
-stop writers, let pending uploads finish, and stop all containers using the
-volume. Preserve the rclone configuration and VFS cache.
-
-For large S3 or Backblaze B2 mounts, [ArchiveBox’s patched rclone](https://github.com/ArchiveBox/rclone#readme)
-can look up a snapshot without listing every sibling directory.
+Enable **Upload sealed snapshots and crawls**, click **Save connection** and run `docker compose restart archivebox` on each host. Capture a URL and check that the files appear in the destination. For an existing archive, [catalog or restore files](Setting-Up-Storage) before removing any existing mounts.
 
 ## Cloudflare
 
