@@ -215,7 +215,7 @@ Keep the `./data:/data` volume. As a superuser, open [Admin → Machine → Stor
 
 ![Choosing a storage provider in the Admin UI](screenshots/storage/storage-provider.png)
 
-Enable **Upload sealed snapshots and crawls**, click **Save connection** and run `docker compose restart archivebox` on each host. Capture a URL and check that the files appear in the destination. For an existing archive, [catalog or restore files](Setting-Up-Storage) before removing any existing mounts.
+Enable **Automatic uploads**, click **Save connection** and run `docker compose restart archivebox` on each host. Capture a URL and check that the files appear in the destination. For an existing archive, [catalog or restore files](Setting-Up-Storage) before removing any existing mounts.
 
 ## Cloudflare
 
