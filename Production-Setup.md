@@ -173,6 +173,34 @@ in the same Compose file. These related projects have their own deployments.
 | [ArchiveBox Proxy](https://github.com/ArchiveBox/archivebox-proxy#installation) | Capture pages as you browse, cache downloads, and replay archived responses. Use the [Proxy Compose file](https://github.com/ArchiveBox/archivebox-proxy/blob/main/docker-compose.yml) for a server with recording enabled, or run the [Proxy plugin on Hub](https://github.com/ArchiveBox/abx-plugins/tree/main/abx_plugins/plugins/proxy/hub). |
 | [Gatus](https://github.com/ArchiveBox/docker-archivebox/tree/main/status) | Monitor availability and response times for the web UI, admin, API, and other public services. |
 
+## Domain and DNS
+
+| Hostname | Purpose |
+| --- | --- |
+| `admin.example.org` | Setup, login, and administration |
+| `web.example.org` | Public web UI |
+| `api.example.org` | API |
+| `snap-<id>.example.org` | Isolated JavaScript replay for one snapshot |
+
+Check that your edge certificate covers `*.example.org`. If you choose
+`BASE_URL=https://archive.example.org`, you need coverage for
+`*.archive.example.org`. See [Cloudflare certificate coverage](https://developers.cloudflare.com/ssl/edge-certificates/universal-ssl/limitations/)
+and follow the setup wizard’s DNS and TLS checks.
+
+## Storage setup
+
+Keep the `./data:/data` volume. As a superuser, open [Admin → Machine → Storage setup](Setting-Up-Storage), choose a destination and click **Continue**. Enter the destination and credentials, then check the list time and upload and download speeds. Leave the local cache limit at `0` to keep all local copies.
+
+![Choosing a storage provider in the Admin UI](screenshots/storage/storage-provider.png)
+
+Enable **Automatic uploads**, click **Save connection** and run `docker compose restart archivebox` on each host. Capture a URL and check that the files appear in the destination. For an existing archive, [catalog or restore files](Setting-Up-Storage) before removing any existing mounts.
+
+For existing mounts, see the [rclone cache settings](https://github.com/ArchiveBox/ArchiveBox/wiki/Setting-Up-Storage#existing-rclone-mounts) and [ArchiveBox/rclone mount instructions](https://github.com/ArchiveBox/rclone#mount).
+
+<a name="zfs"></a>
+
+See [Setting Up Storage](https://github.com/ArchiveBox/ArchiveBox/wiki/Setting-Up-Storage#zfs) for ZFS pool creation, dataset compression and Linux ARC settings. The [OpenZFS fork](https://github.com/pirate/zfs) includes [write benchmarks](https://github.com/pirate/zfs/tree/benchmarks).
+
 On TrueNAS 27, let ZFS merge adjacent writes on each NVMe device with
 `sudo zpool set scheduler=on POOL VDEV`.
 
@@ -202,28 +230,6 @@ w /sys/module/zfs/parameters/dbuf_cache_shift - - - - 3
 ```
 
 To roll back, remove that line and repeat the `tee` command with the original value.
-
-## Domain and DNS
-
-| Hostname | Purpose |
-| --- | --- |
-| `admin.example.org` | Setup, login, and administration |
-| `web.example.org` | Public web UI |
-| `api.example.org` | API |
-| `snap-<id>.example.org` | Isolated JavaScript replay for one snapshot |
-
-Check that your edge certificate covers `*.example.org`. If you choose
-`BASE_URL=https://archive.example.org`, you need coverage for
-`*.archive.example.org`. See [Cloudflare certificate coverage](https://developers.cloudflare.com/ssl/edge-certificates/universal-ssl/limitations/)
-and follow the setup wizard’s DNS and TLS checks.
-
-## Storage setup
-
-Keep the `./data:/data` volume. As a superuser, open [Admin → Machine → Storage setup](Setting-Up-Storage), choose a destination and click **Continue**. Enter the destination and credentials, then check the list time and upload and download speeds. Leave the local cache limit at `0` to keep all local copies.
-
-![Choosing a storage provider in the Admin UI](screenshots/storage/storage-provider.png)
-
-Enable **Automatic uploads**, click **Save connection** and run `docker compose restart archivebox` on each host. Capture a URL and check that the files appear in the destination. For an existing archive, [catalog or restore files](Setting-Up-Storage) before removing any existing mounts.
 
 ## Cloudflare
 

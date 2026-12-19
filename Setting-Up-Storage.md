@@ -57,15 +57,18 @@ For an existing collection, `archivebox update --storage backfill` registers loc
 > *ZFS is a good choice when you already operate OpenZFS and want checksumming, compression, snapshots, replication, and optional encryption or disk redundancy.*
 > On Ubuntu, follow the official [OpenZFS installation guide](https://openzfs.github.io/openzfs-docs/Getting%20Started/Ubuntu/index.html). macOS and BSD installation and property support differ, so use the guide for your OS.
 
-On Linux hosts that run ArchiveBox alongside browser-based capture or other memory-intensive services, leave memory headroom for those applications when tuning the ZFS ARC. A field-tested starting point for a 16 GiB host shared by ArchiveBox, Chrome, and storage tools is these OpenZFS module parameters:
+For NVMe scheduling on TrueNAS and faster repeat reads from SQLite on compressed ZFS, see [Production Setup](https://github.com/ArchiveBox/ArchiveBox/wiki/Production-Setup#zfs).
+
+These [ARC settings](https://openzfs.github.io/openzfs-docs/Performance%20and%20Tuning/Module%20Parameters.html) were tested on a 16 GiB Linux host running ArchiveBox and Chrome.
 
 ```conf
 # /etc/modprobe.d/zfs.conf
 options zfs zfs_arc_max=4294967296 zfs_arc_min=134217728 zfs_arc_sys_free=1073741824
 ```
 
-See the OpenZFS [module parameter documentation](https://openzfs.github.io/openzfs-docs/Performance%20and%20Tuning/Module%20Parameters.html) for current parameter behavior and platform-specific details. This example uses Linux module configuration; FreeBSD exposes ZFS tunables through `sysctl` and `/boot/loader.conf`, and macOS/BSD configuration differs.
+FreeBSD exposes ZFS tunables through `sysctl` and `/boot/loader.conf`. On macOS, see the [OpenZFS on OS X documentation](https://openzfsonosx.org/).
 
+- [OpenZFS fork](https://github.com/pirate/zfs) · [Write benchmarks](https://github.com/pirate/zfs/tree/benchmarks)
 - https://openzfs.github.io/openzfs-docs/
 - https://openzfs.github.io/openzfs-docs/man/v2.2/8/zpool-create.8.html
 - https://openzfs.github.io/openzfs-docs/man/v2.2/8/zfs-create.8.html
@@ -183,7 +186,9 @@ volumes:
 
 ### Existing rclone mounts
 
-For an existing [rclone mount](https://github.com/ArchiveBox/rclone#readme), mount only `data/archive/`. Use `--vfs-links --vfs-cache-mode=full --dir-cache-time=10m` with a separate local cache on each host. Other hosts may see stale directory listings for up to ten minutes. Set `--vfs-write-back=0s` to start uploads when files close.
+Mount only `data/archive/`. For S3, the [ArchiveBox/rclone fork](https://github.com/ArchiveBox/rclone#mount) can look up a file by name without listing the entire directory.
+
+Use `--vfs-links --vfs-cache-mode=full --dir-cache-time=10m` with a separate local cache on each host. Other hosts may see stale directory listings for up to ten minutes. Set `--vfs-write-back=0s` to start uploads when files close.
 
 ### More Docker Storage Plugins
 
