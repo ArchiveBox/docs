@@ -188,11 +188,23 @@ volumes:
 
 ### Existing rclone mounts
 
-For [Google Drive](https://rclone.org/drive/), [iCloud Drive](https://rclone.org/iclouddrive/) or [other rclone providers](https://rclone.org/overview/), set up a remote with `rclone config`. Choose **Local filesystem** in ArchiveBox and [mount the remote](https://rclone.org/commands/rclone_mount/) at `data/archive/` before starting ArchiveBox. Keep `index.sqlite3` on local disk.
+Choose **Local filesystem** in ArchiveBox. Use [archivebox-rclone](https://github.com/ArchiveBox/rclone#install) to mount [Google Drive](https://rclone.org/drive/), [iCloud Drive](https://rclone.org/iclouddrive/) or [another remote](https://rclone.org/overview/) at `data/archive/`. Keep `index.sqlite3` on local disk.
+
+1. Run `archivebox-rclone config`. Choose **New remote**, name it `gdrive`, select **Google Drive** (`drive`) and follow the authorization prompts. Save the remote and quit with `q`.
+2. Create an empty mount point with `mkdir -p ~/archivebox/data/archive`. For Docker, use the host directory that maps to `/data/archive`.
+3. [Mount](https://rclone.org/commands/rclone_mount/) the `ArchiveBox` folder from Google Drive before starting ArchiveBox. Leave this command running while you use the archive.
+
+```bash
+archivebox-rclone mount gdrive:ArchiveBox ~/archivebox/data/archive \
+  --vfs-links --vfs-cache-mode=full \
+  --dir-cache-time=10m --vfs-write-back=0s
+```
+
+![archivebox-rclone showing the Google Drive remote and the command to mount it at ~/archivebox/data/archive](screenshots/storage/rclone-google-drive.png)
+
+Use a separate local cache on each host. Other hosts may see stale directory listings for up to ten minutes. `--vfs-write-back=0s` starts uploads when files close.
 
 For S3, the [ArchiveBox/rclone fork](https://github.com/ArchiveBox/rclone#mount) can look up a file by name without listing the entire directory.
-
-Use `--vfs-links --vfs-cache-mode=full --dir-cache-time=10m` with a separate local cache on each host. Other hosts may see stale directory listings for up to ten minutes. Set `--vfs-write-back=0s` to start uploads when files close.
 
 ### More Docker Storage Plugins
 
