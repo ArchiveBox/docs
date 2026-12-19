@@ -173,6 +173,9 @@ in the same Compose file. These related projects have their own deployments.
 | [ArchiveBox Proxy](https://github.com/ArchiveBox/archivebox-proxy#installation) | Capture pages as you browse, cache downloads, and replay archived responses. Use the [Proxy Compose file](https://github.com/ArchiveBox/archivebox-proxy/blob/main/docker-compose.yml) for a server with recording enabled, or run the [Proxy plugin on Hub](https://github.com/ArchiveBox/abx-plugins/tree/main/abx_plugins/plugins/proxy/hub). |
 | [Gatus](https://github.com/ArchiveBox/docker-archivebox/tree/main/status) | Monitor availability and response times for the web UI, admin, API, and other public services. |
 
+On TrueNAS 27, let ZFS merge adjacent writes on each NVMe device with
+`sudo zpool set scheduler=on POOL VDEV`.
+
 If SQLite lives on compressed ZFS and switching folders is slow, check
 `cache_target_bytes` in `/proc/spl/kstat/zfs/dbufstats` on the host. On one
 server with a 3 GiB ARC limit and 128 KiB ZFS records, changing
