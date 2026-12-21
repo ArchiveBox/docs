@@ -13,8 +13,8 @@
 | 🧠 [Spaced repetition](https://docs.readwise.io/highlights/docs/faqs/reviewing-highlights) & [flashcards](https://docs.readwise.io/highlights/guides/mastery) | ✅ | ❌ |
 | 📝 [Auto-export highlights](https://docs.readwise.io/highlights/docs/all-integrations) to Obsidian & Notion | ✅ | ❌ |
 | 📰 Save new posts from RSS feeds | ✅ | ✅ |
-| 🗓️ Keep dated snapshots of the same URL | ❌ | ✅ |
-| 📸 Capture a full page as PNG & PDF | ❌ | ✅ |
+| 🗓️ Keep dated snapshots of a URL | ❌ | ✅ |
+| 📸 Save full-page PNGs & PDFs | ❌ | ✅ |
 | 🕷️ [Crawl linked pages on a schedule](https://github.com/ArchiveBox/ArchiveBox/wiki/Scheduled-Archiving) | ❌ | ✅ |
-| 🌐 [Publish the archive as a static site](https://github.com/ArchiveBox/ArchiveBox/wiki/Publishing-Your-Archive) | ❌ | ✅ |
+| 🌐 [Export a static site](https://github.com/ArchiveBox/ArchiveBox/wiki/Publishing-Your-Archive) | ❌ | ✅ |
 | 🖥️ Self-hosting | ❌ | ✅ |

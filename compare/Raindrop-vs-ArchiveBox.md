@@ -6,14 +6,14 @@
 | :--- | :---: | :---: |
 | 🗓️ **Page history** | [One copy per bookmark](https://help.raindrop.io/web-archive) (Pro) | Multiple dated snapshots |
 | 📦 **Archive storage** | Raindrop.io cloud | Your disk, NAS or [object storage](https://github.com/ArchiveBox/ArchiveBox/wiki/Setting-Up-Storage) |
-| 📂 **Organization** | Collections & tags | Folders, Smart Folders & tags |
-| 👥 Invite editors to a [collection](https://help.raindrop.io/collaboration) | ✅ | ❌ |
+| 📂 **Group by** | Collections & tags | Folders, Smart Folders & tags |
+| 👥 [Invite other editors](https://help.raindrop.io/collaboration) | ✅ | ❌ |
 | 🖍️ [Highlight text](https://help.raindrop.io/highlights) in PDFs & EPUBs | ✅ | ❌ |
-| 🔔 [Email & push reminders](https://help.raindrop.io/reminders) | ✅ Pro | ❌ |
-| 🔗 [Automatic broken link checks](https://help.raindrop.io/broken-links) | ✅ Pro | ❌ |
+| 🔔 [Remind me by email or push](https://help.raindrop.io/reminders) | ✅ Pro | ❌ |
+| 🔗 [Check for broken links](https://help.raindrop.io/broken-links) | ✅ Pro | ❌ |
 | 🔍 [Full-text search](https://help.raindrop.io/using-search) of saved pages | ✅ [Pro](https://help.raindrop.io/limitations) | ✅ |
-| 📆 [Schedule recurring crawls](https://github.com/ArchiveBox/ArchiveBox/wiki/Scheduled-Archiving) | ❌ | ✅ |
-| 🕷️ Follow links & archive linked pages | ❌ | ✅ |
-| 🎬 Download video, audio & subtitles | ❌ | ✅ `yt-dlp` |
-| 💾 Export a replayable web archive | ❌ | ✅ WACZ |
+| 📆 [Schedule crawls](https://github.com/ArchiveBox/ArchiveBox/wiki/Scheduled-Archiving) | ❌ | ✅ |
+| 🕷️ Archive linked pages | ❌ | ✅ |
+| 🎬 Save video, audio & subtitles | ❌ | ✅ `yt-dlp` |
+| 💾 Export for web replay | ❌ | ✅ WACZ |
 | 🖥️ Self-hosting | ❌ | ✅ |

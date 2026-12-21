@@ -5,16 +5,16 @@
 | Feature | [mymind](https://mymind.com/) | [ArchiveBox](https://github.com/ArchiveBox/ArchiveBox) |
 | :--- | :---: | :---: |
 | 🔍 **Image search** | [Color, object or brand](https://mymind.helpscoutdocs.com/article/48-using-search) | Site, date, tags or text |
-| 🏷️ **Automatic tags** | Image contents | Saved page text |
+| 🏷️ **AI tags** | Image contents | Saved page text |
 | 📂 **Saved searches** | [Smart Spaces](https://mymind.helpscoutdocs.com/article/46-how-to-use-spaces) | Smart Folders |
-| 📦 **Export** | [`cards.csv`, images & PDFs](https://mymind.helpscoutdocs.com/article/18-can-i-export) | Static HTML, WACZ, CSV & JSONL |
+| 📦 **Export** | [CSV, images & PDFs](https://mymind.helpscoutdocs.com/article/18-can-i-export) | Static HTML, WACZ, CSV & JSONL |
 | 🎨 [Extract color palettes & hex codes](https://mymind.helpscoutdocs.com/article/52-saving-and-finding-color-palettes-in-mymind) | ✅ | ❌ |
-| 🖼️ Find visually similar images | ✅ [Same Vibe](https://mymind.com/pricing) | ❌ |
-| 📝 Bidirectional links between notes | ✅ | ❌ |
+| 🖼️ Find similar images | ✅ [Same Vibe](https://mymind.com/pricing) | ❌ |
+| 📝 Link notes both ways | ✅ | ❌ |
 | 🔤 Search text in images | ✅ | ✅ LiteParse OCR |
-| 📰 Save article text for offline reading | ✅ | ✅ Readability |
+| 📰 Save articles for offline use | ✅ | ✅ Readability |
 | 📸 Save a web page as HTML, PDF & PNG | ❌ | ✅ |
-| 🗓️ [Capture the same site on a schedule](https://github.com/ArchiveBox/ArchiveBox/wiki/Scheduled-Archiving) | ❌ | ✅ |
-| 🕷️ Follow links & archive linked pages | ❌ | ✅ |
-| 🌐 [Publish the archive as a static site](https://github.com/ArchiveBox/ArchiveBox/wiki/Publishing-Your-Archive) | ❌ | ✅ |
+| 🗓️ [Schedule crawls](https://github.com/ArchiveBox/ArchiveBox/wiki/Scheduled-Archiving) | ❌ | ✅ |
+| 🕷️ Archive linked pages | ❌ | ✅ |
+| 🌐 [Export a static site](https://github.com/ArchiveBox/ArchiveBox/wiki/Publishing-Your-Archive) | ❌ | ✅ |
 | 🖥️ Self-hosting | ❌ | ✅ |
