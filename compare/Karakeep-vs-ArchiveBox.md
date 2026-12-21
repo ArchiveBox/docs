@@ -10,7 +10,7 @@
 | ⚡ **Rule triggers** | [Saves, lists & tags](https://docs.karakeep.com/help/advanced-workflows/) | [Tags, folders, imports, crawls & captures](https://archivebox.io/screenshots/#rule-events) |
 | 🛠️ **Rule actions** | Tag, file, favorite & archive | Set tags, folders, access, plugins & crawl depth |
 | 🧩 **Choose plugins per site** | ❌ | ✅ [100+ plugins](https://plugins.archivebox.io/) |
-| 🤖 [AI-powered importers](https://plugins.archivebox.io/#importers_browser) | ❌ | ✅ OpenCode writes & repairs browser scripts |
+| 🤖 [AI-powered importers](https://plugins.archivebox.io/#importers_browser) | ❌ | ✅ OpenCode writes & fixes scripts |
 | 👥 Invite viewers & editors per list | ✅ | ❌ |
 | 📝 Save [notes without a URL](https://docs.karakeep.com/help/bookmarking/) | ✅ | ❌ |
 | 🖍️ Highlight article text | ✅ | ❌ |
@@ -18,7 +18,7 @@
 | 📸 Import Facebook posts & Instagram likes | ❌ | ✅ |
 | 📖 Import [Readwise Reader](https://plugins.archivebox.io/#importer_readwise) by API or CSV | ❌ | ✅ |
 | 📊 Import URLs from private Google Sheets | ❌ | ✅ |
-| 🔎 Archive new [web search results](https://plugins.archivebox.io/#importer_search) on a schedule | ❌ | ✅ Kagi, Brave, Exa & Duck<wbr>DuckGo |
+| 🔎 Auto-save new [web search results](https://plugins.archivebox.io/#importer_search) | ❌ | ✅ Kagi, Brave, Exa & Duck&#8203;DuckGo |
 | 👤 Sync browser logins by profile | ❌ | ✅ [Personas](https://archivebox.io/screenshots/#persona-browser-state) |
 | 🏷️ Set crawl depth by tag | ❌ | ✅ [Rules Engine](https://archivebox.io/screenshots/#rule-actions) |
 | ⚙️ Run [Python or shell scripts](https://archivebox.io/screenshots/#rule-scripts) after capture | ❌ | ✅ |
@@ -29,8 +29,8 @@
 | 📚 Fetch [papers cited by DOI or arXiv ID](https://plugins.archivebox.io/#papersdl) | ❌ | ✅ |
 | 💬 Save [forum threads](https://plugins.archivebox.io/#forumdl) as WARC or JSONL | ❌ | ✅ |
 | 💾 Replay web pages offline from [WACZ](https://plugins.archivebox.io/#archivewebpage) | ❌ | ✅ |
-| 🌐 Save [DNS activity](https://plugins.archivebox.io/#dns), [HTTP headers](https://plugins.archivebox.io/#headers) & [TLS certs](https://plugins.archivebox.io/#sslcerts) | ❌ | ✅ |
-| 🕒 Time-stamp [file hashes](https://plugins.archivebox.io/#hashes) | ❌ | ✅ [Bitcoin](https://plugins.archivebox.io/#opentimestamps) |
+| 🌐 Log [DNS](https://plugins.archivebox.io/#dns), [HTTP headers](https://plugins.archivebox.io/#headers) & [TLS certs](https://plugins.archivebox.io/#sslcerts) | ❌ | ✅ |
+| 🕒 Time-stamp [file hashes](https://plugins.archivebox.io/#hashes) | ❌ | ✅ [Open&#8203;Time&#8203;stamps](https://plugins.archivebox.io/#opentimestamps) |
 | 🧾 Save proof of a site’s response | ❌ | ✅ [TLSNotary](https://plugins.archivebox.io/#tlsnotary) |
 | 🌐 [Export a static site](https://github.com/ArchiveBox/ArchiveBox/wiki/Publishing-Your-Archive) | ❌ | ✅ |
 | 🎬 Save video with `yt-dlp` | ✅ | ✅ |

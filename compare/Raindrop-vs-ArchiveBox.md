@@ -11,7 +11,7 @@
 | ✨ **AI tools** | [Stella](https://help.raindrop.io/stella) (Pro) | [OpenCode](https://archivebox.io/screenshots/#ai-agent) |
 | 📥 **Reddit** | [Via IFTTT](https://help.raindrop.io/integrations/ifttt) | [Posts, replies & saved items](https://plugins.archivebox.io/#importers_browser) |
 | 🧩 **Choose plugins per site** | ❌ | ✅ [100+ plugins](https://plugins.archivebox.io/) |
-| 🤖 [AI-powered importers](https://plugins.archivebox.io/#importers_browser) | ❌ | ✅ OpenCode writes & repairs browser scripts |
+| 🤖 [AI-powered importers](https://plugins.archivebox.io/#importers_browser) | ❌ | ✅ OpenCode writes & fixes scripts |
 | 👥 [Invite other editors](https://help.raindrop.io/collaboration) | ✅ | ❌ |
 | 🖍️ [Highlight text](https://help.raindrop.io/highlights) in PDFs & EPUBs | ✅ | ❌ |
 | 🔔 [Remind me by email or push](https://help.raindrop.io/reminders) | ✅ Pro | ❌ |
@@ -21,7 +21,7 @@
 | 📸 Import your likes & posts | ❌ | ✅ Instagram & Facebook |
 | 📖 Import [Readwise Reader](https://plugins.archivebox.io/#importer_readwise) by API or CSV | ❌ | ✅ |
 | 📊 Import URLs from private Google Sheets | ❌ | ✅ |
-| 🔎 Archive new [web search results](https://plugins.archivebox.io/#importer_search) on a schedule | ❌ | ✅ Kagi, Brave, Exa & Duck<wbr>DuckGo |
+| 🔎 Auto-save new [web search results](https://plugins.archivebox.io/#importer_search) | ❌ | ✅ Kagi, Brave, Exa & Duck&#8203;DuckGo |
 | 👤 Sync browser logins by profile | ❌ | ✅ [Personas](https://archivebox.io/screenshots/#persona-browser-state) |
 | 🏷️ Set crawl depth by tag | ❌ | ✅ [Rules Engine](https://archivebox.io/screenshots/#rule-actions) |
 | ⚙️ Run [Python or shell scripts](https://archivebox.io/screenshots/#rule-scripts) after capture | ❌ | ✅ |
@@ -35,7 +35,7 @@
 | 🎙️ Save [podcast episodes](https://plugins.archivebox.io/#podcast_archiver) from feeds | ❌ | ✅ |
 | 📚 Fetch [papers cited by DOI or arXiv ID](https://plugins.archivebox.io/#papersdl) | ❌ | ✅ |
 | 🌐 [Export a static site](https://github.com/ArchiveBox/ArchiveBox/wiki/Publishing-Your-Archive) | ❌ | ✅ |
-| 🕒 Time-stamp [file hashes](https://plugins.archivebox.io/#hashes) | ❌ | ✅ [Bitcoin](https://plugins.archivebox.io/#opentimestamps) |
+| 🕒 Time-stamp [file hashes](https://plugins.archivebox.io/#hashes) | ❌ | ✅ [Open&#8203;Time&#8203;stamps](https://plugins.archivebox.io/#opentimestamps) |
 | 🧾 Save proof of a site’s response | ❌ | ✅ [TLSNotary](https://plugins.archivebox.io/#tlsnotary) |
 | 🖥️ Self-hosting | ❌ | ✅ |
 
