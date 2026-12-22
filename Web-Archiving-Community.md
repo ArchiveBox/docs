@@ -120,6 +120,9 @@ Indexes of archiving institutions and software maintained by other people.  If t
 | **[Gosuki](https://github.com/blob42/gosuki) A lightweight, open-source, privacy-first bookmark manager that unifies bookmarks across multiple browsers**; its [ArchiveBox integration](https://gosuki.net/docs/features/archiving/archive-box/) can automatically archive tagged bookmarks. | 🆓 | 🏠 | — | — | browser, 🔖 bookmarks |
 | **[Pinboard](https://pinboard.in) Bookmarking tool that provides archiving in a paid version, run by a single independent developer** | 💰 | ☁️ | ? | — | URLs, 🔖 bookmarks |
 | **[Raindrop](https://raindrop.io) Bookmarking tool with archiving in their paid version, run by a company est. 2011** | 🆓 💰 | ☁️ | ? | 🧩 | URLs, 🔖 bookmarks, files |
+| [booky.io](https://booky.io/) Online bookmark manager with searchable notes, drag-and-drop categories and [public collections](https://booky.io/supporter). | 🆓 💰 | ☁️ | — | — | URLs, 🔖 bookmarks, browser |
+| [Tuckii](https://tuckii.app/) Saves links and screenshots in searchable collections on iOS and Android, with optional iCloud or Google Drive sync. | 🆓 💰 | 🏠 ☁️ (sync) | — | — | URLs, 🔖 bookmarks, images |
+| [Anybox](https://anybox.app/) Bookmark manager for Mac, iPhone and iPad with [automatic PDF, Web Archive and screenshot capture](https://anybox.app/getting-started) and [SingleFile support](https://anybox.app/singlefile-integration). | 🆓 💰 | 🏠 ☁️ (sync) | 🚀 | 📜 | URLs, 🔖 bookmarks, browser, files |
 | [Instapaper](https://www.instapaper.com) Bookmarking alternative to Pocket/Pinboard, with permanent article archives in Premium | 🆓 💰 | ☁️ | ? | 📜 | URLs, files |
 | [ReadWise](https://readwise.io/) A paid Pocket/Pinboard alternative that includes article snippet and highlight saving | 💰 | ☁️ | ? | 📜 | URLs, RSS, files |
 | [Diigo](https://www.diigo.com/) Another brookmarking/annotation service with archiving as a paid feature | 🆓 💰 | ☁️ | ? | — | URLs |
