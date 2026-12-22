@@ -19,7 +19,7 @@ Open [the Web UI](Usage#ui-usage) → **Admin → Rules** (`/admin/rules/`). Pic
 
     Object type    Event                 Snapshot search    Actions
     Snapshot ----> Capture completed --> HTTP 429? -- yes -> Add tags
-                                            |                blocked
+                                            |                429
                                             no
                                             |
                                            Stop
@@ -27,12 +27,10 @@ Open [the Web UI](Usage#ui-usage) → **Admin → Rules** (`/admin/rules/`). Pic
 **🏷️ Tag pages that returned HTTP 429 (Too Many Requests)**
 
 1. Choose `Snapshot` → `Capture completed`.
-2. Paste this into [`Snapshot search`](Setting-up-Search). Both conditions check Chrome’s response for the page itself, so a missing image won’t count.
+2. Enter `headers__status:429` in [`Snapshot search`](Setting-up-Search). The [`headers` plugin](https://github.com/ArchiveBox/abx-plugins/tree/main/abx_plugins/plugins/headers) records the final HTTP status of the page itself.
+3. Choose `Add tags` and enter `429`. Check **Preview**, then choose **Save rule** → **Match new records going forward**.
 
-       archiveresult__chrome__on_snapshot__30_chrome_navigate__failed__output_json__status__iregex:"^429$" OR
-       archiveresult__chrome__on_snapshot__30_chrome_navigate__failed__output_str__iregex:"^HTTP 429"
-
-3. Choose `Add tags` and enter `blocked`. Check the matches in **Preview**, then choose **Save rule** → **Match new records going forward**.
+Search for `tags__name__exact:429` to find those pages later. To find all kinds of block pages, use the built-in `Tag-blocked-snapshots` rule and search for `tags:blocked`.
 
 **🔗 Follow links only on GitHub issue lists**
 
@@ -44,10 +42,10 @@ ArchiveBox follows links from [the issue list](https://github.com/ArchiveBox/Arc
 
 ## When do rules run?
 
-    New event -----------+
-    Check periodically --+--> Match --> Event input --> Actions in order
-    Existing records ----+       |           |
-                                 +-----------+--> Preview
+    Event ------------+
+                      +--> Match --> Event input --> Actions in order
+    Existing records -+      |           |
+                             +-----------+--> Preview
 
 **Preview** updates as you edit. It shows up to five matches with their `Event input` and `Planned actions`. A count like `1,024+` means at least 1,024 matches.
 
@@ -58,7 +56,7 @@ ArchiveBox follows links from [the issue list](https://github.com/ArchiveBox/Arc
 
 - **Tag older captures** — Open `Tag-blocked-snapshots` → **Save rule** → **Also apply to all existing records**. Follow progress in **Activity** to pause, resume or cancel.
 - **Run once** — Switch `Enabled` off and choose `Apply to existing records only`.
-- **Recheck a search** — Use `Check periodically` with a `Snapshot search`, e.g. to find captures stuck for two days.
+- **Recheck a search** — Choose `Snapshot` → `Periodic` to run a search on a schedule. For example, `Stalled-snapshot-cleanup` looks for captures with no activity for two days.
 
 ![Preview of matching pages and actions in the Rules editor](screenshots/rules/preview.png)
 
@@ -67,6 +65,7 @@ ArchiveBox follows links from [the issue list](https://github.com/ArchiveBox/Arc
 | Object type | Event | As it happens | Existing records |
 | --- | --- | --- | --- |
 | `Snapshot` | `Capture completed` | A page finishes capturing | Finished snapshots with no pending retry |
+| `Snapshot` | `Periodic` | ArchiveBox rechecks the search in batches | Snapshots matching the search now |
 | `Snapshot` | `Tagged` | You add a tag | Each matching tag on each snapshot |
 | `Snapshot` | `Added to folder` | A page enters a folder | Current members, including Smart Folders |
 | `Snapshot` | `Before capture` | Just before plugins run | Pages still waiting for capture |
