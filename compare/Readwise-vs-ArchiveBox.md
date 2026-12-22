@@ -6,7 +6,6 @@
 | :--- | :---: | :---: |
 | 📚 **Saved articles** | Text, highlights & notes | HTML, text, PDF & screenshot |
 | 🎙️ **Podcasts** | [Read the transcript](https://docs.readwise.io/reader/docs/faqs/adding-new-content) | [Save audio files & metadata](https://plugins.archivebox.io/#podcast_archiver) |
-| 📂 **Saved searches** | [Filtered Views](https://docs.readwise.io/reader/docs/faqs/filtered-views) | [Smart Folders by source, file type & plugin](https://archivebox.io/screenshots/#smart-folder-rule-editor) |
 | 📤 **Export** | [CSV, OPML, Markdown & ZIPs of articles and uploads](https://docs.readwise.io/reader/docs/faqs/exporting) | [RSS, CSV, JSONL & TXT](https://archivebox.io/screenshots/#current-view-export-menu) · [WACZ](https://archivebox.io/screenshots/#wacz-site-export) · [Static HTML ZIP](https://archivebox.io/screenshots/#static-site-export) |
 | 🧩 **Choose plugins per site** | ❌ | ✅ [100+ plugins](https://plugins.archivebox.io/) |
 | 🤖 [AI-powered importers](https://plugins.archivebox.io/#importers_browser) | ❌ | ✅ OpenCode writes & repairs import scripts |
@@ -29,7 +28,6 @@
 | 🕷️ [Crawl linked pages on a schedule](https://github.com/ArchiveBox/ArchiveBox/wiki/Scheduled-Archiving) | ❌ | ✅ |
 | 💬 Save [forum threads](https://plugins.archivebox.io/#forumdl) as WARC or JSONL | ❌ | ✅ |
 | 📸 Save full-page PNGs & PDFs | ❌ | ✅ |
-| 🔍 Find pages that cite a URL | ❌ | ✅ `linksto:` |
 | 🗓️ Open the copy closest to a citation date | ❌ | ✅ [Memento](https://github.com/ArchiveBox/ArchiveBox/tree/HEAD/archivebox/memento) |
 | 🌐 Export a [filtered view](https://archivebox.io/screenshots/#filtered-snapshot-exports) as a static site | ❌ | ✅ [Local links, CSS & images](https://archivebox.io/screenshots/#static-export-internal-navigation) |
 | 📦 Replay multiple pages offline in one file | ❌ | ✅ [WACZ](https://archivebox.io/screenshots/#wacz-site-export) |
@@ -38,6 +36,23 @@
 | 🕒 Time-stamp [file hashes](https://plugins.archivebox.io/#hashes) | ❌ | ✅ [Open&#8203;Time&#8203;stamps](https://plugins.archivebox.io/#opentimestamps) |
 | 🧾 Save proof of a site’s response | ❌ | ✅ [TLSNotary](https://plugins.archivebox.io/#tlsnotary) |
 | 🖥️ Self-hosting | ❌ | ✅ |
+| 🔍 **Full-text search** | [Library text & notes](https://docs.readwise.io/reader/docs/faqs/searching) | [SQLite FTS5](https://github.com/ArchiveBox/abx-plugins/tree/main/abx_plugins/plugins/search_backend_sqlite), [Sonic](https://github.com/ArchiveBox/abx-plugins/tree/main/abx_plugins/plugins/search_backend_sonic) & [ripgrep](https://github.com/ArchiveBox/abx-plugins/tree/main/abx_plugins/plugins/search_backend_ripgrep) |
+| 🧠 **Similarity** | [Semantic search via MCP](https://docs.readwise.io/tools/mcp) | [Local Word2Vec](https://github.com/ArchiveBox/abx-plugins/tree/main/abx_plugins/plugins/search_backend_word2vec) · `similar:` with MiniLM or a custom model |
+| 🎛️ **Combine filters** | [Nested `AND` & `OR` in Filtered Views](https://docs.readwise.io/reader/guides/filtering/syntax-guide) | [Nested `AND`, `OR` & `~`](https://github.com/ArchiveBox/ArchiveBox/blob/HEAD/archivebox/search/language.py) on terms & groups |
+| 🗃️ **Search fields** | Author, feed, reading time & highlight count | Snapshots, tags, folders, owners, crawls, files, plugin results & JSON keys |
+| 🧮 [Django lookups](https://github.com/ArchiveBox/ArchiveBox/blob/HEAD/archivebox/core/smart_folders.py) across related models | — | ✅ Prefix, suffix, range, list & null checks |
+| 📏 **Size & date filters** | Relative dates & read time | Capture size in MB or GiB & rolling dates |
+| 🧩 **Plugin results** | — | ✅ Name, number of plugins that saved files or failed |
+| 🔗 Find incoming & outgoing links | — | ✅ linksto: & linkedfrom: |
+| 📂 **Saved searches** | [Filtered Views](https://docs.readwise.io/reader/docs/faqs/filtered-views) | [Smart Folders](https://archivebox.io/screenshots/#smart-folder-rule-editor) · Query or visual rules, sort & limit |
+| ⚡ **Search latency** | — | **&lt;100 ms** on a 1.5 TB archive in [S3](https://github.com/ArchiveBox/ArchiveBox/wiki/Setting-Up-Storage) |
+| ⌨️ **Search from** | Reader, Filtered Views & MCP | Web UI, CLI, REST API, MCP & Smart Folders |
+
+```
+similar:"HTTP caching" AND (tags__name__istartswith:research OR filetype:pdf)
+AND ~(tag:old OR tag:draft) AND created_at__past_days:7
+AND output_size__gte:1KB AND saved_plugins__gte:1 AND ~failed_plugins__gt:0
+```
 
 | ArchiveBox web search imports | PDF saved from a citation |
 | :---: | :---: |

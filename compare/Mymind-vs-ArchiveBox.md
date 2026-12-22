@@ -6,7 +6,6 @@
 | :--- | :---: | :---: |
 | 🔍 **Image search** | [Color, object or brand](https://mymind.helpscoutdocs.com/article/48-using-search) | Site, date, tags or text |
 | 🏷️ **AI tags** | [Images & PDFs](https://mymind.com/pricing) | [Text from saved pages](https://plugins.archivebox.io/#autotag) |
-| 📂 **Saved searches** | [Smart Spaces](https://mymind.helpscoutdocs.com/article/46-how-to-use-spaces) | [Smart Folders by site, file type & size](https://archivebox.io/screenshots/#smart-folder-rule-editor) |
 | 🗄️ **Storage** | mymind cloud | [Disk, NAS, S3, Azure, GCS & SFTP](https://github.com/ArchiveBox/ArchiveBox/wiki/Setting-Up-Storage) |
 | 📤 **Export** | [CSV, images & PDFs](https://mymind.helpscoutdocs.com/article/18-can-i-export) | [RSS, CSV, JSONL & TXT](https://archivebox.io/screenshots/#current-view-export-menu) · [WACZ](https://archivebox.io/screenshots/#wacz-site-export) · [Static HTML ZIP](https://archivebox.io/screenshots/#static-site-export) |
 | 🧩 **Choose plugins per site** | ❌ | ✅ [100+ plugins](https://plugins.archivebox.io/) |
@@ -16,7 +15,6 @@
 | 📅 Browse [calendar feeds & invites](https://plugins.archivebox.io/#calendar) offline | ❌ | ✅ ICS |
 | 🥘 Save [recipes & cook times](https://plugins.archivebox.io/#recipes) | ❌ | ✅ |
 | 🎨 [Extract color palettes & hex codes](https://mymind.helpscoutdocs.com/article/52-saving-and-finding-color-palettes-in-mymind) | ✅ | ❌ |
-| 🖼️ Find similar images | ✅ [Same Vibe](https://mymind.com/pricing) | ❌ |
 | 📝 Link notes both ways | ✅ | ❌ |
 | 🔤 Search text in images | ✅ | ✅ LiteParse OCR |
 | 📰 Save articles for offline use | ✅ | ✅ Readability |
@@ -41,6 +39,23 @@
 | 🕒 Time-stamp [file hashes](https://plugins.archivebox.io/#hashes) | ❌ | ✅ [Open&#8203;Time&#8203;stamps](https://plugins.archivebox.io/#opentimestamps) |
 | 🧾 Save proof of a site’s response | ❌ | ✅ [TLSNotary](https://plugins.archivebox.io/#tlsnotary) |
 | 🖥️ Self-hosting | ❌ | ✅ |
+| 🔍 **Full-text search** | [Text in notes & images](https://mymind.helpscoutdocs.com/article/48-using-search) | [SQLite FTS5](https://github.com/ArchiveBox/abx-plugins/tree/main/abx_plugins/plugins/search_backend_sqlite), [Sonic](https://github.com/ArchiveBox/abx-plugins/tree/main/abx_plugins/plugins/search_backend_sonic) & [ripgrep](https://github.com/ArchiveBox/abx-plugins/tree/main/abx_plugins/plugins/search_backend_ripgrep) |
+| 🧠 **Similarity** | [Same Vibe](https://mymind.com/pricing) for images | [Local Word2Vec](https://github.com/ArchiveBox/abx-plugins/tree/main/abx_plugins/plugins/search_backend_word2vec) · `similar:` with MiniLM or a custom model |
+| 🎛️ **Combine filters** | [Deep Search](https://mymind.helpscoutdocs.com/article/48-using-search) · Combine terms, exclude with `-` | [Nested `AND`, `OR` & `~`](https://github.com/ArchiveBox/ArchiveBox/blob/HEAD/archivebox/search/language.py) on terms & groups |
+| 🗃️ **Search fields** | Color, object, brand, date, file type & site | Snapshots, tags, folders, owners, crawls, files, plugin results & JSON keys |
+| 🧮 [Django lookups](https://github.com/ArchiveBox/ArchiveBox/blob/HEAD/archivebox/core/smart_folders.py) across related models | — | ✅ Prefix, suffix, range, list & null checks |
+| 📏 **Size & date filters** | `last week` | Capture size in MB or GiB & rolling dates |
+| 🧩 **Plugin results** | — | ✅ Name, number of plugins that saved files or failed |
+| 🔗 Find incoming & outgoing links | — | ✅ linksto: & linkedfrom: |
+| 📂 **Saved searches** | [Smart Spaces](https://mymind.helpscoutdocs.com/article/46-how-to-use-spaces) | [Smart Folders](https://archivebox.io/screenshots/#smart-folder-rule-editor) · Query or visual rules, sort & limit |
+| ⚡ **Search latency** | — | **&lt;100 ms** on a 1.5 TB archive in [S3](https://github.com/ArchiveBox/ArchiveBox/wiki/Setting-Up-Storage) |
+| ⌨️ **Search from** | Apps, Spaces & MCP | Web UI, CLI, REST API, MCP & Smart Folders |
+
+```
+similar:"HTTP caching" AND (tags__name__istartswith:research OR filetype:pdf)
+AND ~(tag:old OR tag:draft) AND created_at__past_days:7
+AND output_size__gte:1KB AND saved_plugins__gte:1 AND ~failed_plugins__gt:0
+```
 
 | ArchiveBox browser imports | Figma design saved as PDF |
 | :---: | :---: |

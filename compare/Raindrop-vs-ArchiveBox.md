@@ -20,7 +20,6 @@
 | 🖍️ [Highlight text](https://help.raindrop.io/highlights) in PDFs & EPUBs | ✅ | ❌ |
 | 🔔 [Remind me by email or push](https://help.raindrop.io/reminders) | ✅ Pro | ❌ |
 | 🔗 [Check for broken links](https://help.raindrop.io/broken-links) | ✅ Pro | ❌ |
-| 🔍 [Full-text search](https://help.raindrop.io/using-search) of saved pages | ✅ [Pro](https://help.raindrop.io/limitations) | ✅ |
 | ✨ **AI tools** | [Stella](https://help.raindrop.io/stella) organizes bookmarks (Pro) | [OpenCode](https://archivebox.io/screenshots/#ai-agent) runs capture tasks |
 | 🧰 **MCP** | [Manage bookmarks](https://developer.raindrop.io/mcp/mcp) (Pro) | [Crawls, imports & search](https://github.com/ArchiveBox/ArchiveBox/tree/HEAD/archivebox/mcp) |
 | ⚡ **Rules** | [External apps](https://help.raindrop.io/integrations) | [Rules Engine](https://archivebox.io/screenshots/#rules) |
@@ -35,7 +34,6 @@
 | 📸 Save HTML, PDF & PNG in one capture | ❌ | ✅ |
 | 🎬 Save video, audio & subtitles | ❌ | ✅ `yt-dlp` |
 | 🎙️ Archive [podcasts](https://plugins.archivebox.io/#podcast_archiver) & [cited papers](https://plugins.archivebox.io/#papersdl) | ❌ | ✅ |
-| 🔗 Find pages that link to a URL | ❌ | ✅ `linksto:` |
 | 🕰️ Open the capture nearest a date | ❌ | ✅ [Memento](https://github.com/ArchiveBox/ArchiveBox/tree/HEAD/archivebox/memento) |
 | 🌐 Export a [filtered view](https://archivebox.io/screenshots/#filtered-snapshot-exports) as a static site | ❌ | ✅ [Local links, CSS & images](https://archivebox.io/screenshots/#static-export-internal-navigation) |
 | 📦 Replay multiple pages offline in one file | ❌ | ✅ [WACZ](https://archivebox.io/screenshots/#wacz-site-export) |
@@ -44,6 +42,22 @@
 | 🕒 Time-stamp [file hashes](https://plugins.archivebox.io/#hashes) | ❌ | ✅ [Open&#8203;Time&#8203;stamps](https://plugins.archivebox.io/#opentimestamps) |
 | 🧾 Save proof of a site’s response | ❌ | ✅ [TLSNotary](https://plugins.archivebox.io/#tlsnotary) |
 | 🖥️ Self-hosting | ❌ | ✅ |
+| 🔍 **Full-text search** | [Pages, PDFs & EPUBs](https://help.raindrop.io/using-search) (Pro) | [SQLite FTS5](https://github.com/ArchiveBox/abx-plugins/tree/main/abx_plugins/plugins/search_backend_sqlite), [Sonic](https://github.com/ArchiveBox/abx-plugins/tree/main/abx_plugins/plugins/search_backend_sonic) & [ripgrep](https://github.com/ArchiveBox/abx-plugins/tree/main/abx_plugins/plugins/search_backend_ripgrep) |
+| 🧠 **Similarity** | [Match by meaning](https://help.raindrop.io/using-search) | [Local Word2Vec](https://github.com/ArchiveBox/abx-plugins/tree/main/abx_plugins/plugins/search_backend_word2vec) · `similar:` with MiniLM or a custom model |
+| 🎛️ **Combine filters** | [All filters, `match:OR`, `-#tag`](https://help.raindrop.io/filters) | [Nested `AND`, `OR` & `~`](https://github.com/ArchiveBox/ArchiveBox/blob/HEAD/archivebox/search/language.py) on terms & groups |
+| 🗃️ **Search fields** | Tags, notes, dates, file types & archive status | Snapshots, tags, folders, owners, crawls, files, plugin results & JSON keys |
+| 🧮 [Django lookups](https://github.com/ArchiveBox/ArchiveBox/blob/HEAD/archivebox/core/smart_folders.py) across related models | — | ✅ Prefix, suffix, range, list & null checks |
+| 📏 **Size & date filters** | Date or month | Capture size in MB or GiB & rolling dates |
+| 🧩 **Plugin results** | — | ✅ Name, number of plugins that saved files or failed |
+| 🔗 Find incoming & outgoing links | — | ✅ linksto: & linkedfrom: |
+| ⚡ **Search latency** | — | **&lt;100 ms** on a 1.5 TB archive in [S3](https://github.com/ArchiveBox/ArchiveBox/wiki/Setting-Up-Storage) |
+| ⌨️ **Search from** | Apps, address bar, API & MCP | Web UI, CLI, REST API, MCP & Smart Folders |
+
+```
+similar:"HTTP caching" AND (tags__name__istartswith:research OR filetype:pdf)
+AND ~(tag:old OR tag:draft) AND created_at__past_days:7
+AND output_size__gte:1KB AND saved_plugins__gte:1 AND ~failed_plugins__gt:0
+```
 
 | ArchiveBox browser imports | Export a filtered view |
 | :---: | :---: |
