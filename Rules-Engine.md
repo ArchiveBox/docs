@@ -6,7 +6,7 @@ A `Crawl` collects URLs. Each saved page is a `Snapshot`. Each [plugin](https://
 
 Open [the Web UI](Usage#ui-usage) → **Admin → Rules** (`/admin/rules/`). Pick an existing rule to edit, or click **New rule**.
 
-![Rules and the Snapshot search for HTTP 429 responses](screenshots/rules/429.png)
+![Tag-blocked-snapshots in the Rules editor](screenshots/rules/blocked.png)
 
 ## What can I automate?
 
@@ -17,20 +17,19 @@ Open [the Web UI](Usage#ui-usage) → **Admin → Rules** (`/admin/rules/`). Pic
 
 ## How a rule works
 
-    Object type    Event                 Snapshot search    Actions
-    Snapshot ----> Capture completed --> HTTP 429? -- yes -> Add tags
-                                            |                429
-                                            no
-                                            |
-                                           Stop
+    Object type    Event                 Snapshot search      Actions
+    Snapshot ----> Capture completed --> Block page? -- yes -> Add tags
+                                             |                 blocked
+                                             no
+                                             |
+                                            Stop
 
-**🏷️ Tag pages that returned HTTP 429 (Too Many Requests)**
+**🏷️ Find pages that returned HTTP 429 (Too Many Requests)**
 
-1. Choose `Snapshot` → `Capture completed`.
-2. Enter `headers__status:429` in [`Snapshot search`](Setting-up-Search). The [`headers` plugin](https://github.com/ArchiveBox/abx-plugins/tree/main/abx_plugins/plugins/headers) records the final HTTP status of the page itself.
-3. Choose `Add tags` and enter `429`. Check **Preview**, then choose **Save rule** → **Match new records going forward**.
+Open `Tag-blocked-snapshots` and check **Preview**. The rule checks the final HTTP status from the [`headers` plugin](https://github.com/ArchiveBox/abx-plugins/tree/main/abx_plugins/plugins/headers). A `429` gets the same `blocked` tag as a `403`, a `503` or a CAPTCHA that never cleared.
 
-Search for `tags__name__exact:429` to find those pages later. To find all kinds of block pages, use the built-in `Tag-blocked-snapshots` rule and search for `tags:blocked`.
+- Search for `tags:blocked` to see all the pages the rule tagged.
+- Use [`Snapshot search`](Setting-up-Search) to narrow the results to `tags:blocked headers__status:429`.
 
 **🔗 Follow links only on GitHub issue lists**
 
