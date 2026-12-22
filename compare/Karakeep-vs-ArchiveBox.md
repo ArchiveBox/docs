@@ -1,6 +1,6 @@
 | Karakeep bookmarks | ArchiveBox snapshot grid |
 | :---: | :---: |
-| <img src="https://karakeep.com/_astro/hero-dashboard.Ck8gTRJA_Z1kpvx0.webp" alt="Karakeep bookmarks" width="420"> | <img src="https://archivebox.io/screenshots/snapshots-grid-desktop.png" alt="ArchiveBox snapshot grid" width="420"> |
+| <img src="https://raw.githubusercontent.com/karakeep-app/karakeep/8c52a34b7b415dfd507bbb099fd817ca2f9ca709/screenshots/homepage.png" alt="Karakeep bookmarks" width="420"> | <img src="https://archivebox.io/screenshots/snapshots-grid-desktop.png" alt="ArchiveBox snapshot grid" width="420"> |
 
 | Feature | [Karakeep](https://karakeep.com/) | [Archive&#8203;Box](https://github.com/ArchiveBox/ArchiveBox) |
 | :--- | :---: | :---: |
