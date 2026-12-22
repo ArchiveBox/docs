@@ -32,7 +32,7 @@ Open [the Web UI](Usage#ui-usage) → **Admin → Rules** (`/admin/rules/`). Pic
        archiveresult__chrome__on_snapshot__30_chrome_navigate__failed__output_json__status__iregex:"^429$" OR
        archiveresult__chrome__on_snapshot__30_chrome_navigate__failed__output_str__iregex:"^HTTP 429"
 
-3. Choose `Add tags` and enter `blocked`. Click **Preview** to inspect the matching pages, then **Save rule**.
+3. Choose `Add tags` and enter `blocked`. Check the matches in **Preview**, then choose **Save rule** → **Match new records going forward**.
 
 **🔗 Follow links only on GitHub issue lists**
 
@@ -45,26 +45,26 @@ ArchiveBox follows links from [the issue list](https://github.com/ArchiveBox/Arc
 ## When do rules run?
 
     New event -----------+
-    Check periodically --+--> Match --> Event input --> Run actions in order
-    Run now -------------+       |           |
-                                 |           +--> Preview (up to 5)
-                                 +--------------> Dry run (count all)
+    Check periodically --+--> Match --> Event input --> Actions in order
+    Existing records ----+       |           |
+                                 +-----------+--> Preview
 
-| Choose | What happens |
+**Preview** updates as you edit. It shows up to five matches with their `Event input` and `Planned actions`. A count like `1,024+` means at least 1,024 matches.
+
+| Choose under `Save rule` | What happens |
 | --- | --- |
-| `Enabled` | Apply the rule as events happen, e.g. when you add a tag. |
-| `Check periodically` | Recheck a saved `Snapshot search` over time, e.g. find a capture that's been running for two days. |
-| `Preview` | See the first five matches, their `Event input` and `Planned actions`. |
-| `Dry run` | Count all matches without running any actions. |
-| `Run now` | Apply the saved rule to existing records in batches. Follow progress in `Activity`, pause, resume or cancel. |
+| `Match new records going forward` | Apply the rule as events happen, e.g. when you add a tag. |
+| `Also apply to all existing records` | Also run the actions on every current match in batches. |
 
-To tag past captures, open `Tag-blocked-snapshots` → **Preview** → **Dry run**. Check the count in **Activity**, then open the rule and click **Run now**. You can run a saved rule once with `Enabled` off.
+- **Tag older captures** — Open `Tag-blocked-snapshots` → **Save rule** → **Also apply to all existing records**. Follow progress in **Activity** to pause, resume or cancel.
+- **Run once** — Switch `Enabled` off and choose `Apply to existing records only`.
+- **Recheck a search** — Use `Check periodically` with a `Snapshot search`, e.g. to find captures stuck for two days.
 
 ![Preview of matching pages and actions in the Rules editor](screenshots/rules/preview.png)
 
 ## Which records match?
 
-| Object type | Event | As it happens | `Run now` |
+| Object type | Event | As it happens | Existing records |
 | --- | --- | --- | --- |
 | `Snapshot` | `Capture completed` | A page finishes capturing | Finished snapshots with no pending retry |
 | `Snapshot` | `Tagged` | You add a tag | Each matching tag on each snapshot |
@@ -75,14 +75,14 @@ To tag past captures, open `Tag-blocked-snapshots` → **Preview** → **Dry run
 | `ArchiveResult` | `Capture completed` | One plugin finishes | Finished plugin results, including failures |
 | `Process` | `Exited` | A command exits | Commands that have exited |
 | `ImporterRun` | `Completed` | An import ends | Finished imports, including failures |
-| `Snapshot` | `Relationship added` | A relationship changes, e.g. a tag is added | One match per populated relationship |
+| `User` | `Relationship added` | You add a user to a group | Users who belong to a group when you choose `Groups` |
 | Any object | `Created`, `Updated` | A record is saved | Existing records with their current fields |
 
-Open **Events** for the full list. Plugins can supply matches for custom events. `Run now` uses current records. `Deleted`, `Untagged` and `Removed from folder` need the original change and run when it happens.
+Open **Events** for the full list. Plugins can supply matches for custom events. `Deleted`, `Untagged` and `Removed from folder` need the original change and run when it happens.
 
 ## What does each action receive?
 
-New events and `Run now` pass the same fields to the same actions. Expand `Event input` in **Preview** to see the JSON for a match. For example, `Any tag` on a paper tagged `research` and `physics` gives two matches, each with its own `tag_name`.
+New events and existing records pass the same fields to the same actions. Expand `Event input` in **Preview** to see the JSON for a match. For example, `Any tag` on a paper tagged `research` and `physics` gives two matches, each with its own `tag_name`.
 
 - **Add tags**, **Move to folder** and **Set visibility** act on the matching snapshot.
 - **Send HTTP request** fills in fields like `{{url}}`, `{{tag_name}}` and `{{event}}` in the URL, headers and JSON body. Send `{"paper": "{{url}}", "topic": "{{tag_name}}"}` to your reading list.
