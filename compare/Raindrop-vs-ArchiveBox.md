@@ -6,10 +6,12 @@
 | :--- | :---: | :---: |
 | 🗓️ **Page history** | [One copy per bookmark](https://help.raindrop.io/web-archive) (Pro) | Multiple dated snapshots |
 | 📑 **Browser** | [Save tabs as a session](https://help.raindrop.io/tabs) | [Save tabs, history, PNGs & MHTML](https://github.com/ArchiveBox/archivebox-browser-extension) |
-| 📂 **Organize** | Collections & tags | Folders, Smart Folders & tags |
+| 📂 **Organize** | Collections & tags | Folders & tags |
+| 🔍 **Search** | [Full text (Pro) & semantic search](https://help.raindrop.io/using-search) | Full text & local semantic search with [Word2Vec](https://github.com/ArchiveBox/abx-plugins/tree/main/abx_plugins/plugins/search_backend_word2vec) |
+| 🎛️ **Filters** | [Tags, dates, file types, `match:OR` & exclusions](https://help.raindrop.io/filters) | [Smart Folders](https://archivebox.io/screenshots/#smart-folder-rule-editor) · Nested `AND`, `OR`, `~` & [Django lookups](https://github.com/ArchiveBox/ArchiveBox/blob/HEAD/archivebox/core/smart_folders.py) across related models |
 | 📢 **Publish** | [Public collections & embeds](https://help.raindrop.io/public-page) | [Live index, RSS & static sites](https://archivebox.io/screenshots/#static-site-export) |
 | 📤 **Export** | [HTML, CSV & TXT](https://help.raindrop.io/export) · [RSS](https://help.raindrop.io/integrations/rss) | [RSS, CSV, JSONL & TXT](https://archivebox.io/screenshots/#current-view-export-menu) · [WACZ](https://archivebox.io/screenshots/#wacz-site-export) · [Static HTML ZIP](https://archivebox.io/screenshots/#static-site-export) |
-| 📦 **Storage** | Raindrop.io cloud | Your disk, NAS or [object storage](https://github.com/ArchiveBox/ArchiveBox/wiki/Setting-Up-Storage) |
+| 📦 **Storage** | Raindrop.io cloud | [Disk, NAS, S3, Azure, GCS & SFTP](https://github.com/ArchiveBox/ArchiveBox/wiki/Setting-Up-Storage)<br>**&lt;100 ms** searches on 1.5 TB in S3 |
 | 🧩 **Choose plugins per site** | ❌ | ✅ [100+ plugins](https://plugins.archivebox.io/) |
 | 🤖 [AI-powered importers](https://plugins.archivebox.io/#importers_browser) | ❌ | ✅ OpenCode writes & repairs import scripts |
 | 📑 Crawl [links in DOCX, PPTX & XLSX](https://plugins.archivebox.io/#parse_txt_urls) | ❌ | ✅ Even in formulas |
@@ -42,22 +44,6 @@
 | 🕒 Time-stamp [file hashes](https://plugins.archivebox.io/#hashes) | ❌ | ✅ [Open&#8203;Time&#8203;stamps](https://plugins.archivebox.io/#opentimestamps) |
 | 🧾 Save proof of a site’s response | ❌ | ✅ [TLSNotary](https://plugins.archivebox.io/#tlsnotary) |
 | 🖥️ Self-hosting | ❌ | ✅ |
-| 🔍 **Full-text search** | [Pages, PDFs & EPUBs](https://help.raindrop.io/using-search) (Pro) | [SQLite FTS5](https://github.com/ArchiveBox/abx-plugins/tree/main/abx_plugins/plugins/search_backend_sqlite), [Sonic](https://github.com/ArchiveBox/abx-plugins/tree/main/abx_plugins/plugins/search_backend_sonic) & [ripgrep](https://github.com/ArchiveBox/abx-plugins/tree/main/abx_plugins/plugins/search_backend_ripgrep) |
-| 🧠 **Similarity** | [Match by meaning](https://help.raindrop.io/using-search) | [Local Word2Vec](https://github.com/ArchiveBox/abx-plugins/tree/main/abx_plugins/plugins/search_backend_word2vec) · `similar:` with MiniLM or a custom model |
-| 🎛️ **Combine filters** | [All filters, `match:OR`, `-#tag`](https://help.raindrop.io/filters) | [Nested `AND`, `OR` & `~`](https://github.com/ArchiveBox/ArchiveBox/blob/HEAD/archivebox/search/language.py) on terms & groups |
-| 🗃️ **Search fields** | Tags, notes, dates, file types & archive status | Snapshots, tags, folders, owners, crawls, files, plugin results & JSON keys |
-| 🧮 [Django lookups](https://github.com/ArchiveBox/ArchiveBox/blob/HEAD/archivebox/core/smart_folders.py) across related models | — | ✅ Prefix, suffix, range, list & null checks |
-| 📏 **Size & date filters** | Date or month | Capture size in MB or GiB & rolling dates |
-| 🧩 **Plugin results** | — | ✅ Name, number of plugins that saved files or failed |
-| 🔗 Find incoming & outgoing links | — | ✅ linksto: & linkedfrom: |
-| ⚡ **Search latency** | — | **&lt;100 ms** on a 1.5 TB archive in [S3](https://github.com/ArchiveBox/ArchiveBox/wiki/Setting-Up-Storage) |
-| ⌨️ **Search from** | Apps, address bar, API & MCP | Web UI, CLI, REST API, MCP & Smart Folders |
-
-```
-similar:"HTTP caching" AND (tags__name__istartswith:research OR filetype:pdf)
-AND ~(tag:old OR tag:draft) AND created_at__past_days:7
-AND output_size__gte:1KB AND saved_plugins__gte:1 AND ~failed_plugins__gt:0
-```
 
 | ArchiveBox browser imports | Export a filtered view |
 | :---: | :---: |

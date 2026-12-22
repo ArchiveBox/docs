@@ -6,7 +6,9 @@
 | :--- | :---: | :---: |
 | 🗂️ **Organize** | [Multiple lists](https://docs.karakeep.com/help/lists/) & tags | One folder & multiple tags |
 | 📄 **Page capture** | [Monolith](https://docs.karakeep.com/) & page images | SingleFile, Wget, PDF, PNG, WARC & WACZ |
-| 💽 **Storage** | [Disk & S3](https://docs.karakeep.com/configuration/environment-variables/) | [Disk, NAS, S3, Azure, GCS & SFTP](https://github.com/ArchiveBox/ArchiveBox/wiki/Setting-Up-Storage) |
+| 🔍 **Search** | [Full text & semantic search](https://docs.karakeep.com/) | Full text & local semantic search with [Word2Vec](https://github.com/ArchiveBox/abx-plugins/tree/main/abx_plugins/plugins/search_backend_word2vec) |
+| 🎛️ **Filters** | [Smart lists](https://docs.karakeep.com/help/search-query-language/) · Group with `and` & `or`, negate terms with `-` | [Smart Folders](https://archivebox.io/screenshots/#smart-folder-rule-editor) · Nested `AND`, `OR`, `~` & [Django lookups](https://github.com/ArchiveBox/ArchiveBox/blob/HEAD/archivebox/core/smart_folders.py) across related models |
+| 💽 **Storage** | [Disk & S3](https://docs.karakeep.com/configuration/environment-variables/) | [Disk, NAS, S3, Azure, GCS & SFTP](https://github.com/ArchiveBox/ArchiveBox/wiki/Setting-Up-Storage)<br>**&lt;100 ms** searches on 1.5 TB in S3 |
 | 📢 **Sharing** | [Public & shared lists](https://docs.karakeep.com/help/lists/) | Public, unlisted & private snapshots |
 | 📤 **Export** | [HTML & JSON](https://github.com/karakeep-app/karakeep/blob/main/apps/web/app/api/bookmarks/export/route.tsx) · RSS | [RSS, CSV, JSONL & TXT](https://archivebox.io/screenshots/#current-view-export-menu) · [WACZ](https://archivebox.io/screenshots/#wacz-site-export) · [Static HTML ZIP](https://archivebox.io/screenshots/#static-site-export) |
 | 🧩 **Choose plugins per site** | ❌ | ✅ [100+ plugins](https://plugins.archivebox.io/) |
@@ -43,23 +45,6 @@
 | 🧾 Save proof of a site’s response | ❌ | ✅ [TLSNotary](https://plugins.archivebox.io/#tlsnotary) |
 | 🗄️ Dedupe files across captures | ❌ | ✅ |
 | 🖥️ Open source & self-hosting | ✅ | ✅ |
-| 🔍 **Full-text search** | [Full text](https://docs.karakeep.com/) | [SQLite FTS5](https://github.com/ArchiveBox/abx-plugins/tree/main/abx_plugins/plugins/search_backend_sqlite), [Sonic](https://github.com/ArchiveBox/abx-plugins/tree/main/abx_plugins/plugins/search_backend_sonic) & [ripgrep](https://github.com/ArchiveBox/abx-plugins/tree/main/abx_plugins/plugins/search_backend_ripgrep) |
-| 🧠 **Similarity** | [Semantic search](https://docs.karakeep.com/) | [Local Word2Vec](https://github.com/ArchiveBox/abx-plugins/tree/main/abx_plugins/plugins/search_backend_word2vec) · `similar:` with MiniLM or a custom model |
-| 🎛️ **Combine filters** | [`and`, `or`, `()` & `-` or `!` on terms](https://docs.karakeep.com/help/search-query-language/) | [Nested `AND`, `OR` & `~`](https://github.com/ArchiveBox/ArchiveBox/blob/HEAD/archivebox/search/language.py) on terms & groups |
-| 🗃️ **Search fields** | Lists, notes, tags, highlights, RSS feeds & age | Snapshots, tags, folders, owners, crawls, files, plugin results & JSON keys |
-| 🧮 [Django lookups](https://github.com/ArchiveBox/ArchiveBox/blob/HEAD/archivebox/core/smart_folders.py) across related models | — | ✅ Prefix, suffix, range, list & null checks |
-| 📏 **Size & date filters** | `age:<7d` | Capture size in MB or GiB & rolling dates |
-| 🧩 **Plugin results** | — | ✅ Name, number of plugins that saved files or failed |
-| 🔗 Find incoming & outgoing links | — | ✅ linksto: & linkedfrom: |
-| 📂 **Saved searches** | Smart lists | [Smart Folders](https://archivebox.io/screenshots/#smart-folder-rule-editor) · Query or visual rules, sort & limit |
-| ⚡ **Search latency** | — | **&lt;100 ms** on a 1.5 TB archive in [S3](https://github.com/ArchiveBox/ArchiveBox/wiki/Setting-Up-Storage) |
-| ⌨️ **Search from** | Web UI, CLI, API & MCP | Web UI, CLI, REST API, MCP & Smart Folders |
-
-```
-similar:"HTTP caching" AND (tags__name__istartswith:research OR filetype:pdf)
-AND ~(tag:old OR tag:draft) AND created_at__past_days:7
-AND output_size__gte:1KB AND saved_plugins__gte:1 AND ~failed_plugins__gt:0
-```
 
 | ArchiveBox rule triggers | Python & shell actions |
 | :---: | :---: |
