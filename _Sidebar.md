@@ -39,6 +39,7 @@
 ### Features & Integrations
 
  - 📅 [[Scheduled Archiving]]
+ - ⚡ [Rules Engine](Rules-Engine)
  - 👁️ [[Change Detection]]
  - 🔎 [[OSINT Preservation]]
  - 🧮 [[Archiving URLs from Google Sheets]]
