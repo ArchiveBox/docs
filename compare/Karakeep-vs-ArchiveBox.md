@@ -4,47 +4,24 @@
 
 | Feature | [Karakeep](https://karakeep.com/) | [ArchiveBox](https://github.com/ArchiveBox/ArchiveBox) |
 | :--- | :---: | :---: |
-| 🗂️ **Organize** | [Multiple lists](https://docs.karakeep.com/help/lists/) & tags | One folder & multiple tags |
-| 📄 **Page capture** | [Monolith](https://docs.karakeep.com/) & page images | SingleFile, Wget, PDF, PNG, WARC & WACZ |
-| 🔍 **Search** | [Full text & semantic search](https://docs.karakeep.com/) | Full text & local semantic search with [Word2Vec](https://github.com/ArchiveBox/abx-plugins/tree/main/abx_plugins/plugins/search_backend_word2vec) |
+| 📑 **Browser** | [Pages, tags & SingleFile copies](https://github.com/karakeep-app/karakeep/blob/main/apps/browser-extension/src/SavePage.tsx) | [Tabs, history, auto-save by URL & MHTML](https://github.com/ArchiveBox/archivebox-browser-extension) · [Signed-in profiles](https://archivebox.io/screenshots/#persona-browser-state) |
+| 📸 **Capture** | [Monolith, PDF & page images](https://github.com/karakeep-app/karakeep/blob/main/apps/workers/workers/crawlerWorker.ts) | [Dated snapshots](https://github.com/ArchiveBox/ArchiveBox/tree/HEAD/archivebox/memento) · SingleFile, Wget, PDF, PNG & WARC |
+| 📖 **Reading** | [Highlights & reading position](https://github.com/karakeep-app/karakeep/blob/main/apps/web/components/dashboard/preview/ReaderView.tsx) · [Offline lists](https://github.com/karakeep-app/karakeep/blob/main/apps/mobile/lib/offlineDownloadPrefs.ts) | [Reader view](https://plugins.archivebox.io/#readability), [recipes](https://plugins.archivebox.io/#recipes) & offline copies |
+| 🎬 **Media** | [Images, PDFs & video via `yt-dlp`](https://github.com/karakeep-app/karakeep/blob/main/apps/web/components/dashboard/preview/LinkViewMenu.tsx) | [Video, audio & subtitles](https://plugins.archivebox.io/#ytdlp), [galleries](https://plugins.archivebox.io/#gallerydl) & [podcasts](https://plugins.archivebox.io/#podcast_archiver) |
+| 📂 **Organize** | [Multiple lists, tags](https://docs.karakeep.com/help/lists/) & [standalone notes](https://docs.karakeep.com/help/bookmarking/) | Nested folders, tags & [domain graphs](https://archivebox.io/screenshots/#graph-explorer) |
+| 🔍 **Search** | [Full text, hybrid & semantic](https://github.com/karakeep-app/karakeep/blob/main/apps/web/components/dashboard/search/SearchModeSelector.tsx) | Full text, [OCR](https://plugins.archivebox.io/#liteparse) & [local semantic search (Word2Vec)](https://github.com/ArchiveBox/abx-plugins/tree/main/abx_plugins/plugins/search_backend_word2vec) |
 | 🎛️ **Filters** | [Smart lists](https://docs.karakeep.com/help/search-query-language/) · Group with `and` & `or`, negate terms with `-` | [Smart Folders](https://archivebox.io/screenshots/#smart-folder-rule-editor) · Nested `AND`, `OR`, `~` & [Django lookups](https://github.com/ArchiveBox/ArchiveBox/blob/HEAD/archivebox/core/smart_folders.py) across related models |
-| 💽 **Storage** | [Disk & S3](https://docs.karakeep.com/configuration/environment-variables/) | [Disk, NAS, S3, Azure, GCS & SFTP](https://github.com/ArchiveBox/ArchiveBox/wiki/Setting-Up-Storage)<br>**&lt;100 ms** searches on 1.5 TB in S3 |
-| 📢 **Sharing** | [Public & shared lists](https://docs.karakeep.com/help/lists/) | Public, unlisted & private snapshots |
-| 📤 **Export** | [HTML & JSON](https://github.com/karakeep-app/karakeep/blob/main/apps/web/app/api/bookmarks/export/route.tsx) · RSS | [RSS, CSV, JSONL & TXT](https://archivebox.io/screenshots/#current-view-export-menu) · [WACZ](https://archivebox.io/screenshots/#wacz-site-export) · [Static HTML ZIP](https://archivebox.io/screenshots/#static-site-export) |
-| 🧩 **Choose plugins per site** | ❌ | ✅ [100+ plugins](https://plugins.archivebox.io/) |
-| 🤖 [AI-powered importers](https://plugins.archivebox.io/#importers_browser) | ❌ | ✅ OpenCode writes & repairs import scripts |
-| 📑 Crawl [links in DOCX, PPTX & XLSX](https://plugins.archivebox.io/#parse_txt_urls) | ❌ | ✅ Even in formulas |
-| 🔎 Find [social links in saved HTML & text](https://plugins.archivebox.io/#parse_social_urls) | ❌ | ✅ |
-| 📅 Browse [calendar feeds & invites](https://plugins.archivebox.io/#calendar) offline | ❌ | ✅ ICS |
-| 🥘 Save [recipes & cook times](https://plugins.archivebox.io/#recipes) | ❌ | ✅ |
-| 👥 Invite viewers & editors per list | ✅ | ❌ |
-| 📝 Save [notes without a URL](https://docs.karakeep.com/help/bookmarking/) | ✅ | ❌ |
-| 🖍️ Highlight article text | ✅ | ❌ |
-| 🎬 Save video with `yt-dlp` | ✅ | ✅ |
-| 🏷️ AI tags & summaries | ✅ | ✅ |
-| 📰 Read & publish RSS feeds | ✅ | ✅ |
-| 🔌 **API, CLI & MCP** | [Edit lists, links & tags](https://docs.karakeep.com/integrations/mcp/) | [Run crawls, manage imports & search](https://github.com/ArchiveBox/ArchiveBox/tree/HEAD/archivebox/mcp) |
-| ⚡ **Rule triggers** | [Saves, lists & tags](https://docs.karakeep.com/help/advanced-workflows/) | [Any event on any registered model](https://archivebox.io/screenshots/#rule-events) |
-| ⚙️ **Rule actions** | Tag, file, favorite & archive | [Run Python, shell scripts & the CLI](https://archivebox.io/screenshots/#rule-scripts), call APIs & send webhooks |
-| 🔔 **Webhooks** | [Bookmark events](https://docs.karakeep.com/help/advanced-workflows/) | [Custom HTTP headers & JSON from event data](https://archivebox.io/screenshots/#rule-event-input) |
-| 🧰 Run the CLI or Python API from a rule | ❌ | ✅ [Rules Engine](https://archivebox.io/screenshots/#rules) |
-| 📋 Logs & exit codes for each action | ❌ | ✅ [Process logs](https://archivebox.io/screenshots/#rule-process-logs) |
-| 🏷️ Start a crawl by adding a tag | ❌ | ✅ `depth=1` |
-| 👤 [Sync browser profiles](https://github.com/ArchiveBox/archivebox-browser-extension) for signed-in crawls | ❌ | ✅ [Personas](https://archivebox.io/screenshots/#persona-browser-state) |
-| 🕷️ [Crawl linked pages on a schedule](https://github.com/ArchiveBox/ArchiveBox/wiki/Scheduled-Archiving) | ❌ | ✅ |
-| 🕸️ [Crawl a domain from its sitemap](https://archivebox.io/screenshots/#domain-capture-options) | ❌ | ✅ |
-| 📋 Limit a crawl by time, size & URL count | ❌ | ✅ |
-| 🔁 Retry only failed plugins | ❌ | ✅ |
-| 💬 Save [forum threads](https://plugins.archivebox.io/#forumdl) as WARC or JSONL | ❌ | ✅ |
-| 🌐 Log [DNS](https://plugins.archivebox.io/#dns), [HTTP headers](https://plugins.archivebox.io/#headers) & [TLS certs](https://plugins.archivebox.io/#sslcerts) | ❌ | ✅ |
-| 🗺️ Map links between crawled domains | ❌ | ✅ [Graph Explorer](https://archivebox.io/screenshots/#graph-explorer) |
-| 🕰️ Open the capture nearest a date | ❌ | ✅ [Memento](https://github.com/ArchiveBox/ArchiveBox/tree/HEAD/archivebox/memento) |
-| 🌐 Export a [filtered view](https://archivebox.io/screenshots/#filtered-snapshot-exports) as a static site | ❌ | ✅ [Local links, CSS & images](https://archivebox.io/screenshots/#static-export-internal-navigation) |
-| 📦 Replay multiple pages offline in one file | ❌ | ✅ [WACZ](https://archivebox.io/screenshots/#wacz-site-export) |
-| 🕒 Time-stamp [file hashes](https://plugins.archivebox.io/#hashes) | ❌ | ✅ [Open&#8203;Time&#8203;stamps](https://plugins.archivebox.io/#opentimestamps) |
-| 🧾 Save proof of a site’s response | ❌ | ✅ [TLSNotary](https://plugins.archivebox.io/#tlsnotary) |
-| 🗄️ Dedupe files across captures | ❌ | ✅ |
-| 🖥️ Open source & self-hosting | ✅ | ✅ |
+| ✨ **AI tools** | [Custom tagging prompts](https://github.com/karakeep-app/karakeep/blob/main/apps/workers/workers/inference/tagging.ts), summaries & [OCR](https://github.com/karakeep-app/karakeep/blob/main/apps/workers/workers/assetPreprocessingWorker.ts) | [OpenCode](https://archivebox.io/screenshots/#ai-agent) · Tags, summaries & capture tasks |
+| 📥 **Import** | [Bookmark HTML, CSV, JSON](https://github.com/karakeep-app/karakeep/blob/main/apps/web/components/settings/ImportExport.tsx) & RSS | [Bookmarks](https://plugins.archivebox.io/#parse_netscape_urls), [RSS](https://plugins.archivebox.io/#importer_rss) & [AI-powered importers](https://plugins.archivebox.io/#importers_browser) that write & repair scripts |
+| 🕸️ **Crawling** | ❌ | ✅ [Crawl links & sitemaps on a schedule](https://archivebox.io/screenshots/#domain-capture-options) · [Find links in DOCX, PPTX & XLSX](https://plugins.archivebox.io/#parse_txt_urls) |
+| ⚡ **Rules** | [Bookmark, list & tag rules](https://github.com/karakeep-app/karakeep/blob/main/packages/trpc/lib/ruleEngine.ts) · Archive, tag or save a full copy · [Webhooks](https://github.com/karakeep-app/karakeep/blob/main/packages/shared/types/webhooks.ts) | [Rules Engine](https://archivebox.io/screenshots/#rules) · [Any event on any registered model](https://archivebox.io/screenshots/#rule-events) → [Python API, shell, CLI](https://archivebox.io/screenshots/#rule-scripts) & webhooks |
+| 🧩 **Plugins** | ❌ | ✅ [100+ plugins](https://plugins.archivebox.io/) · Choose by site & retry failures |
+| 🔌 **API & MCP** | [API, CLI & MCP](https://docs.karakeep.com/integrations/mcp/) | [REST API, CLI & MCP](https://github.com/ArchiveBox/ArchiveBox/tree/HEAD/archivebox/mcp) |
+| 👥 **Sharing** | [Public lists](https://docs.karakeep.com/help/lists/) & [viewer or editor invites](https://github.com/karakeep-app/karakeep/blob/main/apps/web/components/dashboard/lists/ManageCollaboratorsModal.tsx) | Public, unlisted & private snapshots · [Static sites](https://archivebox.io/screenshots/#static-site-export) |
+| 💽 **Storage** | [Disk & S3](https://docs.karakeep.com/configuration/environment-variables/) | [Disk, NAS, S3, Azure, GCS & SFTP](https://github.com/ArchiveBox/ArchiveBox/wiki/Setting-Up-Storage) · File dedupe<br>**&lt;100 ms** searches on 1.5 TB in S3 |
+| 📤 **Export** | [HTML & JSON](https://github.com/karakeep-app/karakeep/blob/main/apps/web/app/api/bookmarks/export/route.tsx) · RSS · [Data & files as tar.gz](https://github.com/karakeep-app/karakeep/blob/main/apps/cli/src/commands/dump.ts) | [RSS, CSV, JSONL & TXT](https://archivebox.io/screenshots/#current-view-export-menu) · [WACZ replay](https://archivebox.io/screenshots/#wacz-site-export) · [Static HTML ZIP with CSS](https://archivebox.io/screenshots/#static-export-internal-navigation) |
+| 🧾 **Evidence** | ❌ | ✅ [HTTP headers](https://plugins.archivebox.io/#headers), [hashes](https://plugins.archivebox.io/#hashes), [Open&#8203;Time&#8203;stamps](https://plugins.archivebox.io/#opentimestamps) & [TLSNotary](https://plugins.archivebox.io/#tlsnotary) |
+| 🖥️ **Self-hosting** | ✅ Open source | ✅ Open source |
 
 | ArchiveBox rule triggers | Python & shell actions |
 | :---: | :---: |
@@ -52,53 +29,33 @@
 
 | Site | [Karakeep](https://karakeep.com/) | ArchiveBox<br>📥 Importers · 🔗 Plugins |
 | :--- | :---: | :--- |
-| Reddit | [Media via `yt-dlp`](https://docs.karakeep.com/) | [📥](https://plugins.archivebox.io/#importers_browser "importers_browser") Your posts, replies, saved posts & saved comments<br>[🔗](https://plugins.archivebox.io/#mercury "mercury") Post, author, nested replies, [galleries](https://plugins.archivebox.io/#gallerydl) & [video](https://plugins.archivebox.io/#ytdlp) |
-| X (Twitter) | [Post embeds](https://github.com/karakeep-app/karakeep/blob/main/apps/web/components/dashboard/preview/content-renderers/XRenderer.tsx) | [📥](https://plugins.archivebox.io/#importers_browser "importers_browser") Your posts, replies, bookmarks, likes & accounts you follow<br>[🔗](https://plugins.archivebox.io/#gallerydl "gallerydl") Photos, lists & media timelines, [videos & media in link previews](https://plugins.archivebox.io/#ytdlp) |
-| YouTube | [Video player](https://github.com/karakeep-app/karakeep/blob/main/apps/web/components/dashboard/preview/content-renderers/YouTubeRenderer.tsx) & `yt-dlp` | [📥](https://plugins.archivebox.io/#importer_rss "importer_rss") New videos from channel feeds<br>[🔗](https://plugins.archivebox.io/#ytdlp "ytdlp") Playlists, [Liked videos & Watch Later](https://github.com/yt-dlp/yt-dlp/blob/master/yt_dlp/extractor/youtube/_redirect.py) when signed in<br>[🔗](https://plugins.archivebox.io/#ytdlp "ytdlp") Video, audio, SRT captions & thumbnails |
+| Reddit | [Post text, metadata & thumbnails](https://github.com/karakeep-app/karakeep/blob/main/apps/workers/workers/utils/html/sites/reddit/metascraper.ts) | [📥](https://plugins.archivebox.io/#importers_browser "importers_browser") Your posts & replies, saved posts & comments<br>[🔗](https://plugins.archivebox.io/#mercury "mercury") Post, author, nested replies, [galleries](https://plugins.archivebox.io/#gallerydl) & [video](https://plugins.archivebox.io/#ytdlp) |
+| X (Twitter) | [Post embeds](https://github.com/karakeep-app/karakeep/blob/main/apps/web/components/dashboard/preview/content-renderers/XRenderer.tsx) | [📥](https://plugins.archivebox.io/#importers_browser "importers_browser") Your posts, replies, bookmarks, likes & accounts you follow<br>[🔗](https://plugins.archivebox.io/#gallerydl "gallerydl") Photos, lists, timelines & [videos in posts or previews](https://plugins.archivebox.io/#ytdlp) |
+| YouTube | [Video metadata](https://github.com/karakeep-app/karakeep/blob/main/apps/workers/workers/utils/html/sites/youtube/metascraper.ts), player & `yt-dlp` | [📥](https://plugins.archivebox.io/#importer_rss) Channel feeds<br>[🔗](https://plugins.archivebox.io/#ytdlp) Playlists, [likes & Watch Later](https://github.com/yt-dlp/yt-dlp/blob/master/yt_dlp/extractor/youtube/_redirect.py), video, audio, captions & thumbnails |
 | Instagram | [Posts & Reels with captions](https://github.com/karakeep-app/karakeep/blob/main/apps/web/components/dashboard/preview/content-renderers/InstagramRenderer.tsx) | [📥](https://plugins.archivebox.io/#importers_browser "importers_browser") Your posts, photos, comments, likes & accounts you follow<br>[🔗](https://plugins.archivebox.io/#gallerydl "gallerydl") Carousels, Reels, Stories & saved collections |
-| Facebook | [Media via `yt-dlp`](https://docs.karakeep.com/) | [📥](https://plugins.archivebox.io/#importers_browser "importers_browser") Your posts, comments, photos, likes, reactions & accounts you follow<br>[🔗](https://plugins.archivebox.io/#gallerydl "gallerydl") Albums & [videos](https://plugins.archivebox.io/#ytdlp) |
+| Facebook | [Reader view](https://github.com/karakeep-app/karakeep/blob/main/apps/workers/workers/utils/html/sites/meta.ts) & `yt-dlp` | [📥](https://plugins.archivebox.io/#importers_browser "importers_browser") Your posts, comments, photos, likes, reactions & accounts you follow<br>[🔗](https://plugins.archivebox.io/#gallerydl "gallerydl") Albums & [videos](https://plugins.archivebox.io/#ytdlp) |
 | Bluesky | [Media via `yt-dlp`](https://docs.karakeep.com/) | [🔗](https://plugins.archivebox.io/#gallerydl "gallerydl") Posts, replies, likes, bookmarks, feeds & media |
-| TikTok | [Video player](https://github.com/karakeep-app/karakeep/blob/main/apps/web/components/dashboard/preview/content-renderers/TikTokRenderer.tsx) & `yt-dlp` | [🔗](https://plugins.archivebox.io/#ytdlp "ytdlp") Video, audio & metadata |
-| Pinterest | — | [🔗](https://plugins.archivebox.io/#pinterest "pinterest") Pin, image, creator, source link & comments · [All Pins on a profile](https://plugins.archivebox.io/#gallerydl) |
-| Telegram | — | [🔗](https://plugins.archivebox.io/#telegram "telegram") Public posts, link previews & comments |
-| WhatsApp | — | [🔗](https://plugins.archivebox.io/#whatsapp "whatsapp") Channel updates, timestamps & reactions |
-| Vimeo | [Media via `yt-dlp`](https://docs.karakeep.com/) | [🔗](https://plugins.archivebox.io/#ytdlp "ytdlp") Video, subtitles & metadata |
-| Twitch | [Media via `yt-dlp`](https://docs.karakeep.com/) | [🔗](https://plugins.archivebox.io/#ytdlp "ytdlp") Broadcasts & clips |
-| Sound&#8203;Cloud | [Media via `yt-dlp`](https://docs.karakeep.com/) | [🔗](https://plugins.archivebox.io/#ytdlp "ytdlp") Audio, cover art & track metadata |
-| Flickr & Imgur | — | [🔗](https://plugins.archivebox.io/#gallerydl "gallerydl") Albums, galleries, favorites & image metadata |
+| Pinterest, Flickr & Imgur | — | [🔗](https://plugins.archivebox.io/#pinterest) Pins with creators, sources & comments · [Albums, galleries & favorites](https://plugins.archivebox.io/#gallerydl) |
+| Telegram & WhatsApp | — | [🔗](https://plugins.archivebox.io/#telegram) Telegram posts & comments · [WhatsApp updates & reactions](https://plugins.archivebox.io/#whatsapp) |
+| TikTok, Vimeo, Twitch & Sound&#8203;Cloud | [TikTok player](https://github.com/karakeep-app/karakeep/blob/main/apps/web/components/dashboard/preview/content-renderers/TikTokRenderer.tsx) & `yt-dlp` | [🔗](https://plugins.archivebox.io/#ytdlp) Videos, live clips, tracks, subtitles, cover art & metadata |
 | Substack | [Media via `yt-dlp`](https://docs.karakeep.com/) | [📥](https://plugins.archivebox.io/#importer_rss "importer_rss") New posts via RSS<br>[🔗](https://plugins.archivebox.io/#readability "readability") Articles & [embedded audio & video](https://plugins.archivebox.io/#ytdlp) |
 | Hacker News, Discourse & phpBB | — | [🔗](https://plugins.archivebox.io/#forumdl "forumdl") Threads as JSONL, WARC or mailboxes |
 | Amazon | [Product previews](https://github.com/karakeep-app/karakeep/blob/main/apps/web/components/dashboard/preview/content-renderers/AmazonRenderer.tsx) | [🔗](https://plugins.archivebox.io/#ytdlp "ytdlp") Product videos |
 | IMDb, Rotten Tomatoes & TheTVDB | — | [🔗](https://plugins.archivebox.io/#imdb "imdb") Ratings, credits & episodes |
-| Google Docs | — | [📥](https://plugins.archivebox.io/#importers_browser "importers_browser") Your docs & docs you commented on<br>[🔗](https://plugins.archivebox.io/#googledocs "googledocs") DOCX, PDF, EPUB, Markdown, HTML ZIP, ODT, RTF & TXT |
+| Google Docs, Slides & Drawings | — | [📥](https://plugins.archivebox.io/#importers_browser) Your docs & docs you commented on<br>[🔗](https://plugins.archivebox.io/#googledocs) DOCX, EPUB, Markdown, PPTX, SVG & PDF |
 | Google Sheets | — | [📥](https://plugins.archivebox.io/#importers_browser "importers_browser") URLs from private sheets & [CSV feeds](https://plugins.archivebox.io/#importer_sheets)<br>[🔗](https://plugins.archivebox.io/#googledocs "googledocs") XLSX, ODS & PDF, plus CSV or TSV per tab · [Links in formulas](https://plugins.archivebox.io/#parse_txt_urls) |
-| Google Slides | — | [🔗](https://plugins.archivebox.io/#googledocs "googledocs") PPTX, PDF, ODP & TXT |
-| Google Drawings | — | [🔗](https://plugins.archivebox.io/#googledocs "googledocs") SVG, PDF, PNG & JPG |
 | Gmail | — | [🔗](https://plugins.archivebox.io/#email "email") Full threads & .eml files |
-| Google Drive | — | [🔗](https://plugins.archivebox.io/#googledrive "googledrive") Shared folders as ZIP files |
-| Dropbox | — | [🔗](https://plugins.archivebox.io/#dropbox "dropbox") Shared folders as ZIP files |
-| OneDrive | — | [🔗](https://plugins.archivebox.io/#onedrive "onedrive") Original files from public shares |
-| Microsoft 365 | — | [🔗](https://plugins.archivebox.io/#microsoft365 "microsoft365") Original Office files & SharePoint previews |
-| iCloud Drive | — | [🔗](https://plugins.archivebox.io/#iclouddrive "iclouddrive") Original files from public shares |
-| Pages, Numbers & Keynote | — | [🔗](https://plugins.archivebox.io/#iwork "iwork") PDFs of shared files |
-| Box, Nextcloud & ownCloud | — | [🔗](https://plugins.archivebox.io/#box "box") Original files & [unpacked folders](https://plugins.archivebox.io/#nextcloud) |
-| Proton Drive | — | [🔗](https://plugins.archivebox.io/#protondrive "protondrive") Decrypted files & unpacked folders |
-| Proton Docs | — | [🔗](https://plugins.archivebox.io/#protondocs "protondocs") Word, HTML & Markdown |
-| MEGA | — | [🔗](https://plugins.archivebox.io/#mega "mega") Files & folders |
-| We&#8203;Transfer | — | [🔗](https://plugins.archivebox.io/#wetransfer "wetransfer") Files & delivery ZIPs |
-| Notion | — | [🔗](https://plugins.archivebox.io/#notion "notion") Public pages as rendered HTML |
-| Figma | — | [🔗](https://plugins.archivebox.io/#figma "figma") Editable FIG files & PDFs |
-| Canva | — | [🔗](https://plugins.archivebox.io/#canva "canva") PDFs & editable Office files |
-| Excali&#8203;draw | — | [🔗](https://plugins.archivebox.io/#excalidraw "excalidraw") Editable scenes & SVG previews |
-| draw.io | — | [🔗](https://plugins.archivebox.io/#drawio "drawio") Editable SVG diagrams |
-| tldraw | — | [🔗](https://plugins.archivebox.io/#tldraw "tldraw") Editable drawings & SVG previews |
-| Miro | — | [🔗](https://plugins.archivebox.io/#miro "miro") Board backups & PDFs |
-| GitHub | — | [🔗](https://plugins.archivebox.io/#git "git") Repos & Gists as ZIPs including `.git` |
-| GitLab, Bit&#8203;bucket, Gitea, Codeberg & Source&#8203;Hut | — | [🔗](https://plugins.archivebox.io/#git "git") Git checkout & `.git` in one ZIP |
+| Google Drive, Dropbox & OneDrive | — | [🔗](https://plugins.archivebox.io/#googledrive) Drive & [Dropbox](https://plugins.archivebox.io/#dropbox) folder ZIPs · [OneDrive originals](https://plugins.archivebox.io/#onedrive) |
+| Microsoft 365, iCloud & iWork | — | [🔗](https://plugins.archivebox.io/#microsoft365) Office files, SharePoint previews, [iCloud files](https://plugins.archivebox.io/#iclouddrive) & [iWork PDFs](https://plugins.archivebox.io/#iwork) |
+| Box, Next&#8203;cloud, ownCloud & Proton Drive | — | [🔗](https://plugins.archivebox.io/#box) Original files & unpacked folders · [Decrypted Proton files](https://plugins.archivebox.io/#protondrive) |
+| MEGA & We&#8203;Transfer | — | [🔗](https://plugins.archivebox.io/#mega) Files, folders & [transfer ZIPs](https://plugins.archivebox.io/#wetransfer) |
+| Notion & Proton Docs | — | [🔗](https://plugins.archivebox.io/#notion) Notion HTML · [Proton Docs as Word, Markdown & HTML](https://plugins.archivebox.io/#protondocs) |
+| Figma, Canva & Miro | — | [🔗](https://plugins.archivebox.io/#figma) FIG files, [editable Office files](https://plugins.archivebox.io/#canva), [board backups](https://plugins.archivebox.io/#miro) & PDFs |
+| Excali&#8203;draw, draw.io & tldraw | — | [🔗](https://plugins.archivebox.io/#excalidraw) Editable drawings & SVG previews · [Editable draw.io SVGs](https://plugins.archivebox.io/#drawio) |
+| GitHub, GitLab, Bit&#8203;bucket, Gitea, Codeberg & Source&#8203;Hut | — | [🔗](https://plugins.archivebox.io/#git) Repos & Gists as ZIPs with the checkout & `.git` |
 | npm, PyPI, crates.io & Docker Hub | — | [🔗](https://plugins.archivebox.io/#packageregistry "packageregistry") Release files & metadata from 15 registries |
-| arXiv & DOI | — | [🔗](https://plugins.archivebox.io/#papersdl "papersdl") Papers linked or cited in the text of a page |
-| OpenAlex & ORCID | — | [🔗](https://plugins.archivebox.io/#citationgraph "citationgraph") Author profiles from paper citations |
-| Internet Archive | — | [🔗](https://plugins.archivebox.io/#archiveimport "archiveimport") Download items & original web archives<br>[🔗](https://plugins.archivebox.io/#archivedotorg "archivedotorg") Send pages to the Wayback Machine |
+| arXiv, DOI, OpenAlex & ORCID | — | [🔗](https://plugins.archivebox.io/#papersdl) Download cited papers & [find author profiles](https://plugins.archivebox.io/#citationgraph) |
+| Internet Archive | — | [🔗](https://plugins.archivebox.io/#archiveimport) Download items, WARC & WACZ files · [Submit to Wayback](https://plugins.archivebox.io/#archivedotorg) |
 | Readwise Reader | [Import CSV](https://github.com/karakeep-app/karakeep/blob/main/apps/web/components/settings/ImportExport.tsx) | [📥](https://plugins.archivebox.io/#importer_readwise "importer_readwise") URLs, titles, tags & dates via API or CSV |
 | Pocket | [Import CSV](https://github.com/karakeep-app/karakeep/blob/main/apps/web/components/settings/ImportExport.tsx) | [📥](https://plugins.archivebox.io/#parse_netscape_urls "parse_netscape_urls") Bookmark HTML & [CSV or JSON with tags & dates](https://plugins.archivebox.io/#parse_jsonl_urls) |
 | Kagi, Brave, Exa & Duck&#8203;DuckGo | — | [📥](https://plugins.archivebox.io/#importer_search "importer_search") New search results on a schedule |
