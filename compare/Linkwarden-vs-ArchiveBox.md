@@ -2,68 +2,665 @@
 | :---: | :---: |
 | <img src="https://linkwarden.app/app/home.jpeg" alt="Linkwarden dashboard" width="420"> | <img src="https://archivebox.io/screenshots/snapshots-grid-desktop.png" alt="ArchiveBox snapshot grid" width="420"> |
 
+<details open><summary>📂 <strong>Organize bookmarks</strong></summary>
+
 | Feature | [Link&#8203;warden](https://linkwarden.app/) | [Archive&#8203;Box](https://github.com/ArchiveBox/ArchiveBox) |
 | :--- | :---: | :---: |
-| 📂 **Organize book&#8203;marks** | [✅](https://github.com/linkwarden/linkwarden/blob/v2.18.0/apps/web/components/ModalContent/BulkEditLinksModal.tsx) Collec&#8203;tions, pins & tags | <details><summary>✅ Folders & tags</summary><div align="left">• [Group pages in nested folders](https://archivebox.io/screenshots/#nested-snapshot-folders).<br>• Tag a page ⭐ to add it to [Favorites](https://github.com/ArchiveBox/ArchiveBox/blob/2cb19c5a7a5d5be7f38bceb6a90c51f584d437ea/archivebox/core/migrations/0069_default_smart_folders.py#L33-L44).</div></details> |
-| 👥 **Grant edit access** | <details><summary>✅ Per collection</summary><div align="left">• Choose who can [add, edit or delete links](https://github.com/linkwarden/linkwarden/blob/v2.18.0/apps/web/hooks/usePermissions.tsx).<br>• Set access per member.</div></details> | <details><summary>✅ By record type</summary><div align="left">• Give staff [permission to edit](https://github.com/ArchiveBox/ArchiveBox/blob/2cb19c5a7a5d5be7f38bceb6a90c51f584d437ea/archivebox/core/admin_users.py#L23-L34) snapshots, tags or folders.</div></details> |
-| 📑 **Save browser tabs** | [✅](https://github.com/linkwarden/linkwarden/blob/df7b309f7459cc996e2df457135634b36b39262a/apps/extension/src/pages/Background/index.ts#L214-L245) One tab or all tabs | <details><summary>✅ One tab, all tabs & auto-save by URL</summary><div align="left">• [Save the current tab or the whole window](https://github.com/ArchiveBox/archivebox-browser-extension/blob/966e6c81eb9a148f3c53e1ea2e30919a5214db53/src/lib/actionMenu.ts#L51-L89). Optionally close saved tabs.<br>• [Auto-save URLs](https://github.com/ArchiveBox/archivebox-browser-extension/blob/966e6c81eb9a148f3c53e1ea2e30919a5214db53/entrypoints/background.ts#L808-L892) by [domain, path or regex](https://github.com/ArchiveBox/archivebox-browser-extension/blob/966e6c81eb9a148f3c53e1ea2e30919a5214db53/src/lib/siteRules.ts#L13-L69).<br>• Use [presets](https://github.com/ArchiveBox/archivebox-browser-extension/blob/966e6c81eb9a148f3c53e1ea2e30919a5214db53/src/lib/urlPresets.ts#L44-L76) for social posts, videos & more.</div></details> |
-| 🔐 **Upload a signed-in page** | <details><summary>✅ Single&#8203;File & screen&#8203;shots</summary><div align="left">• [Upload Single&#8203;File HTML](https://docs.linkwarden.app/usage/preserve-from-your-browser) for a PDF, screen&#8203;shot or reader view.<br>• [Upload a full-page PNG](https://github.com/linkwarden/linkwarden/blob/df7b309f7459cc996e2df457135634b36b39262a/apps/extension/src/@/lib/actions/links.ts#L15-L34) from the Link&#8203;warden extension.</div></details> | <details><summary>✅ Single&#8203;File, screen&#8203;shots & MHTML</summary><div align="left">• Upload [Single&#8203;File HTML](https://github.com/ArchiveBox/archivebox-browser-extension/blob/966e6c81eb9a148f3c53e1ea2e30919a5214db53/entrypoints/background.ts#L635-L663) with the Single&#8203;File extension.<br>• Save [MHTML](https://github.com/ArchiveBox/archivebox-browser-extension/blob/966e6c81eb9a148f3c53e1ea2e30919a5214db53/entrypoints/background.ts#L514-L550) in Chrome or Edge & [visible or full-page PNGs](https://github.com/ArchiveBox/archivebox-browser-extension/blob/966e6c81eb9a148f3c53e1ea2e30919a5214db53/entrypoints/background.ts#L404-L454).<br>• Choose what to [keep locally or upload](https://raw.githubusercontent.com/ArchiveBox/docs/master/screenshots/browser-extension/capture.png).<br>• Sync [browser cookies](https://github.com/ArchiveBox/archivebox-browser-extension/blob/966e6c81eb9a148f3c53e1ea2e30919a5214db53/src/lib/cookieSync.ts) for later crawls.</div></details> |
-| 💾 **Keep a page copy** | <details><summary>✅ Single HTML file</summary><div align="left">• Save [a self-contained page](https://github.com/linkwarden/linkwarden/blob/v2.18.0/apps/worker/lib/archiveHandler.ts) & reader text.<br>• [Refresh the saved copy](https://github.com/linkwarden/linkwarden/blob/v2.18.0/apps/web/pages/api/v1/links/%5Bid%5D/archive/index.ts) when the page changes.</div></details> | <details><summary>✅ Single HTML file</summary><div align="left">• Save [a self-contained HTML file](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/singlefile/on_Snapshot__50_singlefile.py), article text, PDFs & screen&#8203;shots.<br>• Use [Snapshot Again](https://github.com/ArchiveBox/ArchiveBox/blob/2cb19c5a7a5d5be7f38bceb6a90c51f584d437ea/archivebox/core/admin_snapshots.py#L2129-L2156) to keep another version of a URL.<br>• Record [WARC](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/wget/on_Snapshot__35_wget.finite.bg.py#L159-L187) or [WACZ](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/archivewebpage/config.json#L38-L48) for replay.</div></details> |
-| 📸 **Save PDFs & screen&#8203;shots** | [✅](https://github.com/linkwarden/linkwarden/blob/df7b309f7459cc996e2df457135634b36b39262a/apps/worker/lib/preservationScheme/handleScreenshotAndPdf.ts#L25-L76) | [✅](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/pdf/on_Snapshot__52_pdf.js#L101-L143) |
-| 📖 **Read offline** | [✅](https://github.com/linkwarden/linkwarden/blob/v2.18.0/apps/mobile/lib/offlineSync.ts) Mobile offline sync | <details><summary>✅ Local copies</summary><div align="left">• Open [saved HTML & MHTML](https://github.com/ArchiveBox/archivebox-browser-extension/blob/966e6c81eb9a148f3c53e1ea2e30919a5214db53/src/options/OptionsApp.tsx#L532-L620) in the extension.<br>• Browse a [static HTML ZIP](https://github.com/ArchiveBox/ArchiveBox/blob/2cb19c5a7a5d5be7f38bceb6a90c51f584d437ea/archivebox/domains/exports.py#L137-L178) after extracting it.<br>• Run a local server on [iOS](https://github.com/ArchiveBox/ios-archivebox/blob/81c1ae1cad018113a3504ffdc0451fc2d04db61e/iOSLocalServer/LocalServer.swift#L15-L31) or [Android](https://github.com/ArchiveBox/android-archivebox/blob/091e7a23ce9ee3f69f3b9cdc61f738dd32dc2e78/app/src/main/java/io/archivebox/app/data/LocalServer.kt#L38-L102).</div></details> |
-| 📝 **Add notes** | [✅](https://github.com/linkwarden/linkwarden/blob/v2.18.0/apps/web/components/Preservation/ReadableView.tsx) High&#8203;lights & comments | <details><summary>✅ Pages & crawls</summary><div align="left">• Add a [note when saving URLs](https://github.com/ArchiveBox/ArchiveBox/blob/2cb19c5a7a5d5be7f38bceb6a90c51f584d437ea/archivebox/core/views.py#L2696-L2767) or attach it to a [schedule](https://github.com/ArchiveBox/ArchiveBox/blob/2cb19c5a7a5d5be7f38bceb6a90c51f584d437ea/archivebox/crawls/admin.py#L1330-L1352).<br>• Keep [notes on individual snapshots](https://github.com/ArchiveBox/ArchiveBox/blob/2cb19c5a7a5d5be7f38bceb6a90c51f584d437ea/archivebox/core/models.py#L4186-L4195) via the Python API.</div></details> |
-| 🔎 **Search saved pages** | <details><summary>✅</summary><div align="left">• [Search saved page text](https://docs.linkwarden.app/usage/advanced-search) with typo tolerance in Meili&#8203;search.<br>• Quote a phrase or exclude words.</div></details> | <details><summary>✅</summary><div align="left">• Search titles, URLs, page text & [scans with OCR](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/liteparse/config.json#L148-L152).<br>• Enable the [Word2Vec plugin](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/search_backend_word2vec/config.json#L86-L101) for local semantic search using `similar:` with MiniLM or a custom model.<br>• **&lt;100 ms** on a 1.5 TB archive stored in S3.</div></details> |
-| 🎛️ **Narrow results** | <details><summary>✅</summary><div align="left">• Filter by collection, tag, date, type or pin.<br>• Nest [`AND`, `OR` & `!`](https://github.com/linkwarden/linkwarden/blob/v2.18.0/apps/web/lib/api/searchQueryBuilder.ts) to combine filters.</div></details> | <details><summary>✅</summary><div align="left">• Filter by folder, tag, date, domain, file type, links or [successful plugin](https://github.com/ArchiveBox/ArchiveBox/blob/2cb19c5a7a5d5be7f38bceb6a90c51f584d437ea/archivebox/search/language.py#L45-L63).<br>• Combine [Django lookups](https://github.com/ArchiveBox/ArchiveBox/blob/2cb19c5a7a5d5be7f38bceb6a90c51f584d437ea/archivebox/core/smart_folders.py#L17-L66) on related records with nested `AND`, `OR` & `~`.<br>• Save filters as a [Smart Folder](https://archivebox.io/screenshots/#smart-folder-rule-editor).</div></details> |
-| 🏷️ **Custom AI tagging prompts** | <details><summary>✅</summary><div align="left">• Generate tags, reuse existing ones or [choose from a set](https://github.com/linkwarden/linkwarden/blob/df7b309f7459cc996e2df457135634b36b39262a/apps/worker/lib/autoTagLink.ts#L87-L167).<br>• Set [server prompts](https://github.com/linkwarden/linkwarden/blob/df7b309f7459cc996e2df457135634b36b39262a/apps/worker/lib/prompts.ts).</div></details> | [✅](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/autotag/on_Snapshot__85_autotag.py#L66-L123) |
-| 🤖 **Ask AI to manage captures** | [✅](https://github.com/ni-c/linkwarden-mcp/blob/cfde3cb940bbc7895bbb274a75c11240b00aa142/src/tools/links-write.ts#L672-L742) Com&shy;munity MCP | <details><summary>✅ Agent & MCP</summary><div align="left">• [Use MCP](https://github.com/ArchiveBox/ArchiveBox/blob/2cb19c5a7a5d5be7f38bceb6a90c51f584d437ea/archivebox/mcp/server.py#L420-L451) to run the Archive&#8203;Box CLI.<br>• Ask the [Archive&#8203;Box Agent](https://archivebox.io/screenshots/#ai-agent) to schedule a crawl or tag pages.</div></details> |
-| 📥 **Import in bulk** | <details><summary>✅</summary><div align="left">• [Import HTML, CSV, JSON & ZIP](https://github.com/linkwarden/linkwarden/blob/v2.18.0/apps/web/components/ImportDropdown.tsx).<br>• [Subscribe to RSS](https://github.com/linkwarden/linkwarden/blob/df7b309f7459cc996e2df457135634b36b39262a/apps/worker/workers/rssPolling.ts#L48-L62).</div></details> | <details><summary>✅</summary><div align="left">• Import book&#8203;mark HTML, CSV, JSON, JSONL & [RSS](https://plugins.archivebox.io/#importer_rss).<br>• Read [Safari ZIPs, book&#8203;marks & browser history](https://github.com/ArchiveBox/archivebox-browser-extension/blob/966e6c81eb9a148f3c53e1ea2e30919a5214db53/src/lib/browserData.ts#L20-L138).<br>• Schedule [account imports](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importers_browser/config.json#L91-L129) for Reddit saves or X book&#8203;marks.<br>• Ask the [Agent](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/opencode/create_importer_prompt.md) to write & repair a custom importer.</div></details> |
-| 📰 **Subscribe & publish via RSS** | [✅](https://docs.linkwarden.app/usage/rss-subscriptions) | [✅](https://github.com/ArchiveBox/ArchiveBox/blob/2cb19c5a7a5d5be7f38bceb6a90c51f584d437ea/archivebox/core/exports.py#L358-L387) |
-| ⚡ **Automate new saves** | <details><summary>✅ Special tags</summary><div align="left">• Use [tags](https://github.com/linkwarden/linkwarden/blob/v2.18.0/packages/lib/isArchivalTag.ts) to pick HTML, PDF or screen&#8203;shots.<br>• Choose reader view & [submit to Wayback](https://github.com/linkwarden/linkwarden/blob/df7b309f7459cc996e2df457135634b36b39262a/apps/worker/lib/archiveHandler.ts#L108-L142) per link.</div></details> | <details><summary>✅ Rules</summary><div align="left">• Choose [capture plugins](https://github.com/ArchiveBox/ArchiveBox/blob/2cb19c5a7a5d5be7f38bceb6a90c51f584d437ea/archivebox/api/webhook_actions.py#L185-L210) for HTML, PDFs, screen&#8203;shots or [Wayback](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/archivedotorg/on_Snapshot__00_archivedotorg.finite.bg.py).<br>• Trigger on [any event on any regis&shy;tered model](https://github.com/ArchiveBox/ArchiveBox/blob/2cb19c5a7a5d5be7f38bceb6a90c51f584d437ea/archivebox/api/webhook_events.py#L246-L266), like tag & folder edits.<br>• Send a webhook or run [Python, shell or CLI](https://archivebox.io/screenshots/#rule-scripts).<br>• [Check a saved search](https://github.com/ArchiveBox/ArchiveBox/blob/2cb19c5a7a5d5be7f38bceb6a90c51f584d437ea/archivebox/api/snapshot_rules.py#L15-L97) peri&shy;odically & recrawl matches.</div></details> |
-| 🕸️ **Follow links on a crawl** | ❌ | <details><summary>✅ Up to 4 hops</summary><div align="left">• Start from [a site or sitemap](https://archivebox.io/screenshots/#domain-capture-options) and limit URLs, time or size.<br>• Discover links in [Word files & spread&#8203;sheets](https://plugins.archivebox.io/#parse_txt_urls).</div></details> |
-| 🗣️ **Control the browser with AI** | ❌ | <details><summary>✅ Plain English</summary><div align="left">• Configure a model & prompt for [Stagehand](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/stagehand/README.md) or [browser-harness](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/browserharness/README.md).<br>• “Expand all replies before saving this page.”</div></details> |
-| 💻 **Browser auto&shy;mation** | <details><summary>✅ Built-in actions</summary><div align="left">• [Scroll & hide cookie banners](https://github.com/linkwarden/linkwarden/blob/df7b309f7459cc996e2df457135634b36b39262a/apps/worker/lib/archiveHandler.ts#L207-L240)</div></details> | <details><summary>✅ Built-in & custom</summary><div align="left">• [Scroll & expand sections](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/infiniscroll/on_Snapshot__45_infiniscroll.js), [block ads](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/ublock/on_Snapshot__12_ublock.daemon.bg.js) & [dismiss popups](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/modalcloser/on_Snapshot__15_modalcloser.daemon.bg.js).<br>• Run your own [Play&#8203;wright](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/playwright/on_Snapshot__31_playwright.js#L32-L66) or [Puppeteer](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/puppeteer/on_Snapshot__31_puppeteer.js#L30-L51) script in the open tab.<br>• Run [Browser&#8203;trix behaviors](https://github.com/webrecorder/browsertrix-behaviors/blob/v0.16.0/README.md#use-puppeteer) in a hook.</div></details> |
-| 🛠️ **Add capture plugins** | ❌ | <details><summary>✅ 100+ plugins</summary><div align="left">• Pick [what to run](https://github.com/ArchiveBox/ArchiveBox/blob/2cb19c5a7a5d5be7f38bceb6a90c51f584d437ea/archivebox/core/forms.py#L276-L336) for each crawl.<br>• Browse [plugins](https://plugins.archivebox.io/) for import, capture & indexing.</div></details> |
-| 🧾 **Proof of capture time** | ❌ | [✅](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/opentimestamps/on_Snapshot__99_opentimestamps.py#L75-L165) Open&#8203;Time&#8203;stamps |
-| 💽 **Store files on disk or S3** | [✅](https://github.com/linkwarden/linkwarden/blob/v2.18.0/packages/filesystem/s3Client.ts) | [✅](https://github.com/ArchiveBox/ArchiveBox/blob/2cb19c5a7a5d5be7f38bceb6a90c51f584d437ea/archivebox/storage/connection.py#L15-L30) |
-| 🌎 **Share saved pages** | [✅](https://github.com/linkwarden/linkwarden/blob/v2.18.0/apps/web/pages/public/collections/%5Bid%5D/rss.tsx) Public collec&shy;tions & RSS | <details><summary>✅ Public links & RSS</summary><div align="left">• Keep captures private, share by link or publish them.<br>• [Publish filtered results as RSS](https://github.com/ArchiveBox/ArchiveBox/blob/2cb19c5a7a5d5be7f38bceb6a90c51f584d437ea/archivebox/core/exports.py#L358-L387).<br>• Export a [browsable website](https://archivebox.io/screenshots/#static-site-export) with local links.</div></details> |
-| 📤 **Export a collection** | <details><summary>✅</summary><div align="left">• [Export JSON](https://github.com/linkwarden/linkwarden/blob/v2.18.0/apps/web/lib/api/controllers/migration/exportData.ts) with links, collec&shy;tions, tags, pins & feeds.<br>• [Download preserved files](https://docs.linkwarden.app/usage/preservation) separately.</div></details> | <details><summary>✅</summary><div align="left">• Export [filtered results](https://archivebox.io/screenshots/#current-view-export-menu) as CSV, JSONL or RSS, or [URLs as TXT](https://github.com/ArchiveBox/ArchiveBox/blob/2cb19c5a7a5d5be7f38bceb6a90c51f584d437ea/archivebox/core/exports.py#L417-L421).<br>• Export [JSON](https://github.com/ArchiveBox/archivebox-browser-extension/blob/966e6c81eb9a148f3c53e1ea2e30919a5214db53/src/lib/downloads.ts#L69-L124) or [ZIP the browser files](https://github.com/ArchiveBox/archivebox-browser-extension/blob/966e6c81eb9a148f3c53e1ea2e30919a5214db53/src/options/OptionsApp.tsx#L1421-L1461).<br>• Download a [static HTML ZIP](https://archivebox.io/screenshots/#static-export-internal-navigation) with local links.<br>• Combine [existing WACZ record&#8203;ings](https://github.com/ArchiveBox/ArchiveBox/blob/2cb19c5a7a5d5be7f38bceb6a90c51f584d437ea/archivebox/domains/wacz.py#L115-L130) for replay.</div></details> |
-| 📱 **Save on iOS & Android** | [✅](https://linkwarden.app/) | <details><summary>✅</summary><div align="left">• [iOS](https://github.com/ArchiveBox/ios-archivebox/blob/81c1ae1cad018113a3504ffdc0451fc2d04db61e/ShareExtension/ShareModel.swift#L137-L183) & [Android](https://github.com/ArchiveBox/android-archivebox/blob/091e7a23ce9ee3f69f3b9cdc61f738dd32dc2e78/app/src/main/java/io/archivebox/app/data/ArchiveApi.kt#L196-L210) share sheets.<br>• [Save & search with Apple Shortcuts](https://github.com/ArchiveBox/ios-archivebox/blob/81c1ae1cad018113a3504ffdc0451fc2d04db61e/App/ArchiveBoxIntents.swift#L8-L48).</div></details> |
-| 🔌 **Connect other apps** | <details><summary>✅ API, CLI & MCP</summary><div align="left">• [REST API](https://docs.linkwarden.app/api/api-introduction) & [CLI](https://github.com/linkwarden/homebrew-tap)<br>• [Com&shy;munity MCP server](https://github.com/ni-c/linkwarden-mcp) for AI clients.</div></details> | [✅](https://github.com/ArchiveBox/ArchiveBox/blob/2cb19c5a7a5d5be7f38bceb6a90c51f584d437ea/archivebox/mcp/server.py#L433-L521) API, CLI & MCP |
-| 🖥️ **Hosting** | [✅](https://github.com/linkwarden/linkwarden) Cloud or self-hosted | [✅](https://github.com/ArchiveBox/ArchiveBox/blob/2cb19c5a7a5d5be7f38bceb6a90c51f584d437ea/docker-compose.yml) Self-hosted |
+| 📂 Nested folders | Col&shy;lections | Folders |
+| 🏷️ Tags | ✅ | ✅ |
+| ⭐ Favorites | Dashboard pins | ⭐ tag |
+| 🔁 Skip existing URLs | Across col&shy;lections | While crawling |
+
+</details>
+
+<details><summary>🗂️ <strong>Browse the library</strong></summary>
+
+| Feature | [Link&#8203;warden](https://github.com/linkwarden/linkwarden/blob/df7b309f7459cc996e2df457135634b36b39262a/apps/web/components/ViewDropdown.tsx#L50-L138) | [Archive&#8203;Box](https://archivebox.io/screenshots/#snapshots-grid) |
+| :--- | :---: | :---: |
+| 🗂️ Grid & list | ✅ | ✅ |
+| 🧱 Masonry view | ✅ | — |
+| 📌 Arrange dashboard | ✅ | — |
+| 🎞️ Media views | — | PDFs, video, audio |
+| 🕸️ Link graph | — | ✅ |
+| ↕️ Custom order | ✅ | — |
+
+</details>
+
+<details><summary>🗃️ <strong>Bulk actions</strong></summary>
+
+| Feature | [Link&#8203;warden](https://github.com/linkwarden/linkwarden/blob/df7b309f7459cc996e2df457135634b36b39262a/apps/web/components/ModalContent/BulkEditLinksModal.tsx#L83-L106) | [Archive&#8203;Box](https://github.com/ArchiveBox/ArchiveBox/blob/cf444adfa4d333a89410a6ab817f879b9f7c01f9/archivebox/core/admin_snapshots.py#L881-L893) |
+| :--- | :---: | :---: |
+| 📂 File book&#8203;marks | ✅ | ✅ |
+| 🏷️ Edit & merge tags | ✅ | ✅ |
+| 🔄 Refresh captures | ✅ | ✅ |
+| 🗑️ Delete | ✅ | ✅ |
+| 🔐 Change visi&shy;bility | — | ✅ |
+
+</details>
+
+<details><summary>👥 <strong>Grant edit access</strong></summary>
+
+| Feature | [Link&#8203;warden](https://github.com/linkwarden/linkwarden/blob/df7b309f7459cc996e2df457135634b36b39262a/apps/web/components/ModalContent/EditCollectionSharingModal.tsx#L300-L334) | [Archive&#8203;Box](https://github.com/ArchiveBox/ArchiveBox/blob/2cb19c5a7a5d5be7f38bceb6a90c51f584d437ea/archivebox/core/admin_users.py#L23-L34) |
+| :--- | :---: | :---: |
+| 👥 Assign roles | Per col&shy;lection | Per record type |
+| ✏️ Editing rights | Add, edit, delete | Snapshots, folders, tags |
+| 📂 Apply roles to sub&#8203;collections | ✅ | — |
+
+</details>
+
+<details open><summary>📑 <strong>Save browser tabs</strong></summary>
+
+| Feature | [Link&#8203;warden](https://github.com/linkwarden/linkwarden/blob/df7b309f7459cc996e2df457135634b36b39262a/apps/extension/src/pages/Background/index.ts#L214-L276) | [Archive&#8203;Box](https://github.com/ArchiveBox/archivebox-browser-extension/blob/966e6c81eb9a148f3c53e1ea2e30919a5214db53/src/lib/actionMenu.ts#L51-L89) |
+| :--- | :---: | :---: |
+| 📑 Current tab | [✅](https://github.com/linkwarden/linkwarden/blob/df7b309f7459cc996e2df457135634b36b39262a/apps/extension/src/pages/Background/index.ts#L214-L276) | [✅](https://github.com/ArchiveBox/archivebox-browser-extension/blob/966e6c81eb9a148f3c53e1ea2e30919a5214db53/src/lib/actionMenu.ts#L51-L89) |
+| 🪟 All tabs | [✅](https://github.com/linkwarden/linkwarden/blob/df7b309f7459cc996e2df457135634b36b39262a/apps/extension/src/pages/Background/index.ts#L214-L276) | [✅](https://github.com/ArchiveBox/archivebox-browser-extension/blob/966e6c81eb9a148f3c53e1ea2e30919a5214db53/src/lib/actionMenu.ts#L51-L89) |
+| ⚡ Auto-save by URL | — | [Domain, path, regex](https://github.com/ArchiveBox/archivebox-browser-extension/blob/966e6c81eb9a148f3c53e1ea2e30919a5214db53/entrypoints/background.ts#L808-L892) |
+| 🎛️ URL presets | — | [Posts & videos](https://github.com/ArchiveBox/archivebox-browser-extension/blob/966e6c81eb9a148f3c53e1ea2e30919a5214db53/src/lib/urlPresets.ts#L44-L76) |
+
+</details>
+
+<details open><summary>🔐 <strong>Save signed-in pages</strong></summary>
+
+| Feature | [Link&#8203;warden](https://docs.linkwarden.app/usage/preserve-from-your-browser) | [Archive&#8203;Box](https://github.com/ArchiveBox/archivebox-browser-extension/blob/966e6c81eb9a148f3c53e1ea2e30919a5214db53/entrypoints/background.ts#L635-L663) |
+| :--- | :---: | :---: |
+| 📄 Single&#8203;File upload | [✅](https://docs.linkwarden.app/usage/preserve-from-your-browser) | [✅](https://github.com/ArchiveBox/archivebox-browser-extension/blob/966e6c81eb9a148f3c53e1ea2e30919a5214db53/entrypoints/background.ts#L635-L663) |
+| 📸 Full-page PNG | [✅](https://github.com/linkwarden/linkwarden/blob/df7b309f7459cc996e2df457135634b36b39262a/apps/extension/src/@/lib/actions/links.ts#L15-L34) | [✅](https://github.com/ArchiveBox/archivebox-browser-extension/blob/966e6c81eb9a148f3c53e1ea2e30919a5214db53/entrypoints/background.ts#L404-L454) |
+| 🖼️ Visible area PNG | [Fallback](https://github.com/linkwarden/linkwarden/blob/df7b309f7459cc996e2df457135634b36b39262a/apps/extension/src/@/lib/screenshot.ts#L283-L302) | [Before scrolling](https://github.com/ArchiveBox/archivebox-browser-extension/blob/966e6c81eb9a148f3c53e1ea2e30919a5214db53/entrypoints/popup/main.tsx#L883-L965) |
+| 📦 MHTML capture | — | [Chrome & Edge](https://github.com/ArchiveBox/archivebox-browser-extension/blob/966e6c81eb9a148f3c53e1ea2e30919a5214db53/entrypoints/background.ts#L514-L550) |
+| 🔄 Sync browser storage | — | [✅](https://github.com/ArchiveBox/archivebox-browser-extension/blob/966e6c81eb9a148f3c53e1ea2e30919a5214db53/src/lib/personaSync.ts) |
+| 💾 Per-format retention | — | [✅](https://raw.githubusercontent.com/ArchiveBox/docs/master/screenshots/browser-extension/capture.png) |
+
+</details>
+
+<details><summary>💾 <strong>Keep a page copy</strong></summary>
+
+| Feature | [Link&#8203;warden](https://github.com/linkwarden/linkwarden/blob/df7b309f7459cc996e2df457135634b36b39262a/apps/worker/lib/archiveHandler.ts) | [Archive&#8203;Box](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/singlefile/on_Snapshot__50_singlefile.py) |
+| :--- | :---: | :---: |
+| 📄 Self-contained HTML | Monolith | Single&#8203;File |
+| 🔁 Capture again | Refresh saved copy | Keep another version |
+| 🛡️ Sandboxed HTML | ✅ | — |
+| ▶️ Replay | — | WARC & WACZ |
+| 📦 Preview ZIP files | — | ✅ |
+| 🧾 Timestamp proof | ❌ | [Open&#8203;Time&#8203;stamps](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/opentimestamps/on_Snapshot__99_opentimestamps.py#L75-L165) |
+
+</details>
+
+<details><summary>📖 <strong>Reader view</strong></summary>
+
+| Feature | [Link&#8203;warden](https://github.com/linkwarden/linkwarden/blob/df7b309f7459cc996e2df457135634b36b39262a/apps/web/components/TextStyleDropdown.tsx#L92-L269) | [Archive&#8203;Box](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/defuddle/templates/full.html) |
+| :--- | :---: | :---: |
+| 📖 Article text | ✅ | ✅ |
+| 🔠 Font & line spacing | ✅ | — |
+| ↔️ Column width | ✅ | — |
+| 📄 Save article files | — | HTML, TXT, Markdown |
+
+</details>
+
+<details><summary>📸 <strong>Save PDFs &amp; screenshots</strong></summary>
+
+| Feature | [Link&#8203;warden](https://github.com/linkwarden/linkwarden/blob/df7b309f7459cc996e2df457135634b36b39262a/apps/worker/lib/preservationScheme/handleScreenshotAndPdf.ts#L25-L76) | [Archive&#8203;Box](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/pdf/on_Snapshot__52_pdf.js) |
+| :--- | :---: | :---: |
+| 📄 Generate PDF | ✅ | ✅ |
+| 📸 Full-page screen&#8203;shot | JPEG | PNG |
+| 📤 Upload browser screen&#8203;shots | ✅ | ✅ |
+
+</details>
+
+<details><summary>📖 <strong>Read offline</strong></summary>
+
+| Feature | [Link&#8203;warden](https://github.com/linkwarden/linkwarden/blob/df7b309f7459cc996e2df457135634b36b39262a/apps/mobile/lib/offlineSync.ts#L399-L418) | [Archive&#8203;Box](https://github.com/ArchiveBox/archivebox-browser-extension/blob/966e6c81eb9a148f3c53e1ea2e30919a5214db53/src/options/OptionsApp.tsx#L532-L620) |
+| :--- | :---: | :---: |
+| 📱 Offline mobile sync | Saved copies | — |
+| 🌐 Offline browser copies | — | HTML & MHTML |
+| 📦 Offline website | — | Static HTML ZIP |
+
+</details>
+
+<details><summary>📝 <strong>Add notes</strong></summary>
+
+| Feature | [Link&#8203;warden](https://github.com/linkwarden/linkwarden/blob/df7b309f7459cc996e2df457135634b36b39262a/apps/web/components/Preservation/ReadableView.tsx#L546-L573) | [Archive&#8203;Box](https://github.com/ArchiveBox/ArchiveBox/blob/2cb19c5a7a5d5be7f38bceb6a90c51f584d437ea/archivebox/core/views.py#L2696-L2767) |
+| :--- | :---: | :---: |
+| 📝 Notes on saved pages | Link de&shy;scriptions | Snapshot API |
+| 🖍️ High&#8203;light passages | Four colors | — |
+| 💬 Comment on high&#8203;lights | ✅ | — |
+| 📆 Schedule notes | — | ✅ |
+
+</details>
+
+<details><summary>🔎 <strong>Search saved pages</strong></summary>
+
+| Feature | [Link&#8203;warden](https://docs.linkwarden.app/usage/advanced-search) | [Archive&#8203;Box](https://github.com/ArchiveBox/ArchiveBox/blob/cf444adfa4d333a89410a6ab817f879b9f7c01f9/archivebox/search/interpreter.py) |
+| :--- | :---: | :---: |
+| 🔍 Title, URL & full text | Meili&#8203;search | SQLite, Sonic, ripgrep |
+| 🔤 OCR | — | ✅ |
+| 🧠 Semantic search | — | <details><summary>✅ Word2Vec</summary>[MiniLM, Browser&#8203;Vec or custom](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/search_backend_word2vec/config.json#L86-L109)</details> |
+| 🌐 Address bar search | ✅ | — |
+| ⚡ Search 1.5 TB on S3 | — | &lt;100 ms |
+| 📝 Typo tolerance | ✅ | — |
+
+</details>
+
+<details><summary>🎛️ <strong>Narrow results</strong></summary>
+
+| Feature | [Link&#8203;warden](https://github.com/linkwarden/linkwarden/blob/df7b309f7459cc996e2df457135634b36b39262a/apps/web/lib/api/searchQueryBuilder.ts#L441-L510) | [Archive&#8203;Box](https://github.com/ArchiveBox/ArchiveBox/blob/cf444adfa4d333a89410a6ab817f879b9f7c01f9/archivebox/search/language.py#L114-L234) |
+| :--- | :---: | :---: |
+| 🎛️ Nested filters | AND, OR, ! | AND, OR, ~ |
+| 🏷️ Tags & dates | ✅ | ✅ |
+| 📂 Search within | Col&shy;lection, pin, tag | Folder, owner, site |
+| 🔎 Filter by field | De&shy;scription, type, visi&shy;bility | Size, type, links |
+| 🧩 Django lookups | — | <details><summary>✅</summary>[Related fields](https://github.com/ArchiveBox/ArchiveBox/blob/cf444adfa4d333a89410a6ab817f879b9f7c01f9/archivebox/search/language.py#L114-L234)<br>JSON keys<br>Plugin results</details> |
+
+</details>
+
+<details><summary>🏷️ <strong>Custom AI tagging prompts</strong></summary>
+
+| Feature | [Link&#8203;warden](https://github.com/linkwarden/linkwarden/blob/df7b309f7459cc996e2df457135634b36b39262a/apps/worker/lib/autoTagLink.ts#L87-L167) | [Archive&#8203;Box](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/autotag/on_Snapshot__85_autotag.py#L75-L103) |
+| :--- | :---: | :---: |
+| 🏷️ Custom tagging prompts | ✅ | ✅ |
+| 📚 Tag vo&shy;cabulary | Existing or predefined | Preferred tag names |
+| ✨ Generate new tags | ✅ | ✅ |
+
+</details>
+
+<details><summary>🤖 <strong>Ask AI to manage captures</strong></summary>
+
+| Feature | [Link&#8203;warden](https://github.com/ni-c/linkwarden-mcp/blob/cfde3cb940bbc7895bbb274a75c11240b00aa142/src/tools/links-write.ts#L672-L742) | [Archive&#8203;Box](https://github.com/ArchiveBox/ArchiveBox/blob/cf444adfa4d333a89410a6ab817f879b9f7c01f9/archivebox/mcp/server.py#L420-L451) |
+| :--- | :---: | :---: |
+| 🔌 Manage links via MCP | Community server | ✅ |
+| 🔄 Request recapture | Community MCP | Agent & MCP |
+| 💬 Save links from chat | — | ✅ |
+| 📱 iOS share sheet tasks | — | ✅ |
+
+</details>
+
+<details><summary>🧠 <strong>Choose AI models</strong></summary>
+
+| Feature | [Link&#8203;warden](https://github.com/linkwarden/linkwarden/blob/df7b309f7459cc996e2df457135634b36b39262a/apps/worker/lib/autoTagLink.ts#L26-L66) | [Archive&#8203;Box](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/opencode_providers/config.json) |
+| :--- | :---: | :---: |
+| 🧠 Select AI provider | Ollama, OpenAI, Anthropic | Agent or plugin |
+| 🏷️ Tagging model | ✅ | ✅ |
+| ♻️ Tag existing links | ✅ | ✅ |
+| 🤖 Agent & importer models | — | ✅ |
+
+</details>
+
+<details><summary>📥 <strong>Import in bulk</strong></summary>
+
+| Feature | [Link&#8203;warden](https://github.com/linkwarden/linkwarden/blob/df7b309f7459cc996e2df457135634b36b39262a/apps/web/components/ImportDropdown.tsx#L28-L55) | [Archive&#8203;Box](https://github.com/ArchiveBox/ArchiveBox/blob/cf444adfa4d333a89410a6ab817f879b9f7c01f9/archivebox/templates/core/library_import_menu.html) |
+| :--- | :---: | :---: |
+| 🔖 Browser book&#8203;mark HTML | ✅ | ✅ |
+| 📥 CSV & JSON imports | ✅ | JSONL too |
+| 🗂️ Other imports | Omnivore ZIP, Wallabag JSON | Safari history, Reading List |
+| 👤 Import social accounts | — | Signed-in browser |
+| 🤖 Custom importers | — | AI scripts |
+
+</details>
+
+<details><summary>📰 <strong>Subscribe &amp; publish via RSS</strong></summary>
+
+| Feature | [Link&#8203;warden](https://github.com/linkwarden/linkwarden/blob/df7b309f7459cc996e2df457135634b36b39262a/packages/lib/rssHandler.ts#L68-L115) | [Archive&#8203;Box](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importer_rss/importer.py#L55-L112) |
+| :--- | :---: | :---: |
+| 📥 Subscribe to feeds | ✅ | ✅ |
+| 📂 File new entries | Col&shy;lection | Folder rules |
+| 📤 Publish RSS | Public col&shy;lection | Search or crawl |
+
+</details>
+
+<details><summary>⚡ <strong>Automate new saves</strong></summary>
+
+| Feature | [Link&#8203;warden](https://github.com/linkwarden/linkwarden/blob/df7b309f7459cc996e2df457135634b36b39262a/apps/web/pages/settings/preference.tsx#L475-L546) | [Archive&#8203;Box](https://github.com/ArchiveBox/ArchiveBox/blob/cf444adfa4d333a89410a6ab817f879b9f7c01f9/archivebox/api/webhook_actions.py#L26-L43) |
+| :--- | :---: | :---: |
+| 🏷️ Match tags | ✅ | ✅ |
+| 📥 Select capture formats | Defaults & tags | Choose plugins |
+| ⚡ Rule triggers | Archival tags | <details><summary>✅ Any event</summary>[Any regis&shy;tered model](https://github.com/ArchiveBox/ArchiveBox/blob/cf444adfa4d333a89410a6ab817f879b9f7c01f9/archivebox/api/webhook_events.py#L246-L266)</details> |
+| 🔗 Send web&#8203;hooks | — | ✅ |
+| ⌨️ Custom actions | — | [Python, shell, CLI](https://github.com/ArchiveBox/ArchiveBox/wiki/Rules-Engine) |
+
+</details>
+
+<details><summary>🕸️ <strong>Follow links on a crawl</strong></summary>
+
+| Feature | Link&#8203;warden | [Archive&#8203;Box](https://github.com/ArchiveBox/ArchiveBox/blob/cf444adfa4d333a89410a6ab817f879b9f7c01f9/archivebox/core/admin_snapshots.py#L2126-L2187) |
+| :--- | :---: | :---: |
+| 🕸️ Crawl linked pages | ❌ | Up to 4 hops |
+| ⏱️ Crawl limits | — | Pages, time, size |
+| 🎯 Allow & deny URLs | — | Domain, path, regex |
+| 🗂️ Presets & URL tests | — | ✅ |
+| ✏️ Edit ex&shy;clusions mid-crawl | — | [✅](https://github.com/ArchiveBox/ArchiveBox/blob/cf444adfa4d333a89410a6ab817f879b9f7c01f9/archivebox/crawls/admin.py#L663-L679) |
+
+</details>
+
+<details><summary>📡 <strong>Monitor captures</strong></summary>
+
+| Feature | [Link&#8203;warden](https://github.com/linkwarden/linkwarden/blob/df7b309f7459cc996e2df457135634b36b39262a/apps/web/lib/api/controllers/worker/getWorkerStats.ts#L6-L58) | [Archive&#8203;Box](https://github.com/ArchiveBox/ArchiveBox/blob/cf444adfa4d333a89410a6ab817f879b9f7c01f9/archivebox/progressmonitor/frames.py#L26-L84) |
+| :--- | :---: | :---: |
+| 📊 Queue counts | ✅ | ✅ |
+| ♻️ Retry failures | Failed copies | Failed plugins |
+| 🔎 Search indexing queue | ✅ | — |
+| 📡 Live browser frames | — | ✅ |
+| 📜 Capture logs | — | ✅ |
+
+</details>
+
+<details><summary>🧩 <strong>AI &amp; capture plugins</strong></summary>
+
+| Feature | Link&#8203;warden | [Archive&#8203;Box](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/stagehand/README.md) |
+| :--- | :---: | :---: |
+| 🗣️ Plain English prompts | ❌ | <details><summary>✅</summary>[Stagehand](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/stagehand/README.md)<br>[browser-harness](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/browserharness/README.md)</details> |
+| 🧩 Capture plugins | ❌ | [100+ plugins](https://plugins.archivebox.io/) |
+| ⚙️ Choose per crawl | — | ✅ |
+
+</details>
+
+<details><summary>💻 <strong>Browser automation</strong></summary>
+
+| Feature | [Link&#8203;warden](https://github.com/linkwarden/linkwarden/blob/df7b309f7459cc996e2df457135634b36b39262a/apps/worker/lib/archiveHandler.ts#L207-L240) | [Archive&#8203;Box](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/infiniscroll/on_Snapshot__45_infiniscroll.js) |
+| :--- | :---: | :---: |
+| 🍪 Handle cookie banners | ✅ | ✅ |
+| 🚫 Block ads | ✅ | ✅ |
+| ↕️ Auto-scroll | ✅ | ✅ |
+| 💻 Custom scripts | — | Play&#8203;wright & Puppeteer |
+| 🧩 Browser&#8203;trix behaviors | — | [✅](https://github.com/webrecorder/browsertrix-behaviors/blob/v0.16.0/README.md#use-puppeteer) |
+
+</details>
+
+<details><summary>💽 <strong>Store files on disk or S3</strong></summary>
+
+| Feature | [Link&#8203;warden](https://github.com/linkwarden/linkwarden/blob/v2.18.0/packages/filesystem/s3Client.ts) | [Archive&#8203;Box](https://github.com/ArchiveBox/ArchiveBox/wiki/Setting-Up-Storage) |
+| :--- | :---: | :---: |
+| 💽 Local storage | ✅ | ✅ |
+| ☁️ S3 storage | ✅ | ✅ |
+| 📤 Back&#8203;ground uploads | — | ✅ |
+| 📥 Restore remote files | — | ✅ |
+
+</details>
+
+<details><summary>🌎 <strong>Share saved pages</strong></summary>
+
+| Feature | [Link&#8203;warden](https://github.com/linkwarden/linkwarden/blob/v2.18.0/apps/web/pages/public/collections/%5Bid%5D/rss.tsx) | [Archive&#8203;Box](https://github.com/ArchiveBox/ArchiveBox/blob/cf444adfa4d333a89410a6ab817f879b9f7c01f9/archivebox/core/permissions.py) |
+| :--- | :---: | :---: |
+| 🌐 Public access | Col&shy;lection | Page or crawl |
+| 📰 RSS feed | ✅ | ✅ |
+| 🔗 Unlisted pages | — | ✅ |
+| 📄 File & preview links | — | ✅ |
+| 🌍 Static site | — | ✅ |
+
+</details>
+
+<details><summary>📤 <strong>Export a collection</strong></summary>
+
+| Feature | [Link&#8203;warden](https://github.com/linkwarden/linkwarden/blob/v2.18.0/apps/web/lib/api/controllers/migration/exportData.ts) | [Archive&#8203;Box](https://github.com/ArchiveBox/ArchiveBox/blob/cf444adfa4d333a89410a6ab817f879b9f7c01f9/archivebox/core/exports.py#L355-L434) |
+| :--- | :---: | :---: |
+| 📤 Book&#8203;mark export | JSON | CSV, JSONL, TXT |
+| 📦 Download captures | In&shy;dividual files | Files or ZIP |
+| 🌐 Static HTML ZIP | — | ✅ |
+| ▶️ WACZ col&shy;lection | — | ✅ |
+
+</details>
+
+<details><summary>📱 <strong>Save on iOS &amp; Android</strong></summary>
+
+| Feature | [Link&#8203;warden](https://github.com/linkwarden/linkwarden/blob/df7b309f7459cc996e2df457135634b36b39262a/apps/mobile/app/incoming.tsx#L29-L62) | [Archive&#8203;Box](https://github.com/ArchiveBox/ios-archivebox/blob/81c1ae1cad018113a3504ffdc0451fc2d04db61e/ShareExtension/ShareModel.swift#L46-L142) |
+| :--- | :---: | :---: |
+| 📱 iOS & Android sharing | ✅ | ✅ |
+| 🏷️ Tag links | ✅ | ✅ |
+| 🔄 Recapture a URL | Refresh saved copies | New snapshot |
+| 🎛️ iOS capture settings | — | Server, depth, login |
+| 🍎 Apple Shortcuts | — | ✅ |
+
+</details>
+
+<details><summary>🔌 <strong>Connect other apps</strong></summary>
+
+| Feature | [Link&#8203;warden](https://docs.linkwarden.app/api/api-introduction) | [Archive&#8203;Box](https://github.com/ArchiveBox/ArchiveBox/blob/cf444adfa4d333a89410a6ab817f879b9f7c01f9/archivebox/api/v1_api.py) |
+| :--- | :---: | :---: |
+| 🔌 REST API | ✅ | ✅ |
+| ⌨️ CLI | ✅ | ✅ |
+| 🤖 MCP | Community server | ✅ |
+| 💬 Add from chat & email | — | ✅ |
+| 🔄 JSONL pipelines | — | ✅ |
+
+</details>
+
+<details><summary>🔐 <strong>Sign-in &amp; access</strong></summary>
+
+| Feature | [Link&#8203;warden](https://github.com/linkwarden/linkwarden/blob/df7b309f7459cc996e2df457135634b36b39262a/apps/web/lib/api/authProviders.ts#L1850-L1867) | [Archive&#8203;Box](https://github.com/ArchiveBox/ArchiveBox/blob/cf444adfa4d333a89410a6ab817f879b9f7c01f9/archivebox/core/settings.py#L138-L175) |
+| :--- | :---: | :---: |
+| 🔐 OAuth | ✅ | ✅ |
+| 🪪 OpenID Connect | ✅ | ✅ |
+| 🏢 LDAP & SAML | — | ✅ |
+
+</details>
+
+<details><summary>🖥️ <strong>Hosting</strong></summary>
+
+| Feature | [Link&#8203;warden](https://github.com/linkwarden/linkwarden) | [Archive&#8203;Box](https://github.com/ArchiveBox/ArchiveBox/blob/2cb19c5a7a5d5be7f38bceb6a90c51f584d437ea/docker-compose.yml) |
+| :--- | :---: | :---: |
+| 🏠 Self-host | ✅ | ✅ |
+| ☁️ Managed hosting | ✅ | — |
+
+</details>
 
 | Linkwarden search results | ArchiveBox Smart Folder rules |
 | :---: | :---: |
 | <img src="https://github.com/user-attachments/assets/ce545b1a-de81-4b37-8bf7-e2569baf6397" alt="Linkwarden search results" width="420"> | <img src="https://archivebox.io/screenshots/smart-folder-rule-editor-desktop.png" alt="ArchiveBox Smart Folder rules" width="420"> |
 
-| Site | [Link&#8203;warden](https://linkwarden.app/) | Archive&#8203;Box |
+<details><summary>🌐 <strong>Linkwarden RSS</strong></summary>
+
+| Action | [Link&#8203;warden](https://github.com/linkwarden/linkwarden/blob/v2.18.0/apps/web/pages/public/collections/%5Bid%5D/rss.tsx) | [Archive&#8203;Box](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importer_rss/importer.py#L56-L108) |
 | :--- | :---: | :---: |
-| Link&#8203;warden RSS | [✅](https://github.com/linkwarden/linkwarden/blob/v2.18.0/apps/web/pages/public/collections/%5Bid%5D/rss.tsx) Publish a feed | [✅](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importer_rss/importer.py#L56-L108) Import a feed |
-| Pocket | [✅](https://github.com/linkwarden/linkwarden/blob/v2.18.0/apps/web/lib/api/controllers/migration/importFromPocket.ts) CSV import | <details><summary>✅ CSV import</summary><div align="left">• [📥 Import](https://plugins.archivebox.io/#parse_netscape_urls "parse_netscape_urls") · Bookmark HTML & [CSV or JSON with tags & dates](https://plugins.archivebox.io/#parse_jsonl_urls)</div></details> |
-| Omnivore & Wallabag | [✅](https://docs.linkwarden.app/usage/import-and-export) Omnivore ZIP & Wallabag JSON | [✅](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/parse_jsonl_urls/bookmarks.py#L54-L158) Unpacked JSON |
-| Internet Archive | [✅](https://github.com/linkwarden/linkwarden/blob/v2.18.0/apps/worker/lib/preservationScheme/sendToWayback.ts) Submit to Wayback | <details><summary>✅ Submit to Wayback</summary><div align="left">• [Download public item files](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/archiveimport/on_Snapshot__34_archiveimport.py#L159-L264) or save a dated Wayback replay.<br>• [Submit a URL to Wayback](https://plugins.archivebox.io/#archivedotorg).<br>• [Download audio & video](https://github.com/yt-dlp/yt-dlp/blob/2026.12.12/yt_dlp/extractor/archiveorg.py).</div></details> |
-| Ghost&#8203;archive & Perma.cc | — | <details><summary>✅ Download recordings</summary><div align="left">• [Ghost&#8203;archive](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/archiveimport/on_Snapshot__34_archiveimport.py#L209-L315) · Original WARC<br>• Perma.cc · WACZ with an API key</div></details> |
-| GitHub, GitLab, Bit&#8203;bucket, Gitea, Codeberg & Source&#8203;Hut | <details><summary>✅ Releases & stars</summary><div align="left">• [Import GitHub stars](https://github.com/rtuszik/starwarden) with Starwarden.<br>• Follow [release feeds](https://github.com/linkwarden/linkwarden/blob/df7b309f7459cc996e2df457135634b36b39262a/apps/worker/workers/rssPolling.ts#L48-L62).</div></details> | <details><summary>✅ Releases & repos</summary><div align="left">• [ZIP a shallow clone](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/git/on_Snapshot__34_git.finite.bg.py#L309-L355) & its sub&#8203;modules.<br>• Save [GitHub issues & pull requests](https://github.com/kepano/defuddle/blob/0.19.13/src/extractors/github.ts#L16-L66) with comments.<br>• [Follow GitHub release feeds](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importer_rss/importer.py#L55-L108).</div></details> |
-| Substack | [✅](https://github.com/linkwarden/linkwarden/blob/df7b309f7459cc996e2df457135634b36b39262a/apps/worker/workers/rssPolling.ts#L48-L62) Post feeds | <details><summary>✅ Post feeds</summary><div align="left">• [📥 Import](https://plugins.archivebox.io/#importer_rss "importer_rss") · New posts via RSS<br>• [🔗 Plugin](https://plugins.archivebox.io/#defuddle "defuddle") · Articles, Notes, [podcasts & video posts](https://plugins.archivebox.io/#ytdlp)</div></details> |
-| YouTube | [✅](https://github.com/linkwarden/linkwarden/blob/df7b309f7459cc996e2df457135634b36b39262a/apps/worker/workers/rssPolling.ts#L48-L62) Channel feeds | <details><summary>✅ Channel feeds</summary><div align="left">• [📥 Import](https://plugins.archivebox.io/#importer_rss) · New videos from channel feeds<br>• [🔗 Plugin](https://plugins.archivebox.io/#ytdlp) · Video, audio, subtitles & thumbnails<br>• Use a [playlist URL](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/ytdlp/config.json#L140-L155) to save the whole list. Supply a login for [Watch Later & likes](https://github.com/yt-dlp/yt-dlp/blob/master/yt_dlp/extractor/youtube/_redirect.py).<br>• [Search transcripts](https://github.com/kepano/defuddle/blob/0.19.13/src/extractors/youtube.ts#L403-L425) & [jump to a timestamp](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/ytdlp/templates/full.html#L165-L184).</div></details> |
-| X (Twitter) | — | <details><summary>✅ Book&#8203;marks & likes</summary><div align="left">• [📥 Import](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importers_browser/config.json) · Links to your posts, replies, book&#8203;marks, likes & followed accounts<br>• [🔗 Plugin](https://plugins.archivebox.io/#gallerydl) · Save photos from [bookmark folders](https://github.com/mikf/gallery-dl/blob/v1.32.22/gallery_dl/extractor/twitter.py#L1184-L1214) & [videos in posts](https://plugins.archivebox.io/#ytdlp)<br>• [Read threads & visible replies](https://github.com/kepano/defuddle/blob/0.19.13/src/extractors/twitter.ts).<br>• [Download media from X searches](https://github.com/mikf/gallery-dl/blob/v1.32.22/gallery_dl/extractor/twitter.py#L908-L936).</div></details> |
-| Instagram | — | <details><summary>✅ Photos & Reels</summary><div align="left">• [📥 Import](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importers_browser/config.json) · Links from your posts, photos, comments, likes & follows<br>• [🔗 Plugin](https://plugins.archivebox.io/#gallerydl) · Download carousels, Reels, Stories, High&#8203;lights & saved collec&shy;tions</div></details> |
-| Facebook | — | <details><summary>✅ Posts, photos & video</summary><div align="left">• [📥 Import](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importers_browser/config.json) · Links from your posts, comments, photos, reactions & follows<br>• [🔗 Plugin](https://plugins.archivebox.io/#gallerydl) · Download albums & [videos](https://plugins.archivebox.io/#ytdlp)</div></details> |
-| Bluesky | — | <details><summary>✅ Posts & replies</summary><div align="left">• [Read threads & visible replies](https://github.com/kepano/defuddle/blob/0.19.13/src/extractors/bluesky.ts).<br>• [Save media](https://github.com/mikf/gallery-dl/blob/v1.32.22/gallery_dl/extractor/bluesky.py#L243-L280) from posts, [feeds, lists & likes](https://github.com/mikf/gallery-dl/blob/v1.32.22/gallery_dl/extractor/bluesky.py#L283-L314) or [book&#8203;marks](https://github.com/mikf/gallery-dl/blob/v1.32.22/gallery_dl/extractor/bluesky.py#L387-L398).<br>• [Download post videos](https://github.com/yt-dlp/yt-dlp/blob/2026.12.12/yt_dlp/extractor/bluesky.py).</div></details> |
-| Reddit | — | <details><summary>✅ Saved posts & replies</summary><div align="left">• [📥 Import](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importers_browser/config.json) · Your posts, replies, saved posts & saved comments<br>• [🔗 Plugin](https://plugins.archivebox.io/#mercury) · Read loaded replies & download [galleries](https://plugins.archivebox.io/#gallerydl) or [video](https://plugins.archivebox.io/#ytdlp)<br>• [Follow subreddit feeds](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importer_rss/importer.py#L55-L108).</div></details> |
-| Pinterest, Flickr & Imgur | — | <details><summary>✅ Boards & albums</summary><div align="left">• [Pinterest board sections](https://github.com/mikf/gallery-dl/blob/v1.32.22/gallery_dl/extractor/pinterest.py#L260-L359), [Flickr favorites](https://github.com/mikf/gallery-dl/blob/v1.32.22/gallery_dl/extractor/flickr.py#L214-L224) & [Imgur albums](https://github.com/mikf/gallery-dl/blob/v1.32.22/gallery_dl/extractor/imgur.py#L90-L125).<br>• [Save pin sources & comments](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/pinterest/on_Snapshot__53_pinterest.js).<br>• [Pinterest](https://github.com/yt-dlp/yt-dlp/blob/2026.12.12/yt_dlp/extractor/pinterest.py), [Flickr](https://github.com/yt-dlp/yt-dlp/blob/2026.12.12/yt_dlp/extractor/flickr.py) & [Imgur videos](https://github.com/yt-dlp/yt-dlp/blob/2026.12.12/yt_dlp/extractor/imgur.py).</div></details> |
-| Telegram & WhatsApp | — | <details><summary>✅ Posts & videos</summary><div align="left">• [Save Telegram posts, previews & comments](https://plugins.archivebox.io/#telegram).<br>• [Download Telegram videos](https://github.com/yt-dlp/yt-dlp/blob/2026.12.12/yt_dlp/extractor/telegram.py).<br>• [Save WhatsApp channel updates](https://plugins.archivebox.io/#whatsapp).</div></details> |
-| TikTok, Vimeo, Twitch & Sound&#8203;Cloud | [✅](https://github.com/linkwarden/linkwarden/blob/df7b309f7459cc996e2df457135634b36b39262a/apps/worker/workers/rssPolling.ts#L48-L62) Vimeo feeds | <details><summary>✅ Vimeo feeds</summary><div align="left">• Download [videos & audio](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/ytdlp/on_Snapshot__31_ytdlp.finite.bg.py#L235-L291).<br>• Save [TikTok Stories, likes & favorites](https://github.com/mikf/gallery-dl/blob/v1.32.22/gallery_dl/extractor/tiktok.py#L751-L812).<br>• [Follow Vimeo feeds](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importer_rss/importer.py#L55-L108).</div></details> |
-| Hacker News, Discourse & phpBB | [✅](https://github.com/linkwarden/linkwarden/blob/df7b309f7459cc996e2df457135634b36b39262a/apps/worker/workers/rssPolling.ts#L48-L62) Hacker News & Discourse feeds | <details><summary>✅ Hacker News & Discourse feeds</summary><div align="left">• [Read Hacker News](https://github.com/kepano/defuddle/blob/0.19.13/src/extractors/hackernews.ts) & [Discourse](https://github.com/kepano/defuddle/blob/0.19.13/src/extractors/discourse.ts) threads.<br>• [Follow feeds](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importer_rss/importer.py#L55-L108) for new posts.<br>• [Export threads](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/forumdl/on_Snapshot__33_forumdl.finite.bg.py#L82-L109) as JSONL, WARC or mbox.</div></details> |
-| Google Docs, Slides & Drawings | — | <details><summary>✅ Export docu&shy;ments</summary><div align="left">• [📥 Import](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importers_browser/config.json) · Your Docs & those with your comments<br>• [🔗 Plugin](https://plugins.archivebox.io/#googledocs) · Docs as Word, Slides as Power&#8203;Point, Drawings as SVG<br>• Save PDFs or export Docs as EPUB, HTML ZIP or Markdown.</div></details> |
-| Google Sheets | — | <details><summary>✅ Extract links & tabs</summary><div align="left">• [📥 Import](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importers_browser/config.json) · URLs from private sheets or [CSV feeds](https://plugins.archivebox.io/#importer_sheets)<br>• [🔗 Plugin](https://plugins.archivebox.io/#googledocs) · XLSX workbook, PDF & CSV per tab. Optional ODS & TSV.<br>• [Find links in formulas](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/parse_txt_urls/document_sources.py#L96-L180)</div></details> |
-| Google Alerts | — | [✅](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importer_rss/importer.py#L69-L103) Follow alerts to publisher URLs |
-| Gmail & email | — | <details><summary>✅ Gmail & EML</summary><div align="left">• [Read open Gmail threads](https://github.com/kepano/defuddle/blob/0.19.13/src/extractors/gmail.ts#L20-L87).<br>• [Parse saved .eml messages & list attached files](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/email/on_Snapshot__66_email.js#L52-L209).</div></details> |
-| Google Drive, Dropbox & OneDrive | — | <details><summary>✅ Files & folder ZIPs</summary><div align="left">• [🔗 Plugin](https://plugins.archivebox.io/#googledrive) · Drive & [Dropbox](https://plugins.archivebox.io/#dropbox) folder ZIPs<br>• [OneDrive Personal files](https://plugins.archivebox.io/#onedrive)</div></details> |
-| Microsoft 365, iCloud, Box & Proton Drive | — | <details><summary>✅ Save shared files</summary><div align="left">• [🔗 Plugin](https://plugins.archivebox.io/#microsoft365 "microsoft365") · Office files & Share&#8203;Point previews<br>• [iCloud files](https://plugins.archivebox.io/#iclouddrive "iclouddrive"), [Box](https://plugins.archivebox.io/#box "box") & [Proton folders](https://plugins.archivebox.io/#protondrive "protondrive")</div></details> |
-| Notion & Proton Docs | — | ✅ [Public Notion HTML](https://plugins.archivebox.io/#notion) & [Proton Docs exports](https://plugins.archivebox.io/#protondocs) |
-| Figma, Canva & Miro | — | <details><summary>✅ Editable files & PDFs</summary><div align="left">• [🔗 Plugin](https://plugins.archivebox.io/#figma) · FIG files, [editable Office files](https://plugins.archivebox.io/#canva), [board backups](https://plugins.archivebox.io/#miro) & PDFs</div></details> |
-| Excali&#8203;draw, draw.io & tldraw | — | <details><summary>✅ Drawings & SVG</summary><div align="left">• [Excalidraw](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/excalidraw/on_Snapshot__53_excalidraw.js#L230-L251) & [tldraw](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/tldraw/on_Snapshot__53_tldraw.js#L120-L147) save editable files & SVG.<br>• [draw.io](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/drawio/on_Snapshot__53_drawio.js#L221-L258) exports SVG.</div></details> |
-| npm, PyPI, crates.io & Docker Hub | [✅](https://github.com/linkwarden/linkwarden/blob/df7b309f7459cc996e2df457135634b36b39262a/apps/worker/workers/rssPolling.ts#L48-L62) PyPI release feeds | <details><summary>✅ PyPI release feeds</summary><div align="left">• [Follow PyPI release feeds](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importer_rss/importer.py#L55-L108).<br>• [Releases](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/packageregistry/on_Snapshot__34_packageregistry.py#L245-L296) from npm, PyPI & crates.io.<br>• [Image layers](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/packageregistry/on_Snapshot__34_packageregistry.py#L145-L225) from Docker Hub.</div></details> |
-| arXiv, DOI, OpenAlex & ORCID | [✅](https://github.com/linkwarden/linkwarden/blob/df7b309f7459cc996e2df457135634b36b39262a/apps/worker/workers/rssPolling.ts#L48-L62) arXiv feeds | <details><summary>✅ arXiv feeds</summary><div align="left">• [Subscribe to arXiv feeds](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importer_rss/importer.py#L55-L108).<br>• Find [PDFs](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/papersdl/on_Snapshot__54_papersdl.finite.bg.py#L290-L355) from arXiv IDs & DOIs.<br>• Save [OpenAlex citations & author links](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/citationgraph/on_Snapshot__75_citationgraph.py#L161-L238) including ORCIDs.</div></details> |
-| Readwise Reader | — | <details><summary>✅ CSV & API import</summary><div align="left">• Import [source URLs, tags & dates](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importer_readwise/importer.py#L33-L63) via [API or CSV](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importer_readwise/importer.py#L137-L201).<br>• [Schedule imports by Reader location](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importer_readwise/importer.py#L91-L112).</div></details> |
-| Kagi, Brave, Exa & Duck&#8203;DuckGo | — | [✅](https://plugins.archivebox.io/#importer_search) Track search results |
+| 📡 Col&shy;lection RSS | Publish & follow | Follow |
+
+</details>
+
+<details><summary>🌐 <strong>Pocket</strong></summary>
+
+| Action | [Link&#8203;warden](https://github.com/linkwarden/linkwarden/blob/v2.18.0/apps/web/lib/api/controllers/migration/importFromPocket.ts) | [Archive&#8203;Box](https://plugins.archivebox.io/#parse_netscape_urls) |
+| :--- | :---: | :---: |
+| 📥 Import CSV | ✅ | ✅ |
+| 📄 Import HTML | — | ✅ |
+| ⭐ JSON favorites | — | ✅ |
+
+</details>
+
+<details><summary>🌐 <strong>Omnivore &amp; Wallabag</strong></summary>
+
+| Action | [Link&#8203;warden](https://github.com/linkwarden/linkwarden/blob/df7b309f7459cc996e2df457135634b36b39262a/apps/web/lib/client/importBookmarks.ts#L5-L45) | [Archive&#8203;Box](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/parse_jsonl_urls/bookmarks.py#L54-L158) |
+| :--- | :---: | :---: |
+| 📥 Omnivore import | ZIP | Extracted JSON |
+| 📥 Wallabag import | JSON | JSON |
+
+</details>
+
+<details><summary>🌐 <strong>Internet Archive</strong></summary>
+
+| Action | [Link&#8203;warden](https://github.com/linkwarden/linkwarden/blob/v2.18.0/apps/worker/lib/preservationScheme/sendToWayback.ts) | [Archive&#8203;Box](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/archiveimport/on_Snapshot__34_archiveimport.py#L159-L264) |
+| :--- | :---: | :---: |
+| 🕸️ Submit to Wayback | ✅ | ✅ |
+| 🗓️ Read dated copies | — | ✅ |
+| 🎧 Audio & video | — | ✅ |
+| 📦 Download item files | — | ✅ |
+
+</details>
+
+<details><summary>🌐 <strong>Ghostarchive &amp; Perma.cc</strong></summary>
+
+| Action | Link&#8203;warden | [Archive&#8203;Box](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/archiveimport/on_Snapshot__34_archiveimport.py#L209-L315) |
+| :--- | :---: | :---: |
+| 📦 Ghostarchive | — | WARC |
+| 📦 Perma.cc | — | WACZ via API |
+
+</details>
+
+<details><summary>🌐 <strong>GitHub, GitLab, Bitbucket, Gitea, Codeberg &amp; SourceHut</strong></summary>
+
+| Action | [Link&#8203;warden](https://github.com/rtuszik/starwarden) | [Archive&#8203;Box](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/git/on_Snapshot__34_git.finite.bg.py#L309-L355) |
+| :--- | :---: | :---: |
+| 🗃️ Clone repos | — | ZIP + submodules |
+| 💬 Git&#8203;Hub issues & PRs | — | With comments |
+| 📡 Git&#8203;Hub releases | RSS | RSS |
+| ⭐ Import stars | Starwarden | — |
+
+</details>
+
+<details><summary>🌐 <strong>Substack</strong></summary>
+
+| Action | [Link&#8203;warden](https://github.com/linkwarden/linkwarden/blob/df7b309f7459cc996e2df457135634b36b39262a/apps/worker/workers/rssPolling.ts#L48-L62) | [Archive&#8203;Box](https://plugins.archivebox.io/#importer_rss) |
+| :--- | :---: | :---: |
+| 📡 New posts | RSS | RSS |
+| 📝 Substack Notes | — | ✅ |
+| 🎧 Podcasts & videos | — | ✅ |
+
+</details>
+
+<details open><summary>🌐 <strong>YouTube</strong></summary>
+
+| Action | [Link&#8203;warden](https://github.com/linkwarden/linkwarden/blob/df7b309f7459cc996e2df457135634b36b39262a/apps/worker/workers/rssPolling.ts#L48-L62) | [Archive&#8203;Box](https://plugins.archivebox.io/#importer_rss) |
+| :--- | :---: | :---: |
+| 📺 Follow channels | RSS | [RSS](https://plugins.archivebox.io/#importer_rss) |
+| 📁 Save playlists | — | [✅](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/ytdlp/config.json#L140-L155) |
+| 🕒 Watch Later | — | [Signed in](https://github.com/yt-dlp/yt-dlp/blob/master/yt_dlp/extractor/youtube/_redirect.py) |
+| 👍 Liked videos | — | [Signed in](https://github.com/yt-dlp/yt-dlp/blob/master/yt_dlp/extractor/youtube/_redirect.py) |
+| 🎬 Download videos | — | [Video & audio](https://plugins.archivebox.io/#ytdlp) |
+| 💬 Trans&#8203;cripts | — | [✅](https://github.com/kepano/defuddle/blob/0.19.13/src/extractors/youtube.ts#L403-L425) |
+| ⏱️ Jump to playback | — | [✅](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/ytdlp/templates/full.html#L165-L184) |
+
+</details>
+
+<details><summary>🌐 <strong>X (Twitter)</strong></summary>
+
+| Action | Link&#8203;warden | [Archive&#8203;Box](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importers_browser/config.json) |
+| :--- | :---: | :---: |
+| 🔖 Import book&#8203;marks | — | ✅ |
+| 📥 Import posts & replies | — | ✅ |
+| ❤️ Import likes | — | ✅ |
+| 🧵 Read threads | — | ✅ |
+| 💬 Expand quoted posts | — | ✅ |
+| 🎞️ Save post media | — | Photos & video |
+| 🔎 Save search results | — | Media |
+
+</details>
+
+<details><summary>🌐 <strong>Instagram</strong></summary>
+
+| Action | Link&#8203;warden | [Archive&#8203;Box](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importers_browser/config.json) |
+| :--- | :---: | :---: |
+| 📥 Import account activity | — | Posts, likes, follows |
+| 📸 Save carousels | — | ✅ |
+| 🎞️ Download Reels | — | ✅ |
+| 🕑 Stories & High&#8203;lights | — | ✅ |
+| 💬 Expand comments | — | ✅ |
+
+</details>
+
+<details><summary>🌐 <strong>Facebook</strong></summary>
+
+| Action | Link&#8203;warden | [Archive&#8203;Box](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importers_browser/config.json) |
+| :--- | :---: | :---: |
+| 📥 Import account activity | — | Posts, photos, likes |
+| 💬 Expand comments | — | ✅ |
+| 📷 Save photos | — | ✅ |
+| 🎬 Download videos | — | ✅ |
+
+</details>
+
+<details><summary>🌐 <strong>Bluesky</strong></summary>
+
+| Action | Link&#8203;warden | [Archive&#8203;Box](https://github.com/kepano/defuddle/blob/0.19.13/src/extractors/bluesky.ts) |
+| :--- | :---: | :---: |
+| 🧵 Read threads | — | ✅ |
+| 🎞️ Download videos | — | ✅ |
+| 📸 Save post media | — | Feeds, lists, likes |
+| 🌐 Multilingual replay | — | ✅ |
+
+</details>
+
+<details><summary>🌐 <strong>Reddit</strong></summary>
+
+| Action | Link&#8203;warden | [Archive&#8203;Box](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importers_browser/config.json) |
+| :--- | :---: | :---: |
+| 🔖 Import saved posts | — | [✅](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importers_browser/config.json) |
+| 💬 Import saved comments | — | [✅](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importers_browser/config.json) |
+| 📥 Your posts & replies | — | [✅](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importers_browser/config.json) |
+| 🧵 Read replies | — | [✅](https://plugins.archivebox.io/#mercury) |
+| 🎥 Download video | — | [✅](https://plugins.archivebox.io/#ytdlp) |
+| 🖼️ Download galleries | — | [✅](https://plugins.archivebox.io/#gallerydl) |
+| 📡 Subreddit feeds | RSS | [✅](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importer_rss/importer.py#L55-L108) |
+
+</details>
+
+<details><summary>🌐 <strong>Pinterest, Flickr &amp; Imgur</strong></summary>
+
+| Action | Link&#8203;warden | [Archive&#8203;Box](https://github.com/mikf/gallery-dl/blob/v1.32.22/gallery_dl/extractor/pinterest.py#L260-L359) |
+| :--- | :---: | :---: |
+| 📌 Pinterest pins | — | [Board sections](https://github.com/mikf/gallery-dl/blob/v1.32.22/gallery_dl/extractor/pinterest.py#L260-L359) |
+| ⭐ Flickr favorites | — | [✅](https://github.com/mikf/gallery-dl/blob/v1.32.22/gallery_dl/extractor/flickr.py#L214-L224) |
+| 🖼️ Imgur albums | — | [✅](https://github.com/mikf/gallery-dl/blob/v1.32.22/gallery_dl/extractor/imgur.py#L90-L125) |
+| 📽️ Download videos | — | [✅](https://github.com/yt-dlp/yt-dlp/blob/2026.12.12/yt_dlp/extractor/pinterest.py) |
+
+</details>
+
+<details><summary>🌐 <strong>Telegram &amp; WhatsApp</strong></summary>
+
+| Action | Link&#8203;warden | [Archive&#8203;Box](https://plugins.archivebox.io/#telegram) |
+| :--- | :---: | :---: |
+| 📜 Scroll public channels | — | ✅ |
+| 💬 Posts & comments | — | ✅ |
+| 🎥 Telegram videos | — | ✅ |
+| 📣 WhatsApp updates | — | ✅ |
+
+</details>
+
+<details><summary>🌐 <strong>TikTok, Vimeo, Twitch &amp; SoundCloud</strong></summary>
+
+| Action | [Link&#8203;warden](https://github.com/linkwarden/linkwarden/blob/df7b309f7459cc996e2df457135634b36b39262a/apps/worker/workers/rssPolling.ts#L48-L62) | [Archive&#8203;Box](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/ytdlp/on_Snapshot__31_ytdlp.finite.bg.py#L235-L291) |
+| :--- | :---: | :---: |
+| ❤️ TikTok favorites | — | ✅ |
+| 🎥 TikTok videos | — | ✅ |
+| 📡 Vimeo feeds | ✅ | ✅ |
+| 🎮 Twitch downloads | — | ✅ |
+| 🎧 Sound&#8203;Cloud downloads | — | ✅ |
+
+</details>
+
+<details><summary>🌐 <strong>Hacker News, Discourse &amp; phpBB</strong></summary>
+
+| Action | [Link&#8203;warden](https://github.com/linkwarden/linkwarden/blob/df7b309f7459cc996e2df457135634b36b39262a/apps/worker/workers/rssPolling.ts#L48-L62) | [Archive&#8203;Box](https://github.com/kepano/defuddle/blob/0.19.13/src/extractors/hackernews.ts) |
+| :--- | :---: | :---: |
+| 📰 Hacker News posts | RSS | Threads & RSS |
+| 💬 Discourse posts | RSS | Threads & RSS |
+| 📥 phpBB threads | — | ✅ |
+| 📦 Export discussions | — | WARC, JSONL, mbox |
+
+</details>
+
+<details><summary>🌐 <strong>Google Docs, Slides &amp; Drawings</strong></summary>
+
+| Action | Link&#8203;warden | [Archive&#8203;Box](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importers_browser/config.json) |
+| :--- | :---: | :---: |
+| 📥 Import your Docs | — | ✅ |
+| 📝 Google Docs | — | DOCX, PDF, EPUB |
+| 🖥️ Google Slides | — | PPTX & PDF |
+| 🎨 Google Drawings | — | SVG & PDF |
+
+</details>
+
+<details><summary>🌐 <strong>Google Sheets</strong></summary>
+
+| Action | Link&#8203;warden | [Archive&#8203;Box](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importers_browser/config.json) |
+| :--- | :---: | :---: |
+| 🔗 Import sheet URLs | — | ✅ |
+| 🧮 Links in formulas | — | ✅ |
+| 📊 Workbook | — | XLSX, PDF, ODS |
+| 📄 In&shy;dividual tabs | — | CSV & TSV |
+
+</details>
+
+<details><summary>🌐 <strong>Google Alerts</strong></summary>
+
+| Action | Link&#8203;warden | [Archive&#8203;Box](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importer_rss/importer.py#L69-L103) |
+| :--- | :---: | :---: |
+| 🔔 Follow alerts | — | Publisher URLs |
+
+</details>
+
+<details><summary>🌐 <strong>Gmail &amp; email</strong></summary>
+
+| Action | Link&#8203;warden | [Archive&#8203;Box](https://github.com/kepano/defuddle/blob/0.19.13/src/extractors/gmail.ts#L20-L87) |
+| :--- | :---: | :---: |
+| 📩 Read Gmail threads | — | [✅](https://github.com/kepano/defuddle/blob/0.19.13/src/extractors/gmail.ts#L20-L87) |
+| 📎 Read EML files | — | [✅](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/email/on_Snapshot__66_email.js#L52-L209) |
+| 🔗 Save links by email | — | [Chat Bot](https://github.com/ArchiveBox/archivebox-chat-bot/blob/9aafa316d44974430b4efae2ca28cac370d62d51/archivebox_chat_bot/transports/email.py) |
+
+</details>
+
+<details><summary>🌐 <strong>Google Drive, Dropbox &amp; OneDrive</strong></summary>
+
+| Action | Link&#8203;warden | [Archive&#8203;Box](https://plugins.archivebox.io/#googledrive) |
+| :--- | :---: | :---: |
+| 📁 Google Drive | — | Folder ZIP |
+| 📂 Dropbox | — | Folder ZIP |
+| 📄 One&#8203;Drive files | — | ✅ |
+
+</details>
+
+<details><summary>🌐 <strong>Microsoft 365, iCloud, Box &amp; Proton Drive</strong></summary>
+
+| Action | Link&#8203;warden | [Archive&#8203;Box](https://plugins.archivebox.io/#microsoft365) |
+| :--- | :---: | :---: |
+| 📝 Office files | — | ✅ |
+| 📄 Share&#8203;Point previews | — | ✅ |
+| ☁️ iCloud files | — | ✅ |
+| 📂 Box & Proton folders | — | ✅ |
+
+</details>
+
+<details><summary>🌐 <strong>Notion &amp; Proton Docs</strong></summary>
+
+| Action | Link&#8203;warden | [Archive&#8203;Box](https://plugins.archivebox.io/#notion) |
+| :--- | :---: | :---: |
+| 📄 Save Notion pages | — | Public HTML |
+| 📥 Proton Docs exports | — | ✅ |
+
+</details>
+
+<details><summary>🌐 <strong>Figma, Canva &amp; Miro</strong></summary>
+
+| Action | Link&#8203;warden | [Archive&#8203;Box](https://plugins.archivebox.io/#figma) |
+| :--- | :---: | :---: |
+| 🎨 Figma | — | [FIG](https://plugins.archivebox.io/#figma) |
+| 🖥️ Canva | — | [Office files](https://plugins.archivebox.io/#canva) |
+| 📋 Miro | — | [Board backup](https://plugins.archivebox.io/#miro) |
+| 📄 PDF export | — | ✅ |
+
+</details>
+
+<details><summary>🌐 <strong>Excalidraw, draw.io &amp; tldraw</strong></summary>
+
+| Action | Link&#8203;warden | [Archive&#8203;Box](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/excalidraw/on_Snapshot__53_excalidraw.js#L230-L251) |
+| :--- | :---: | :---: |
+| 🖍️ Excalidraw | — | [Editable & SVG](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/excalidraw/on_Snapshot__53_excalidraw.js#L230-L251) |
+| 📐 draw.io | — | [SVG](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/drawio/on_Snapshot__53_drawio.js#L221-L258) |
+| ✏️ tldraw | — | [Editable & SVG](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/tldraw/on_Snapshot__53_tldraw.js#L120-L147) |
+
+</details>
+
+<details><summary>🌐 <strong>npm, PyPI, crates.io &amp; Docker Hub</strong></summary>
+
+| Action | [Link&#8203;warden](https://github.com/linkwarden/linkwarden/blob/df7b309f7459cc996e2df457135634b36b39262a/apps/worker/workers/rssPolling.ts#L48-L62) | [Archive&#8203;Box](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importer_rss/importer.py#L55-L108) |
+| :--- | :---: | :---: |
+| 📡 PyPI feeds | ✅ | ✅ |
+| 📦 Package releases | — | npm, PyPI, crates.io |
+| 🐳 Docker image layers | — | ✅ |
+
+</details>
+
+<details><summary>🌐 <strong>arXiv, DOI, OpenAlex &amp; ORCID</strong></summary>
+
+| Action | [Link&#8203;warden](https://github.com/linkwarden/linkwarden/blob/df7b309f7459cc996e2df457135634b36b39262a/apps/worker/workers/rssPolling.ts#L48-L62) | [Archive&#8203;Box](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importer_rss/importer.py#L55-L108) |
+| :--- | :---: | :---: |
+| 📡 arXiv feeds | ✅ | ✅ |
+| 📄 arXiv PDFs | — | ✅ |
+| 🔗 Find PDFs by DOI | — | ✅ |
+| 📚 OpenAlex citations | — | ✅ |
+| 👤 ORCID links | — | ✅ |
+
+</details>
+
+<details><summary>🌐 <strong>Readwise Reader</strong></summary>
+
+| Action | Link&#8203;warden | [Archive&#8203;Box](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importer_readwise/importer.py#L33-L63) |
+| :--- | :---: | :---: |
+| 📥 Import Reader CSV | — | [✅](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importer_readwise/importer.py#L137-L201) |
+| 🔁 Scheduled API import | — | [✅](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importer_readwise/importer.py#L91-L112) |
+| 🏷️ Keep tags & dates | — | [✅](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importer_readwise/importer.py#L33-L63) |
+
+</details>
+
+<details><summary>🌐 <strong>Kagi, Brave, Exa &amp; DuckDuckGo</strong></summary>
+
+| Action | Link&#8203;warden | [Archive&#8203;Box](https://plugins.archivebox.io/#importer_search) |
+| :--- | :---: | :---: |
+| 🔍 Track search results | — | ✅ |
+
+</details>

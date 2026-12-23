@@ -2,68 +2,668 @@
 | :---: | :---: |
 | <img src="https://mintcdn.com/raindropio-0c6b7ca1/g7d24I8ROfahz7TM/assets/collections.png?fit=max&amp;auto=format&amp;n=g7d24I8ROfahz7TM&amp;q=85&amp;s=35e5a279ebcc7b825bd259a973c40fe9" alt="Raindrop.io collections" width="420"> | <img src="https://archivebox.io/screenshots/snapshots-table-desktop.png" alt="ArchiveBox snapshots" width="420"> |
 
-| Feature | [Raindrop.&#8203;io](https://raindrop.io/) | [Archive&#8203;Box](https://github.com/ArchiveBox/ArchiveBox) |
+<details open><summary>📑 <strong>Save browser tabs</strong></summary>
+
+| Feature | [Raindrop.io](https://raindrop.io/) | [Archive&#8203;Box](https://github.com/ArchiveBox/ArchiveBox) |
 | :--- | :---: | :---: |
-| 📑 **Save browser tabs** | <details><summary>✅ One tab or all tabs</summary><div align="left">• [Choose which tabs to keep](https://github.com/raindropio/app/blob/c14ce97bdefe71422c2798a8b980d1284287485e/src/routes/extension/tabs/list.js#L14-L18) & [close them after saving](https://github.com/raindropio/app/blob/c14ce97bdefe71422c2798a8b980d1284287485e/src/routes/extension/tabs/useSubmit.js#L17-L31).<br>• Auto-save when you [open the clipper](https://github.com/raindropio/app/blob/c14ce97bdefe71422c2798a8b980d1284287485e/src/routes/settings/extension/add/index.js#L24-L27).<br>• Save [open tabs, links, images or text](https://github.com/raindropio/app/blob/master/src/target/extension/background/contextMenus.js#L9-L25).<br>• Use a [tab screen&#8203;shot](https://github.com/raindropio/app/blob/master/src/co/bookmarks/edit/form/cover.js#L38-L49) as the cover.</div></details> | <details><summary>✅ One tab, all tabs & auto-save by URL</summary><div align="left">• [Save the current tab or the whole window](https://github.com/ArchiveBox/archivebox-browser-extension/blob/966e6c81eb9a148f3c53e1ea2e30919a5214db53/src/lib/actionMenu.ts#L51-L89). Optionally close saved tabs.<br>• [Auto-save URLs](https://github.com/ArchiveBox/archivebox-browser-extension/blob/966e6c81eb9a148f3c53e1ea2e30919a5214db53/entrypoints/background.ts#L808-L892) by [domain, path or regex](https://github.com/ArchiveBox/archivebox-browser-extension/blob/966e6c81eb9a148f3c53e1ea2e30919a5214db53/src/lib/siteRules.ts#L13-L69).<br>• Use [presets](https://github.com/ArchiveBox/archivebox-browser-extension/blob/966e6c81eb9a148f3c53e1ea2e30919a5214db53/src/lib/urlPresets.ts#L44-L76) for social posts, videos & more.</div></details> |
-| 💾 **Keep a page copy** | <details><summary>✅ One copy (Pro)</summary><div align="left">• Save [one private copy](https://help.raindrop.io/web-archive) per bookmark.<br>• [Download the copy](https://github.com/raindropio/app/blob/master/src/routes/my/item/tab/cache.js) for offline use.</div></details> | <details><summary>✅ Dated copies</summary><div align="left">• Save [a self-contained HTML file](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/singlefile/on_Snapshot__50_singlefile.py), article text, PDFs & screen&#8203;shots.<br>• Use [Snapshot Again](https://github.com/ArchiveBox/ArchiveBox/blob/2cb19c5a7a5d5be7f38bceb6a90c51f584d437ea/archivebox/core/admin_snapshots.py#L2129-L2156) to keep another version of a URL.<br>• Record [WARC](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/wget/on_Snapshot__35_wget.finite.bg.py#L159-L187) or [WACZ](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/archivewebpage/config.json#L38-L48) for replay.</div></details> |
-| 🔐 **Save signed-in HTML** | [❌](https://help.raindrop.io/web-archive#limitations) | <details><summary>✅ Single&#8203;File & MHTML</summary><div align="left">• Upload [Single&#8203;File HTML](https://github.com/ArchiveBox/archivebox-browser-extension/blob/966e6c81eb9a148f3c53e1ea2e30919a5214db53/entrypoints/background.ts#L635-L663) with the Single&#8203;File extension.<br>• Save [MHTML](https://github.com/ArchiveBox/archivebox-browser-extension/blob/966e6c81eb9a148f3c53e1ea2e30919a5214db53/entrypoints/background.ts#L514-L550) in Chrome or Edge & [visible or full-page PNGs](https://github.com/ArchiveBox/archivebox-browser-extension/blob/966e6c81eb9a148f3c53e1ea2e30919a5214db53/entrypoints/background.ts#L404-L454).<br>• Choose which files to [keep locally or upload](https://raw.githubusercontent.com/ArchiveBox/docs/master/screenshots/browser-extension/capture.png).<br>• Sync [cookies](https://github.com/ArchiveBox/archivebox-browser-extension/blob/966e6c81eb9a148f3c53e1ea2e30919a5214db53/src/lib/cookieSync.ts) for scheduled captures.</div></details> |
-| 📝 **Add notes** | [✅](https://help.raindrop.io/highlights) High&#8203;lights & notes | <details><summary>✅ Pages & crawls</summary><div align="left">• Add a [note when saving URLs](https://github.com/ArchiveBox/ArchiveBox/blob/2cb19c5a7a5d5be7f38bceb6a90c51f584d437ea/archivebox/core/views.py#L2696-L2767) or attach it to a [schedule](https://github.com/ArchiveBox/ArchiveBox/blob/2cb19c5a7a5d5be7f38bceb6a90c51f584d437ea/archivebox/crawls/admin.py#L1330-L1352).<br>• Keep [notes on individual snapshots](https://github.com/ArchiveBox/ArchiveBox/blob/2cb19c5a7a5d5be7f38bceb6a90c51f584d437ea/archivebox/core/models.py#L4186-L4195) via the Python API.</div></details> |
-| 🎬 **Save media** | [✅](https://help.raindrop.io/bookmarks) Upload files | <details><summary>✅ Links & uploads</summary><div align="left">• [Attach files to a snapshot](https://github.com/ArchiveBox/ArchiveBox/blob/2cb19c5a7a5d5be7f38bceb6a90c51f584d437ea/archivebox/api/v1_core.py#L602-L645) via the API.<br>• Download [video, audio & captions](https://plugins.archivebox.io/#ytdlp).<br>• Keep [podcast episodes](https://plugins.archivebox.io/#podcast_archiver) & [image galleries](https://plugins.archivebox.io/#gallerydl).</div></details> |
-| 📂 **Organize book&#8203;marks** | [✅](https://help.raindrop.io/filters) Collec&shy;tions & tags | <details><summary>✅ Folders & tags</summary><div align="left">• [Group pages in nested folders](https://archivebox.io/screenshots/#nested-snapshot-folders).<br>• Tag a page ⭐ to add it to [Favorites](https://github.com/ArchiveBox/ArchiveBox/blob/2cb19c5a7a5d5be7f38bceb6a90c51f584d437ea/archivebox/core/migrations/0069_default_smart_folders.py#L33-L44).</div></details> |
-| ⏰ **Set bookmark reminders** | [✅](https://help.raindrop.io/reminders) | ❌ |
-| 🔎 **Search saved pages** | <details><summary>✅</summary><div align="left">• Search [pages, PDFs, EPUBs & YouTube transcripts](https://help.raindrop.io/using-search) with Pro.<br>• Find related results by meaning.</div></details> | <details><summary>✅</summary><div align="left">• Search titles, URLs, page text & [scans with OCR](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/liteparse/config.json#L148-L152).<br>• Enable the [Word2Vec plugin](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/search_backend_word2vec/config.json#L86-L101) for local semantic search using `similar:` with MiniLM or a custom model.<br>• **&lt;100 ms** on a 1.5 TB archive stored in S3.</div></details> |
-| 🎛️ **Narrow results** | <details><summary>✅</summary><div align="left">• Find [duplicates or broken links](https://help.raindrop.io/filters).<br>• Combine tags, dates & file types with `match:OR` or ex&shy;clusions.</div></details> | <details><summary>✅</summary><div align="left">• Filter by tag, domain, file type, links or [successful plugin](https://github.com/ArchiveBox/ArchiveBox/blob/2cb19c5a7a5d5be7f38bceb6a90c51f584d437ea/archivebox/search/language.py#L45-L63).<br>• Combine [Django lookups](https://github.com/ArchiveBox/ArchiveBox/blob/2cb19c5a7a5d5be7f38bceb6a90c51f584d437ea/archivebox/core/smart_folders.py#L17-L66) on related records with nested `AND`, `OR` & `~`.<br>• Save filters as a [Smart Folder](https://archivebox.io/screenshots/#smart-folder-rule-editor).</div></details> |
-| ✨ **Manage the library with AI** | <details><summary>✅ Stella (Pro)</summary><div align="left">• Ask [Stella](https://help.raindrop.io/stella) to compare sources or sum&shy;marize a video.<br>• Approve tag edits, moves & duplicate cleanup.</div></details> | <details><summary>✅ Archive&#8203;Box Agent</summary><div align="left">• Use [MCP](https://github.com/ArchiveBox/ArchiveBox/blob/2cb19c5a7a5d5be7f38bceb6a90c51f584d437ea/archivebox/mcp/server.py#L433-L521) or ask the [Agent](https://archivebox.io/screenshots/#ai-agent) to tag pages or schedule crawls.</div></details> |
-| 📥 **Import in bulk** | <details><summary>✅</summary><div align="left">• [Import files & Evernote clips](https://help.raindrop.io/import).<br>• [Save new RSS entries via IFTTT](https://help.raindrop.io/integrations/rss).</div></details> | <details><summary>✅</summary><div align="left">• Import book&#8203;mark HTML, CSV, JSON, JSONL & [RSS](https://plugins.archivebox.io/#importer_rss).<br>• Read [Safari ZIPs, book&#8203;marks & browser history](https://github.com/ArchiveBox/archivebox-browser-extension/blob/966e6c81eb9a148f3c53e1ea2e30919a5214db53/src/lib/browserData.ts#L20-L138).<br>• Schedule [account imports](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importers_browser/config.json#L91-L129) for Reddit saves or X book&#8203;marks.<br>• Ask the [Agent](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/opencode/create_importer_prompt.md) to write & repair a custom importer.</div></details> |
-| ⚡ **Automate new saves** | <details><summary>✅ Shortcuts & IFTTT</summary><div align="left">• Save links with [IFTTT](https://ifttt.com/raindrop) or [Apple Shortcuts](https://help.raindrop.io/integrations/apple-shortcuts).<br>• Manage tags & collec&shy;tions with [n8n](https://help.raindrop.io/integrations/n8n).</div></details> | <details><summary>✅ Shortcuts & rules</summary><div align="left">• Save & search with [Apple Shortcuts](https://github.com/ArchiveBox/ios-archivebox/blob/81c1ae1cad018113a3504ffdc0451fc2d04db61e/App/ArchiveBoxIntents.swift#L8-L48).<br>• Trigger on [any event on any regis&shy;tered model](https://github.com/ArchiveBox/ArchiveBox/blob/2cb19c5a7a5d5be7f38bceb6a90c51f584d437ea/archivebox/api/webhook_events.py#L246-L266), like tag & folder edits.<br>• Send a webhook or run [Python, shell or CLI](https://archivebox.io/screenshots/#rule-scripts).<br>• [Check a saved search](https://github.com/ArchiveBox/ArchiveBox/blob/2cb19c5a7a5d5be7f38bceb6a90c51f584d437ea/archivebox/api/snapshot_rules.py#L15-L97) peri&shy;odically & recrawl matches.</div></details> |
-| 🕸️ **Follow links on a crawl** | — | <details><summary>✅ Up to 4 hops</summary><div align="left">• Start from [a site or sitemap](https://archivebox.io/screenshots/#domain-capture-options) and limit URLs, time or size.<br>• Discover links in [Word files & spread&#8203;sheets](https://plugins.archivebox.io/#parse_txt_urls).</div></details> |
-| 🗣️ **Control the browser with AI** | — | <details><summary>✅ Plain English</summary><div align="left">• Configure a model & prompt for [Stagehand](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/stagehand/README.md) or [browser-harness](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/browserharness/README.md).<br>• “Expand all replies before saving this page.”</div></details> |
-| 💻 **Run custom browser scripts** | — | <details><summary>✅ Play&#8203;wright & Puppeteer</summary><div align="left">• [Scroll & expand sections](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/infiniscroll/on_Snapshot__45_infiniscroll.js), [block ads](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/ublock/on_Snapshot__12_ublock.daemon.bg.js) & [dismiss popups](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/modalcloser/on_Snapshot__15_modalcloser.daemon.bg.js).<br>• Run your own [Play&#8203;wright](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/playwright/on_Snapshot__31_playwright.js#L32-L66) or [Puppeteer](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/puppeteer/on_Snapshot__31_puppeteer.js#L30-L51) script in the open tab.<br>• Run [Browser&#8203;trix behaviors](https://github.com/webrecorder/browsertrix-behaviors/blob/v0.16.0/README.md#use-puppeteer) in a hook.</div></details> |
-| 🛠️ **Add capture plugins** | — | <details><summary>✅ 100+ plugins</summary><div align="left">• Pick [what to run](https://github.com/ArchiveBox/ArchiveBox/blob/2cb19c5a7a5d5be7f38bceb6a90c51f584d437ea/archivebox/core/forms.py#L276-L336) for each crawl.<br>• Browse [plugins](https://plugins.archivebox.io/) for import, capture & indexing.</div></details> |
-| 🧾 **Proof of capture time** | — | [✅](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/opentimestamps/on_Snapshot__99_opentimestamps.py#L75-L165) Open&#8203;Time&#8203;stamps |
-| 🌎 **Share saved pages** | <details><summary>✅ Collec&shy;tions</summary><div align="left">• Publish or embed [bookmark lists](https://help.raindrop.io/public-page).<br>• Invite [viewers & editors](https://help.raindrop.io/collaboration). Archived copies stay private.</div></details> | <details><summary>✅ Links & static sites</summary><div align="left">• Keep captures private, share by link or publish them.<br>• Export a [browsable website](https://archivebox.io/screenshots/#static-site-export) with local links.</div></details> |
-| 📤 **Export a collection** | <details><summary>✅</summary><div align="left">• [Export book&#8203;marks](https://github.com/raindropio/app/blob/master/src/co/bookmarks/export/popover.js) as HTML, CSV, TXT or [RSS](https://help.raindrop.io/integrations/rss).<br>• Download uploads as ZIP or [high&#8203;lights as CSV or TXT](https://github.com/raindropio/app/blob/master/src/co/highlights/export-button/index.js).</div></details> | <details><summary>✅</summary><div align="left">• Export [filtered results](https://archivebox.io/screenshots/#current-view-export-menu) as CSV, JSONL or RSS, or [URLs as TXT](https://github.com/ArchiveBox/ArchiveBox/blob/2cb19c5a7a5d5be7f38bceb6a90c51f584d437ea/archivebox/core/exports.py#L417-L421).<br>• Export [JSON](https://github.com/ArchiveBox/archivebox-browser-extension/blob/966e6c81eb9a148f3c53e1ea2e30919a5214db53/src/lib/downloads.ts#L69-L124) or [ZIP the browser files](https://github.com/ArchiveBox/archivebox-browser-extension/blob/966e6c81eb9a148f3c53e1ea2e30919a5214db53/src/options/OptionsApp.tsx#L1421-L1461).<br>• Download a [static HTML ZIP](https://archivebox.io/screenshots/#static-export-internal-navigation) with local links.<br>• Combine [existing WACZ record&#8203;ings](https://github.com/ArchiveBox/ArchiveBox/blob/2cb19c5a7a5d5be7f38bceb6a90c51f584d437ea/archivebox/domains/wacz.py#L115-L130) for replay.</div></details> |
-| 📱 **Save on iOS & Android** | <details><summary>✅</summary><div align="left">• [Save links on iOS & Android](https://raindrop.io/download).<br>• [Save & search with Apple Shortcuts](https://github.com/raindropio/ios/blob/2b10e47a032ae4f5935820631e4116e8bcd871d9/Shortcuts/Intents/AddBookmarkIntent.swift#L40-L45).</div></details> | <details><summary>✅</summary><div align="left">• [iOS](https://github.com/ArchiveBox/ios-archivebox/blob/81c1ae1cad018113a3504ffdc0451fc2d04db61e/ShareExtension/ShareModel.swift#L137-L183) & [Android](https://github.com/ArchiveBox/android-archivebox/blob/091e7a23ce9ee3f69f3b9cdc61f738dd32dc2e78/app/src/main/java/io/archivebox/app/data/ArchiveApi.kt#L196-L210) share sheets.<br>• [Save & search with Apple Shortcuts](https://github.com/ArchiveBox/ios-archivebox/blob/81c1ae1cad018113a3504ffdc0451fc2d04db61e/App/ArchiveBoxIntents.swift#L8-L48).</div></details> |
-| 🔌 **Connect other apps** | <details><summary>✅ API & MCP</summary><div align="left">• [REST API](https://developer.raindrop.io/) for book&#8203;marks & collec&shy;tions.<br>• [MCP](https://developer.raindrop.io/mcp/mcp) on Pro for AI clients.</div></details> | [✅](https://github.com/ArchiveBox/ArchiveBox/blob/2cb19c5a7a5d5be7f38bceb6a90c51f584d437ea/archivebox/mcp/server.py#L433-L521) API, CLI & MCP |
-| 🖥️ **Hosting** | [✅](https://help.raindrop.io/security) Cloud | <details><summary>✅ Self-hosted</summary><div align="left">• Keep files on [disk, NAS or SFTP](https://github.com/ArchiveBox/ArchiveBox/wiki/Setting-Up-Storage).<br>• Use S3, Azure or Google Cloud Storage.</div></details> |
+| 📑 Current tab | ✅ | ✅ |
+| 🗂️ All tabs | ✅ | ✅ |
+| ☑️ Pick in&shy;dividual tabs | ✅ | — |
+| ✖️ Close saved tabs | ✅ | ✅ |
+| ⚡ Auto-save | Open clipper | URL rules |
+
+</details>
+
+<details open><summary>💾 <strong>Keep a page copy</strong></summary>
+
+| Feature | [Raindrop.io](https://help.raindrop.io/web-archive) | [Archive&#8203;Box](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/singlefile/on_Snapshot__50_singlefile.py) |
+| :--- | :---: | :---: |
+| 💾 Page copies | One copy (Pro) | Dated versions |
+| 📥 Download for offline use | ✅ | ✅ |
+| 📄 PDF & screen&#8203;shot capture | — | ✅ |
+| 📦 WARC & WACZ replay | — | ✅ |
+| 🧾 Timestamp proof | — | [Open&#8203;Time&#8203;stamps](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/opentimestamps/on_Snapshot__99_opentimestamps.py#L75-L165) |
+
+</details>
+
+<details><summary>📖 <strong>Reader view</strong></summary>
+
+| Feature | [Raindrop.io](https://github.com/raindropio/app/blob/c14ce97bdefe71422c2798a8b980d1284287485e/src/routes/my/item/tab/preview.js#L19-L50) | [Archive&#8203;Box](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/defuddle/templates/full.html) |
+| :--- | :---: | :---: |
+| 📖 Article reader | ✅ | ✅ |
+| 🎨 Font size & colors | ✅ | — |
+| 📄 Save article text | — | HTML, text & Markdown |
+
+</details>
+
+<details><summary>🔐 <strong>Save signed-in HTML</strong></summary>
+
+| Feature | [Raindrop.io](https://help.raindrop.io/web-archive#limitations) | [Archive&#8203;Box](https://github.com/ArchiveBox/archivebox-browser-extension/blob/966e6c81eb9a148f3c53e1ea2e30919a5214db53/entrypoints/background.ts#L635-L663) |
+| :--- | :---: | :---: |
+| 📄 Upload signed-in HTML | ❌ | Single&#8203;File & MHTML |
+| 🍪 Reuse cookies & site storage | — | ✅ |
+| 🖼️ Capture visible area | JPEG cover | PNG |
+| 📷 Full-page PNG | — | ✅ |
+
+</details>
+
+<details><summary>📝 <strong>Notes &amp; reminders</strong></summary>
+
+| Feature | [Raindrop.io](https://github.com/raindropio/app/blob/c14ce97bdefe71422c2798a8b980d1284287485e/src/co/bookmarks/edit/form/note.js#L16-L40) | [Archive&#8203;Box](https://github.com/ArchiveBox/ArchiveBox/blob/2cb19c5a7a5d5be7f38bceb6a90c51f584d437ea/archivebox/core/views.py#L2696-L2767) |
+| :--- | :---: | :---: |
+| 📝 Book&#8203;mark notes | Markdown | When saving |
+| 🖍️ Color high&#8203;lights | Pages, PDFs & EPUBs | — |
+| 📌 Notes on high&#8203;lights | Pro | — |
+| 🗓️ Notes on schedules | — | ✅ |
+| ⏰ Book&#8203;mark reminders | Push & email (Pro) | ❌ |
+
+</details>
+
+<details><summary>🎬 <strong>Save media</strong></summary>
+
+| Feature | [Raindrop.io](https://help.raindrop.io/files) | [Archive&#8203;Box](https://github.com/ArchiveBox/ArchiveBox/blob/2cb19c5a7a5d5be7f38bceb6a90c51f584d437ea/archivebox/api/v1_core.py#L602-L645) |
+| :--- | :---: | :---: |
+| 📁 File uploads | App & Shortcuts | Snapshot API |
+| 🎬 Video & audio | Upload files | Download from URLs |
+| 🔤 Download captions | — | ✅ |
+| 🖼️ Download image galleries | — | ✅ |
+
+</details>
+
+<details><summary>📂 <strong>Organize bookmarks</strong></summary>
+
+| Feature | [Raindrop.io](https://help.raindrop.io/collections) | [Archive&#8203;Box](https://github.com/ArchiveBox/ArchiveBox/pull/1950) |
+| :--- | :---: | :---: |
+| 📂 Nested folders | Col&shy;lections | Folders |
+| 🏷️ Tags & favorites | ✅ | ✅ |
+| 🔎 Saved searches | — | Smart Folders |
+| 🧩 Rename tags | ✅ | ✅ |
+| ✨ AI tags | [Sug&shy;gestions (Pro)](https://github.com/raindropio/app/blob/c14ce97bdefe71422c2798a8b980d1284287485e/src/co/bookmarks/edit/form/tags/suggested.js#L27-L65) | Automatic tags |
+
+</details>
+
+<details><summary>🗂️ <strong>Browse the library</strong></summary>
+
+| Feature | [Raindrop.io](https://github.com/raindropio/app/blob/c14ce97bdefe71422c2798a8b980d1284287485e/src/co/bookmarks/items/view/index.js#L15-L24) | [Archive&#8203;Box](https://archivebox.io/screenshots/#snapshots-grid) |
+| :--- | :---: | :---: |
+| 🗂️ Grid & list | ✅ | ✅ |
+| 🧱 Masonry & simple views | ✅ | — |
+| 📚 Browse by site | ✅ | ✅ |
+| 🎬 Media views | File type filters | Video, albums & podcasts |
+| 🕸️ Link graph | — | ✅ |
+
+</details>
+
+<details><summary>🗃️ <strong>Bulk actions</strong></summary>
+
+| Feature | [Raindrop.io](https://github.com/raindropio/app/blob/c14ce97bdefe71422c2798a8b980d1284287485e/src/data/sagas/bookmarks/selectMode.js#L24-L109) | [Archive&#8203;Box](https://github.com/ArchiveBox/ArchiveBox/blob/cf444adfa4d333a89410a6ab817f879b9f7c01f9/archivebox/core/admin_snapshots.py#L881-L893) |
+| :--- | :---: | :---: |
+| 📂 Move, tag & delete | ✅ | ✅ |
+| 🧩 Merge | Col&shy;lections | Tags |
+| 🔐 Change visi&shy;bility | — | ✅ |
+| 🔁 Retry failed captures | — | ✅ |
+
+</details>
+
+<details><summary>🔎 <strong>Search saved pages</strong></summary>
+
+| Feature | [Raindrop.io](https://github.com/raindropio/app/blob/c14ce97bdefe71422c2798a8b980d1284287485e/src/target/extension/background/omnibox.js#L18-L46) | [Archive&#8203;Box](https://github.com/ArchiveBox/ArchiveBox/blob/cf444adfa4d333a89410a6ab817f879b9f7c01f9/archivebox/search/interpreter.py) |
+| :--- | :---: | :---: |
+| 🔎 Titles & URLs | ✅ | ✅ |
+| 📰 Full text | Pro | SQLite, Sonic, ripgrep |
+| 🧠 Semantic search | Pro | <details><summary>✅ Word2Vec</summary>[MiniLM, Browser&#8203;Vec or custom](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/search_backend_word2vec/config.json#L86-L109)</details> |
+| 🔡 OCR | ❌ | ✅ |
+| ⚡ Search 1.5 TB on S3 | — | &lt;100 ms |
+| ⌨️ Address bar | ✅ | — |
+
+</details>
+
+<details><summary>🎛️ <strong>Narrow results</strong></summary>
+
+| Feature | [Raindrop.io](https://help.raindrop.io/filters) | [Archive&#8203;Box](https://github.com/ArchiveBox/ArchiveBox/blob/cf444adfa4d333a89410a6ab817f879b9f7c01f9/archivebox/search/language.py#L114-L234) |
+| :--- | :---: | :---: |
+| 🏷️ Tags, dates & file types | ✅ | ✅ |
+| 🔣 Combine filters | OR & ex&shy;clusions | Nested AND, OR, ~ |
+| 🔗 Backlinks & outgoing links | — | ✅ |
+| 🗃️ Django lookups | — | <details><summary>✅</summary>[Related fields](https://github.com/ArchiveBox/ArchiveBox/blob/cf444adfa4d333a89410a6ab817f879b9f7c01f9/archivebox/search/language.py#L114-L234)<br>JSON keys<br>Plugin results</details> |
+| 🧹 Du&shy;plicates & broken links | Pro | — |
+
+</details>
+
+<details><summary>✨ <strong>Manage the library with AI</strong></summary>
+
+| Feature | [Raindrop.io](https://help.raindrop.io/stella) | [Archive&#8203;Box](https://github.com/ArchiveBox/ArchiveBox/blob/cf444adfa4d333a89410a6ab817f879b9f7c01f9/archivebox/mcp/server.py#L420-L451) |
+| :--- | :---: | :---: |
+| 🤖 Library assistant | Stella (Pro) | Archive&#8203;Box Agent |
+| 🏷️ Organize with AI | Approve moves & tags | Agent commands |
+| 🧠 AI clients via MCP | Pro | ✅ |
+| 📱 Tasks from iOS share sheet | — | ✅ |
+
+</details>
+
+<details><summary>📥 <strong>Import in bulk</strong></summary>
+
+| Feature | [Raindrop.io](https://github.com/raindropio/app/blob/c14ce97bdefe71422c2798a8b980d1284287485e/src/co/bookmarks/add/fallback/link.js#L44-L60) | [Archive&#8203;Box](https://github.com/ArchiveBox/ArchiveBox/blob/cf444adfa4d333a89410a6ab817f879b9f7c01f9/archivebox/templates/core/library_import_menu.html) |
+| :--- | :---: | :---: |
+| 📋 Paste multiple URLs | ✅ | ✅ |
+| 📁 HTML, CSV & JSON | ✅ | ✅ |
+| 🗃️ Other import formats | TXT & Evernote clips | JSONL & Safari history |
+| 📥 Import account activity | IFTTT & Grok Bot | Scheduled account imports |
+| 🧑‍💻 Generate & repair importers | — | Archive&#8203;Box Agent |
+
+</details>
+
+<details><summary>📰 <strong>RSS &amp; Atom</strong></summary>
+
+| Feature | [Raindrop.io](https://help.raindrop.io/integrations/rss) | [Archive&#8203;Box](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importer_rss/importer.py#L55-L112) |
+| :--- | :---: | :---: |
+| 📥 Save new feed entries | IFTTT | RSS & Atom |
+| 📡 Publish RSS | Col&shy;lections | Searches & crawls |
+| 🏷️ Feed cate&shy;gories to tags | — | ✅ |
+
+</details>
+
+<details><summary>⚡ <strong>Automate new saves</strong></summary>
+
+| Feature | [Raindrop.io](https://ifttt.com/raindrop) | [Archive&#8203;Box](https://github.com/ArchiveBox/ios-archivebox/blob/81c1ae1cad018113a3504ffdc0451fc2d04db61e/App/ArchiveBoxIntents.swift#L8-L48) |
+| :--- | :---: | :---: |
+| 🍎 Apple Shortcuts | ✅ | ✅ |
+| ⚡ Automate new saves | IFTTT & n8n | Rules Engine |
+| 🔔 Event triggers | Book&#8203;marks & high&#8203;lights | <details><summary>✅ Any event</summary>[Any regis&shy;tered model](https://github.com/ArchiveBox/ArchiveBox/blob/cf444adfa4d333a89410a6ab817f879b9f7c01f9/archivebox/api/webhook_events.py#L246-L266)</details> |
+| 🐍 Python, shell & CLI actions | — | [✅](https://github.com/ArchiveBox/ArchiveBox/wiki/Rules-Engine) |
+| 🎯 Preview matching records | — | ✅ |
+
+</details>
+
+<details><summary>🕸️ <strong>Follow links on a crawl</strong></summary>
+
+| Feature | Raindrop.io | [Archive&#8203;Box](https://github.com/ArchiveBox/ArchiveBox/blob/cf444adfa4d333a89410a6ab817f879b9f7c01f9/archivebox/core/admin_snapshots.py#L2126-L2187) |
+| :--- | :---: | :---: |
+| 🕸️ Follow links | — | Up to 4 hops |
+| ⏱️ Page, time & size limits | — | ✅ |
+| 🎯 Allow & deny URLs | — | Domain, path, regex |
+| 🗂️ Presets & URL tests | — | ✅ |
+| ✏️ Edit ex&shy;clusions mid-crawl | — | [✅](https://github.com/ArchiveBox/ArchiveBox/blob/cf444adfa4d333a89410a6ab817f879b9f7c01f9/archivebox/crawls/admin.py#L663-L679) |
+
+</details>
+
+<details><summary>🧩 <strong>AI &amp; capture plugins</strong></summary>
+
+| Feature | Raindrop.io | [Archive&#8203;Box](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/stagehand/README.md) |
+| :--- | :---: | :---: |
+| 🗣️ Plain English prompts | — | <details><summary>✅</summary>[Stagehand](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/stagehand/README.md)<br>[browser-harness](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/browserharness/README.md)</details> |
+| 🧩 Capture plugins | — | [100+ plugins](https://plugins.archivebox.io/) |
+| ⚙️ Choose per crawl | — | ✅ |
+
+</details>
+
+<details><summary>💻 <strong>Run custom browser scripts</strong></summary>
+
+| Feature | Raindrop.io | [Archive&#8203;Box](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/infiniscroll/on_Snapshot__45_infiniscroll.js) |
+| :--- | :---: | :---: |
+| 💻 Browser scripts | — | Play&#8203;wright & Puppeteer |
+| 🧩 Browser&#8203;trix behaviors | — | [✅](https://github.com/webrecorder/browsertrix-behaviors/blob/v0.16.0/README.md#use-puppeteer) |
+| 🖱️ Scroll & expand sections | — | ✅ |
+| 🛡️ Block ads & overlays | — | ✅ |
+
+</details>
+
+<details><summary>🌎 <strong>Share saved pages</strong></summary>
+
+| Feature | [Raindrop.io](https://help.raindrop.io/public-page) | [Archive&#8203;Box](https://github.com/ArchiveBox/ArchiveBox/blob/cf444adfa4d333a89410a6ab817f879b9f7c01f9/archivebox/core/permissions.py) |
+| :--- | :---: | :---: |
+| 🌍 Public pages | Book&#8203;mark lists | Archived pages |
+| 📚 Publish col&shy;lections | Embed or public profile | Static site or RSS |
+| 👥 Access controls | Viewers & editors | Page or crawl |
+
+</details>
+
+<details><summary>📤 <strong>Export a collection</strong></summary>
+
+| Feature | [Raindrop.io](https://github.com/raindropio/app/blob/master/src/co/bookmarks/export/popover.js) | [Archive&#8203;Box](https://github.com/ArchiveBox/ArchiveBox/blob/cf444adfa4d333a89410a6ab817f879b9f7c01f9/archivebox/core/exports.py#L355-L434) |
+| :--- | :---: | :---: |
+| 📋 CSV, TXT & RSS | ✅ | ✅ |
+| 🗜️ ZIP downloads | Uploaded files | Browser files |
+| 🧾 JSON & JSONL | — | ✅ |
+| 📄 HTML export | Book&#8203;mark list | Static site |
+| 🗂️ WACZ export | — | ✅ |
+
+</details>
+
+<details><summary>💽 <strong>Back up &amp; restore</strong></summary>
+
+| Feature | [Raindrop.io](https://github.com/raindropio/app/blob/c14ce97bdefe71422c2798a8b980d1284287485e/src/routes/settings/backups/files/item.js#L16-L24) | [Archive&#8203;Box](https://github.com/ArchiveBox/ArchiveBox/wiki/Upgrading) |
+| :--- | :---: | :---: |
+| 💾 Backup format | HTML or CSV | Database & files |
+| ♻️ Restore | Reimport backup | Restore or rescan |
+| ☁️ Remote storage | Drive, Dropbox, One&#8203;Drive | S3, Azure, GCS |
+| 🗓️ Automatic daily backups | 30 recent backups (Pro) | — |
+
+</details>
+
+<details><summary>📱 <strong>Save on iOS &amp; Android</strong></summary>
+
+| Feature | [Raindrop.io](https://help.raindrop.io/mobile-app) | [Archive&#8203;Box](https://github.com/ArchiveBox/ios-archivebox/blob/81c1ae1cad018113a3504ffdc0451fc2d04db61e/ShareExtension/ShareModel.swift#L46-L142) |
+| :--- | :---: | :---: |
+| 📱 iOS & Android sharing | ✅ | ✅ |
+| 🍎 Save & search via Shortcuts | ✅ | ✅ |
+| 🛠️ Choose crawl settings on iOS | — | Server, depth & login |
+| 🤖 AI task from share sheet | — | ✅ |
+
+</details>
+
+<details><summary>🔌 <strong>Connect other apps</strong></summary>
+
+| Feature | [Raindrop.io](https://developer.raindrop.io/) | [Archive&#8203;Box](https://github.com/ArchiveBox/ArchiveBox/blob/cf444adfa4d333a89410a6ab817f879b9f7c01f9/archivebox/api/v1_api.py) |
+| :--- | :---: | :---: |
+| 🔌 REST API | ✅ | ✅ |
+| 🤖 MCP | Pro | ✅ |
+| ⌨️ CLI pipelines | — | JSONL |
+| 💬 Save via chat | Telegram via IFTTT | Chat Bot |
+
+</details>
+
+<details><summary>🔐 <strong>Sign-in &amp; access</strong></summary>
+
+| Feature | [Raindrop.io](https://github.com/raindropio/app/blob/c14ce97bdefe71422c2798a8b980d1284287485e/src/routes/settings/tfa/enable.js#L28-L83) | [Archive&#8203;Box](https://github.com/ArchiveBox/ArchiveBox/blob/cf444adfa4d333a89410a6ab817f879b9f7c01f9/archivebox/core/settings.py#L138-L175) |
+| :--- | :---: | :---: |
+| 🔐 Sign-in options | Au&shy;thenticator & recovery code | LDAP, OIDC, SAML |
+| 👥 Set access | Per col&shy;lection | Per page or crawl |
+
+</details>
+
+<details><summary>💻 <strong>Desktop apps</strong></summary>
+
+| Feature | [Raindrop.io](https://raindrop.io/download) | [Archive&#8203;Box](https://github.com/ArchiveBox/ios-archivebox/blob/81c1ae1cad018113a3504ffdc0451fc2d04db61e/App/SettingsView.swift) |
+| :--- | :---: | :---: |
+| 🖥️ Desktop app | ✅ | ✅ |
+| 🔎 macOS launcher search | Raycast & Alfred | — |
+| 💽 Use a local col&shy;lection | — | ✅ |
+
+</details>
+
+<details><summary>🖥️ <strong>Hosting</strong></summary>
+
+| Feature | [Raindrop.io](https://help.raindrop.io/security) | [Archive&#8203;Box](https://github.com/ArchiveBox/ArchiveBox/wiki/Setting-Up-Storage) |
+| :--- | :---: | :---: |
+| ☁️ Hosting | Cloud | Self-hosted |
+| 💾 Choose file storage | — | Disk, NAS, SFTP, S3 |
+
+</details>
 
 | ArchiveBox browser imports | Export a filtered view |
 | :---: | :---: |
 | <img src="https://archivebox.io/screenshots/browser-importers-desktop.png" alt="ArchiveBox browser imports" width="420"> | <img src="https://archivebox.io/screenshots/current-view-export-menu-desktop.png" alt="Export a filtered view" width="420"> |
 
-| Site | [Raindrop.&#8203;io](https://raindrop.io/) | Archive&#8203;Box |
+<details><summary>🌐 <strong>Reddit</strong></summary>
+
+| Action | [Raindrop.io](https://ifttt.com/raindrop) | [Archive&#8203;Box](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importers_browser/config.json) |
 | :--- | :---: | :---: |
-| Reddit | [✅](https://ifttt.com/raindrop) Saved posts via IFTTT | <details><summary>✅ Saved posts & replies</summary><div align="left">• [📥 Import](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importers_browser/config.json) · Your posts, replies, saved posts & saved comments<br>• [🔗 Plugin](https://plugins.archivebox.io/#mercury) · Read loaded replies & download [galleries](https://plugins.archivebox.io/#gallerydl) or [video](https://plugins.archivebox.io/#ytdlp)<br>• [Follow subreddit feeds](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importer_rss/importer.py#L55-L108).</div></details> |
-| X (Twitter) | <details><summary>✅ Likes & book&#8203;marks</summary><div align="left">• [Likes via IFTTT & book&#8203;marks via Grok Bot](https://help.raindrop.io/integrations/x)<br>• [Save search results via IFTTT](https://ifttt.com/connect/raindrop/twitter).</div></details> | <details><summary>✅ Likes & book&#8203;marks</summary><div align="left">• [📥 Import](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importers_browser/config.json) · Links to your posts, replies, book&#8203;marks, likes & followed accounts<br>• [🔗 Plugin](https://plugins.archivebox.io/#gallerydl) · Save photos from [bookmark folders](https://github.com/mikf/gallery-dl/blob/v1.32.22/gallery_dl/extractor/twitter.py#L1184-L1214) & [videos in posts](https://plugins.archivebox.io/#ytdlp)<br>• [Read threads & visible replies](https://github.com/kepano/defuddle/blob/0.19.13/src/extractors/twitter.ts).<br>• [Download media from X searches](https://github.com/mikf/gallery-dl/blob/v1.32.22/gallery_dl/extractor/twitter.py#L908-L936).</div></details> |
-| YouTube | <details><summary>✅ Transcript search</summary><div align="left">• [Liked videos via IFTTT & transcript search (Pro)](https://help.raindrop.io/integrations/youtube)<br>• [Save new sub&#8203;scriptions via IFTTT](https://help.raindrop.io/integrations/youtube).</div></details> | <details><summary>✅ Transcript search</summary><div align="left">• [📥 Import](https://plugins.archivebox.io/#importer_rss) · New videos from channel feeds<br>• [🔗 Plugin](https://plugins.archivebox.io/#ytdlp) · Video, audio, subtitles & thumbnails<br>• Use a [playlist URL](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/ytdlp/config.json#L140-L155) to save the whole list. Supply a login for [Watch Later & likes](https://github.com/yt-dlp/yt-dlp/blob/master/yt_dlp/extractor/youtube/_redirect.py).<br>• [Search transcripts](https://github.com/kepano/defuddle/blob/0.19.13/src/extractors/youtube.ts#L403-L425) & [jump to a timestamp](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/ytdlp/templates/full.html#L165-L184).</div></details> |
-| Pinterest, Flickr & Imgur | <details><summary>✅ Pins & favorites</summary><div align="left">• [Pinterest pins](https://help.raindrop.io/integrations/pinterest) & [Flickr favorites](https://ifttt.com/connect/raindrop/flickr) via IFTTT.</div></details> | <details><summary>✅ Pins & favorites</summary><div align="left">• [Pinterest board sections](https://github.com/mikf/gallery-dl/blob/v1.32.22/gallery_dl/extractor/pinterest.py#L260-L359), [Flickr favorites](https://github.com/mikf/gallery-dl/blob/v1.32.22/gallery_dl/extractor/flickr.py#L214-L224) & [Imgur albums](https://github.com/mikf/gallery-dl/blob/v1.32.22/gallery_dl/extractor/imgur.py#L90-L125).<br>• [Save pin sources & comments](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/pinterest/on_Snapshot__53_pinterest.js).<br>• [Pinterest](https://github.com/yt-dlp/yt-dlp/blob/2026.12.12/yt_dlp/extractor/pinterest.py), [Flickr](https://github.com/yt-dlp/yt-dlp/blob/2026.12.12/yt_dlp/extractor/flickr.py) & [Imgur videos](https://github.com/yt-dlp/yt-dlp/blob/2026.12.12/yt_dlp/extractor/imgur.py).</div></details> |
-| Telegram & WhatsApp | [✅](https://help.raindrop.io/integrations/telegram) Send #save to @IFTTT | <details><summary>✅ Posts & videos</summary><div align="left">• [Save Telegram posts, previews & comments](https://plugins.archivebox.io/#telegram).<br>• [Download Telegram videos](https://github.com/yt-dlp/yt-dlp/blob/2026.12.12/yt_dlp/extractor/telegram.py).<br>• [Save WhatsApp channel updates](https://plugins.archivebox.io/#whatsapp).</div></details> |
-| TikTok, Vimeo, Twitch & Sound&#8203;Cloud | <details><summary>✅ Likes & uploads</summary><div align="left">• [TikTok uploads](https://ifttt.com/applets/xSeg6btD-save-new-tiktok-videos-to-raindrop-io), [Vimeo Watch Later](https://help.raindrop.io/integrations/vimeo) & [Sound&#8203;Cloud likes](https://help.raindrop.io/integrations/soundcloud) via IFTTT.</div></details> | <details><summary>✅ Videos & audio</summary><div align="left">• Download [videos & audio](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/ytdlp/on_Snapshot__31_ytdlp.finite.bg.py#L235-L291).<br>• Save [TikTok Stories, likes & favorites](https://github.com/mikf/gallery-dl/blob/v1.32.22/gallery_dl/extractor/tiktok.py#L751-L812).<br>• [Follow Vimeo feeds](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importer_rss/importer.py#L55-L108).</div></details> |
-| Google Sheets | [✅](https://help.raindrop.io/integrations/google-sheets) Book&#8203;marks → rows via IFTTT | <details><summary>✅ Extract links & tabs</summary><div align="left">• [📥 Import](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importers_browser/config.json) · URLs from private sheets or [CSV feeds](https://plugins.archivebox.io/#importer_sheets)<br>• [🔗 Plugin](https://plugins.archivebox.io/#googledocs) · XLSX workbook, PDF & CSV per tab. Optional ODS & TSV.<br>• [Find links in formulas](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/parse_txt_urls/document_sources.py#L96-L180)</div></details> |
-| Google Alerts | [✅](https://help.raindrop.io/integrations/rss) RSS via IFTTT | [✅](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importer_rss/importer.py#L69-L103) Follow alerts to publisher URLs |
-| Gmail & email | [✅](https://help.raindrop.io/integrations/grok-bot) Grok Bot newsletter links | <details><summary>✅ Gmail & EML</summary><div align="left">• [Read open Gmail threads](https://github.com/kepano/defuddle/blob/0.19.13/src/extractors/gmail.ts#L20-L87).<br>• [Parse saved .eml messages & list attached files](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/email/on_Snapshot__66_email.js#L52-L209).</div></details> |
-| Google Drive, Dropbox & OneDrive | <details><summary>✅ Backups & uploads</summary><div align="left">• [Back up bookmarks daily with Pro](https://help.raindrop.io/integrations).<br>• [Copy uploads to Drive via IFTTT](https://help.raindrop.io/integrations/google-drive).</div></details> | <details><summary>✅ Files & folder ZIPs</summary><div align="left">• [🔗 Plugin](https://plugins.archivebox.io/#googledrive) · Drive & [Dropbox](https://plugins.archivebox.io/#dropbox) folder ZIPs<br>• [OneDrive Personal files](https://plugins.archivebox.io/#onedrive)</div></details> |
-| Notion & Proton Docs | <details><summary>✅ Notion CSV & IFTTT</summary><div align="left">• [Import My Links.csv](https://help.raindrop.io/integrations/notion).<br>• [Save Notion pages or send bookmarks to Notion](https://help.raindrop.io/integrations/notion).</div></details> | ✅ [Public Notion HTML](https://plugins.archivebox.io/#notion) & [Proton Docs exports](https://plugins.archivebox.io/#protondocs) |
-| Readwise Reader | [✅](https://help.raindrop.io/integrations/readwise) Reader CSV & high&#8203;lights | <details><summary>✅ CSV import & API</summary><div align="left">• Import [source URLs, tags & dates](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importer_readwise/importer.py#L33-L63) via [API or CSV](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importer_readwise/importer.py#L137-L201).<br>• [Schedule imports by Reader location](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importer_readwise/importer.py#L91-L112).</div></details> |
-| Pocket | [✅](https://help.raindrop.io/import) HTML import | <details><summary>✅ HTML import</summary><div align="left">• [📥 Import](https://plugins.archivebox.io/#parse_netscape_urls "parse_netscape_urls") · Bookmark HTML & [CSV or JSON with tags & dates](https://plugins.archivebox.io/#parse_jsonl_urls)</div></details> |
-| IFTTT & Zapier | <details><summary>✅ Applets & Zaps</summary><div align="left">• [Connect Raindrop to other apps](https://help.raindrop.io/integrations).<br>• Send highlights to [Microsoft To Do](https://ifttt.com/connect/raindrop/microsoft_todo) or append links to [Box](https://ifttt.com/connect/raindrop/box).<br>• Trigger on [Figma comments](https://ifttt.com/connect/raindrop/figma) or [Twitch follows](https://ifttt.com/connect/raindrop/twitch).<br>• Run [Exa searches via Zapier](https://zapier.com/apps/raindropio/integrations/exa).</div></details> | [✅](https://github.com/ArchiveBox/ArchiveBox/blob/2cb19c5a7a5d5be7f38bceb6a90c51f584d437ea/archivebox/api/webhook_actions.py#L269-L306) Webhook triggers |
-| Spotify & Medium | ✅ Import [favorites](https://help.raindrop.io/integrations/spotify) & [book&#8203;marks](https://help.raindrop.io/integrations/medium) via IFTTT | <details><summary>✅ Spotify filters & Medium</summary><div align="left">• [Filter Spotify links by music or podcast](https://github.com/ArchiveBox/ArchiveBox/blob/2cb19c5a7a5d5be7f38bceb6a90c51f584d437ea/archivebox/search/language.py#L658-L664).<br>• [Read Medium articles](https://github.com/kepano/defuddle/blob/0.19.13/src/extractors/medium.ts).</div></details> |
-| Instagram | [✅](https://ifttt.com/connect/raindrop/instagram) Save photos via IFTTT | <details><summary>✅ Photos & Reels</summary><div align="left">• [📥 Import](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importers_browser/config.json) · Links from your posts, photos, comments, likes & follows<br>• [🔗 Plugin](https://plugins.archivebox.io/#gallerydl) · Download carousels, Reels, Stories, High&#8203;lights & saved collec&shy;tions</div></details> |
-| Facebook | [✅](https://ifttt.com/connect/raindrop/facebook) Save links & photos via IFTTT | <details><summary>✅ Posts, photos & video</summary><div align="left">• [📥 Import](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importers_browser/config.json) · Links from your posts, comments, photos, reactions & follows<br>• [🔗 Plugin](https://plugins.archivebox.io/#gallerydl) · Download albums & [videos](https://plugins.archivebox.io/#ytdlp)</div></details> |
-| Bluesky | [✅](https://ifttt.com/connect/raindrop/bluesky) Post tagged links via IFTTT | <details><summary>✅ Posts & replies</summary><div align="left">• [Read threads & visible replies](https://github.com/kepano/defuddle/blob/0.19.13/src/extractors/bluesky.ts).<br>• [Save media](https://github.com/mikf/gallery-dl/blob/v1.32.22/gallery_dl/extractor/bluesky.py#L243-L280) from posts, [feeds, lists & likes](https://github.com/mikf/gallery-dl/blob/v1.32.22/gallery_dl/extractor/bluesky.py#L283-L314) or [book&#8203;marks](https://github.com/mikf/gallery-dl/blob/v1.32.22/gallery_dl/extractor/bluesky.py#L387-L398).<br>• [Download post videos](https://github.com/yt-dlp/yt-dlp/blob/2026.12.12/yt_dlp/extractor/bluesky.py).</div></details> |
-| Substack | [✅](https://ifttt.com/connect/raindrop/substack) Save new posts via IFTTT | <details><summary>✅ Post feeds</summary><div align="left">• [📥 Import](https://plugins.archivebox.io/#importer_rss "importer_rss") · New posts via RSS<br>• [🔗 Plugin](https://plugins.archivebox.io/#defuddle "defuddle") · Articles, Notes, [podcasts & video posts](https://plugins.archivebox.io/#ytdlp)</div></details> |
-| Hacker News, Discourse & phpBB | [✅](https://ifttt.com/connect/raindrop/hacker_news) Hacker News stories via IFTTT | <details><summary>✅ Hacker News stories</summary><div align="left">• [Read Hacker News](https://github.com/kepano/defuddle/blob/0.19.13/src/extractors/hackernews.ts) & [Discourse](https://github.com/kepano/defuddle/blob/0.19.13/src/extractors/discourse.ts) threads.<br>• [Follow feeds](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importer_rss/importer.py#L55-L108) for new posts.<br>• [Export threads](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/forumdl/on_Snapshot__33_forumdl.finite.bg.py#L82-L109) as JSONL, WARC or mbox.</div></details> |
-| Amazon | — | [✅](https://github.com/yt-dlp/yt-dlp/blob/2026.12.12/yt_dlp/extractor/amazon.py#L17-L86) Product videos |
-| IMDb, Rotten Tomatoes & TheTVDB | — | <details><summary>✅ Movie & TV details</summary><div align="left">• [Save film & TV details](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/imdb/on_Snapshot__53_imdb.js#L6-L98).<br>• [IMDb](https://github.com/yt-dlp/yt-dlp/blob/2026.12.12/yt_dlp/extractor/imdb.py) & [Rotten Tomatoes trailers](https://github.com/yt-dlp/yt-dlp/blob/2026.12.12/yt_dlp/extractor/rottentomatoes.py).</div></details> |
-| Google Docs, Slides & Drawings | [✅](https://ifttt.com/connect/raindrop/google_docs) High&#8203;lights → Docs via IFTTT | <details><summary>✅ Export docu&shy;ments</summary><div align="left">• [📥 Import](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importers_browser/config.json) · Your Docs & those with your comments<br>• [🔗 Plugin](https://plugins.archivebox.io/#googledocs) · Docs as Word, Slides as Power&#8203;Point, Drawings as SVG<br>• Save PDFs or export Docs as EPUB, HTML ZIP or Markdown.</div></details> |
-| Microsoft 365, iCloud & iWork | — | <details><summary>✅ Files & videos</summary><div align="left">• [🔗 Plugin](https://plugins.archivebox.io/#microsoft365) · Office files, Share&#8203;Point previews, [iCloud files](https://plugins.archivebox.io/#iclouddrive) & [iWork PDFs](https://plugins.archivebox.io/#iwork)<br>• [Download SharePoint videos](https://github.com/yt-dlp/yt-dlp/blob/2026.12.12/yt_dlp/extractor/sharepoint.py).</div></details> |
-| Box, Next&#8203;cloud, ownCloud & Proton Drive | — | <details><summary>✅ Files & folders</summary><div align="left">• [Save shared files](https://plugins.archivebox.io/#box) & [folders](https://plugins.archivebox.io/#protondrive).<br>• [Download Box videos](https://github.com/yt-dlp/yt-dlp/blob/2026.12.12/yt_dlp/extractor/box.py).</div></details> |
-| MEGA & We&#8203;Transfer | — | <details><summary>✅ Files & ZIPs</summary><div align="left">• [MEGA files & folders](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/mega/on_Snapshot__53_mega.js#L83-L134) (opt-in).<br>• [WeTransfer downloads](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/wetransfer/on_Snapshot__53_wetransfer.js#L184-L229).</div></details> |
-| Figma, Canva & Miro | — | <details><summary>✅ Editable files & PDFs</summary><div align="left">• [🔗 Plugin](https://plugins.archivebox.io/#figma) · FIG files, [editable Office files](https://plugins.archivebox.io/#canva), [board backups](https://plugins.archivebox.io/#miro) & PDFs</div></details> |
-| Excali&#8203;draw, draw.io & tldraw | — | <details><summary>✅ Drawings & SVG</summary><div align="left">• [Excalidraw](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/excalidraw/on_Snapshot__53_excalidraw.js#L230-L251) & [tldraw](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/tldraw/on_Snapshot__53_tldraw.js#L120-L147) save editable files & SVG.<br>• [draw.io](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/drawio/on_Snapshot__53_drawio.js#L221-L258) exports SVG.</div></details> |
-| GitHub, GitLab, Bit&#8203;bucket, Gitea, Codeberg & Source&#8203;Hut | [✅](https://ifttt.com/connect/raindrop/github) GitHub repos & issues via IFTTT | <details><summary>✅ Repos & issues</summary><div align="left">• [ZIP a shallow clone](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/git/on_Snapshot__34_git.finite.bg.py#L309-L355) & its sub&#8203;modules.<br>• Save [GitHub issues & pull requests](https://github.com/kepano/defuddle/blob/0.19.13/src/extractors/github.ts#L16-L66) with comments.<br>• [Follow GitHub release feeds](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importer_rss/importer.py#L55-L108).</div></details> |
-| npm, PyPI, crates.io & Docker Hub | — | <details><summary>✅ Releases & files</summary><div align="left">• [Follow PyPI release feeds](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importer_rss/importer.py#L55-L108).<br>• [Releases](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/packageregistry/on_Snapshot__34_packageregistry.py#L245-L296) from npm, PyPI & crates.io.<br>• [Image layers](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/packageregistry/on_Snapshot__34_packageregistry.py#L145-L225) from Docker Hub.</div></details> |
-| arXiv, DOI, OpenAlex & ORCID | — | <details><summary>✅ Papers & feeds</summary><div align="left">• [Subscribe to arXiv feeds](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importer_rss/importer.py#L55-L108).<br>• Find [PDFs](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/papersdl/on_Snapshot__54_papersdl.finite.bg.py#L290-L355) from arXiv IDs & DOIs.<br>• Save [OpenAlex citations & author links](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/citationgraph/on_Snapshot__75_citationgraph.py#L161-L238) including ORCIDs.</div></details> |
-| Internet Archive | — | <details><summary>✅ Items & replays</summary><div align="left">• [Download public item files](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/archiveimport/on_Snapshot__34_archiveimport.py#L159-L264) or save a dated Wayback replay.<br>• [Submit a URL to Wayback](https://plugins.archivebox.io/#archivedotorg).<br>• [Download audio & video](https://github.com/yt-dlp/yt-dlp/blob/2026.12.12/yt_dlp/extractor/archiveorg.py).</div></details> |
-| Ghost&#8203;archive & Perma.cc | — | <details><summary>✅ Download recordings</summary><div align="left">• [Ghost&#8203;archive](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/archiveimport/on_Snapshot__34_archiveimport.py#L209-L315) · Original WARC<br>• Perma.cc · WACZ with an API key</div></details> |
-| Kagi, Brave, Exa & Duck&#8203;DuckGo | — | [✅](https://plugins.archivebox.io/#importer_search) Track search results |
+| 🔖 Import saved posts | IFTTT | [✅](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importers_browser/config.json) |
+| 💬 Import saved comments | — | [✅](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importers_browser/config.json) |
+| 📥 Your posts & replies | — | [✅](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importers_browser/config.json) |
+| 🧵 Read replies | — | [✅](https://plugins.archivebox.io/#mercury) |
+| 🎥 Download video | — | [✅](https://plugins.archivebox.io/#ytdlp) |
+| 🖼️ Download galleries | — | [✅](https://plugins.archivebox.io/#gallerydl) |
+| 📡 Subreddit feeds | — | [✅](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importer_rss/importer.py#L55-L108) |
+
+</details>
+
+<details><summary>🌐 <strong>X (Twitter)</strong></summary>
+
+| Action | [Raindrop.io](https://help.raindrop.io/integrations/x) | [Archive&#8203;Box](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importers_browser/config.json) |
+| :--- | :---: | :---: |
+| 🔖 Import book&#8203;marks | Grok Bot | ✅ |
+| 📥 Import posts & replies | — | ✅ |
+| ❤️ Import likes | IFTTT | ✅ |
+| 🧵 Read threads | — | ✅ |
+| 💬 Expand quoted posts | — | ✅ |
+| 🎞️ Save post media | — | Photos & video |
+| 🔎 Save search results | IFTTT | Media |
+
+</details>
+
+<details open><summary>🌐 <strong>YouTube</strong></summary>
+
+| Action | [Raindrop.io](https://help.raindrop.io/integrations/youtube) | [Archive&#8203;Box](https://plugins.archivebox.io/#importer_rss) |
+| :--- | :---: | :---: |
+| 📺 Follow channels | IFTTT | [RSS](https://plugins.archivebox.io/#importer_rss) |
+| 📁 Save playlists | — | [✅](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/ytdlp/config.json#L140-L155) |
+| 🕒 Watch Later | — | [Signed in](https://github.com/yt-dlp/yt-dlp/blob/master/yt_dlp/extractor/youtube/_redirect.py) |
+| 👍 Liked videos | IFTTT | [Signed in](https://github.com/yt-dlp/yt-dlp/blob/master/yt_dlp/extractor/youtube/_redirect.py) |
+| 🎬 Download videos | — | [Video & audio](https://plugins.archivebox.io/#ytdlp) |
+| 💬 Trans&#8203;cripts | Pro | [✅](https://github.com/kepano/defuddle/blob/0.19.13/src/extractors/youtube.ts#L403-L425) |
+| ⏱️ Jump to playback | — | [✅](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/ytdlp/templates/full.html#L165-L184) |
+
+</details>
+
+<details><summary>🌐 <strong>Pinterest, Flickr &amp; Imgur</strong></summary>
+
+| Action | [Raindrop.io](https://help.raindrop.io/integrations/pinterest) | [Archive&#8203;Box](https://github.com/mikf/gallery-dl/blob/v1.32.22/gallery_dl/extractor/pinterest.py#L260-L359) |
+| :--- | :---: | :---: |
+| 📌 Pinterest pins | IFTTT | Board sections |
+| ⭐ Flickr favorites | IFTTT | ✅ |
+| 🖼️ Imgur albums | — | ✅ |
+| 📽️ Download videos | — | ✅ |
+
+</details>
+
+<details><summary>🌐 <strong>Telegram &amp; WhatsApp</strong></summary>
+
+| Action | [Raindrop.io](https://help.raindrop.io/integrations/telegram) | [Archive&#8203;Box](https://plugins.archivebox.io/#telegram) |
+| :--- | :---: | :---: |
+| 📜 Scroll public channels | — | ✅ |
+| 💬 Posts & comments | — | ✅ |
+| 🎥 Telegram videos | — | ✅ |
+| 📣 WhatsApp updates | — | ✅ |
+| 📨 Telegram #save | IFTTT | — |
+
+</details>
+
+<details><summary>🌐 <strong>TikTok, Vimeo, Twitch &amp; SoundCloud</strong></summary>
+
+| Action | [Raindrop.io](https://ifttt.com/applets/xSeg6btD-save-new-tiktok-videos-to-raindrop-io) | [Archive&#8203;Box](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/ytdlp/on_Snapshot__31_ytdlp.finite.bg.py#L235-L291) |
+| :--- | :---: | :---: |
+| ❤️ TikTok favorites | — | ✅ |
+| 🎥 TikTok videos | — | ✅ |
+| 📡 Vimeo feeds | — | ✅ |
+| 🎮 Twitch downloads | — | ✅ |
+| 🎧 Sound&#8203;Cloud downloads | — | ✅ |
+| 📥 Save TikTok uploads | IFTTT | — |
+| 🔖 Vimeo Watch Later | IFTTT | — |
+| ❤️ Sound&#8203;Cloud likes | IFTTT | — |
+
+</details>
+
+<details><summary>🌐 <strong>Google Sheets</strong></summary>
+
+| Action | [Raindrop.io](https://help.raindrop.io/integrations/google-sheets) | [Archive&#8203;Box](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importers_browser/config.json) |
+| :--- | :---: | :---: |
+| 🔗 Import sheet URLs | — | ✅ |
+| 🧮 Links in formulas | — | ✅ |
+| 📊 Workbook | — | XLSX, PDF, ODS |
+| 📄 In&shy;dividual tabs | — | CSV & TSV |
+| 📤 Book&#8203;marks to rows | IFTTT | — |
+
+</details>
+
+<details><summary>🌐 <strong>Google Alerts</strong></summary>
+
+| Action | [Raindrop.io](https://help.raindrop.io/integrations/rss) | [Archive&#8203;Box](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importer_rss/importer.py#L69-L103) |
+| :--- | :---: | :---: |
+| 🔔 Follow alerts | RSS via IFTTT | Publisher URLs |
+
+</details>
+
+<details><summary>🌐 <strong>Gmail &amp; email</strong></summary>
+
+| Action | [Raindrop.io](https://help.raindrop.io/integrations/grok-bot) | [Archive&#8203;Box](https://github.com/kepano/defuddle/blob/0.19.13/src/extractors/gmail.ts#L20-L87) |
+| :--- | :---: | :---: |
+| 📩 Read Gmail threads | — | [✅](https://github.com/kepano/defuddle/blob/0.19.13/src/extractors/gmail.ts#L20-L87) |
+| 📎 Read EML files | — | [✅](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/email/on_Snapshot__66_email.js#L52-L209) |
+| 🔗 Save links by email | Grok Bot | [Chat Bot](https://github.com/ArchiveBox/archivebox-chat-bot/blob/9aafa316d44974430b4efae2ca28cac370d62d51/archivebox_chat_bot/transports/email.py) |
+
+</details>
+
+<details><summary>🌐 <strong>Google Drive, Dropbox &amp; OneDrive</strong></summary>
+
+| Action | [Raindrop.io](https://help.raindrop.io/integrations) | [Archive&#8203;Box](https://plugins.archivebox.io/#googledrive) |
+| :--- | :---: | :---: |
+| 📁 Google Drive | — | Folder ZIP |
+| 📂 Dropbox | — | Folder ZIP |
+| 📄 One&#8203;Drive files | — | ✅ |
+| 💽 Daily backups | Pro | — |
+| 📤 Uploads to Drive | IFTTT | — |
+
+</details>
+
+<details><summary>🌐 <strong>Notion &amp; Proton Docs</strong></summary>
+
+| Action | [Raindrop.io](https://help.raindrop.io/integrations/notion) | [Archive&#8203;Box](https://plugins.archivebox.io/#notion) |
+| :--- | :---: | :---: |
+| 📄 Save Notion pages | IFTTT | Public HTML |
+| 📥 Proton Docs exports | — | ✅ |
+| 🔗 Import My Links.csv | ✅ | — |
+| 📤 Export to Notion | IFTTT | — |
+
+</details>
+
+<details><summary>🌐 <strong>Readwise Reader</strong></summary>
+
+| Action | [Raindrop.io](https://help.raindrop.io/integrations/readwise) | [Archive&#8203;Box](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importer_readwise/importer.py#L33-L63) |
+| :--- | :---: | :---: |
+| 📥 Import Reader CSV | ✅ | ✅ |
+| 🔁 Scheduled API import | — | ✅ |
+| 🏷️ Keep tags & dates | — | ✅ |
+| 📝 Sync high&#8203;lights | ✅ | — |
+
+</details>
+
+<details><summary>🌐 <strong>Pocket</strong></summary>
+
+| Action | [Raindrop.io](https://help.raindrop.io/import) | [Archive&#8203;Box](https://plugins.archivebox.io/#parse_netscape_urls) |
+| :--- | :---: | :---: |
+| 📥 Import CSV | — | ✅ |
+| 📄 Import HTML | ✅ | ✅ |
+| ⭐ JSON favorites | — | ✅ |
+
+</details>
+
+<details><summary>🌐 <strong>IFTTT &amp; Zapier</strong></summary>
+
+| Action | [Raindrop.io](https://help.raindrop.io/integrations) | [Archive&#8203;Box](https://github.com/ArchiveBox/ArchiveBox/blob/2cb19c5a7a5d5be7f38bceb6a90c51f584d437ea/archivebox/api/webhook_actions.py#L269-L306) |
+| :--- | :---: | :---: |
+| ⚡ Trigger auto&shy;mations | Applets & Zaps | Web&#8203;hooks |
+| 📝 To Do & Box | ✅ | — |
+| 🔔 Figma & Twitch | ✅ | — |
+| 🔎 Exa searches | Zapier | — |
+
+</details>
+
+<details><summary>🌐 <strong>Spotify &amp; Medium</strong></summary>
+
+| Action | [Raindrop.io](https://help.raindrop.io/integrations/spotify) | [Archive&#8203;Box](https://github.com/ArchiveBox/ArchiveBox/blob/2cb19c5a7a5d5be7f38bceb6a90c51f584d437ea/archivebox/search/language.py#L658-L664) |
+| :--- | :---: | :---: |
+| ❤️ Import Spotify favorites | IFTTT | — |
+| 🔎 Filter music & podcasts | — | ✅ |
+| 🔖 Import Medium book&#8203;marks | IFTTT | — |
+| 📖 Read Medium posts | — | ✅ |
+
+</details>
+
+<details><summary>🌐 <strong>Instagram</strong></summary>
+
+| Action | [Raindrop.io](https://ifttt.com/connect/raindrop/instagram) | [Archive&#8203;Box](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importers_browser/config.json) |
+| :--- | :---: | :---: |
+| 📥 Import account activity | IFTTT photos | Posts, likes, follows |
+| 📸 Save carousels | — | ✅ |
+| 🎞️ Download Reels | — | ✅ |
+| 🕑 Stories & High&#8203;lights | — | ✅ |
+| 💬 Expand comments | — | ✅ |
+
+</details>
+
+<details><summary>🌐 <strong>Facebook</strong></summary>
+
+| Action | [Raindrop.io](https://ifttt.com/connect/raindrop/facebook) | [Archive&#8203;Box](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importers_browser/config.json) |
+| :--- | :---: | :---: |
+| 📥 Import account activity | IFTTT | Posts, photos, likes |
+| 💬 Expand comments | — | ✅ |
+| 📷 Save photos | — | ✅ |
+| 🎬 Download videos | — | ✅ |
+
+</details>
+
+<details><summary>🌐 <strong>Bluesky</strong></summary>
+
+| Action | [Raindrop.io](https://ifttt.com/connect/raindrop/bluesky) | [Archive&#8203;Box](https://github.com/kepano/defuddle/blob/0.19.13/src/extractors/bluesky.ts) |
+| :--- | :---: | :---: |
+| 🧵 Read threads | — | ✅ |
+| 🎞️ Download videos | — | ✅ |
+| 📸 Save post media | — | Feeds, lists, likes |
+| 🌐 Multilingual replay | — | ✅ |
+| 🏷️ Post tagged links | IFTTT | — |
+
+</details>
+
+<details><summary>🌐 <strong>Substack</strong></summary>
+
+| Action | [Raindrop.io](https://ifttt.com/connect/raindrop/substack) | [Archive&#8203;Box](https://plugins.archivebox.io/#importer_rss) |
+| :--- | :---: | :---: |
+| 📡 New posts | IFTTT | RSS |
+| 📝 Substack Notes | — | ✅ |
+| 🎧 Podcasts & videos | — | ✅ |
+
+</details>
+
+<details><summary>🌐 <strong>Hacker News, Discourse &amp; phpBB</strong></summary>
+
+| Action | [Raindrop.io](https://ifttt.com/connect/raindrop/hacker_news) | [Archive&#8203;Box](https://github.com/kepano/defuddle/blob/0.19.13/src/extractors/hackernews.ts) |
+| :--- | :---: | :---: |
+| 📰 Hacker News posts | IFTTT | Threads & RSS |
+| 💬 Discourse posts | — | Threads & RSS |
+| 📥 phpBB threads | — | ✅ |
+| 📦 Export discussions | — | WARC, JSONL, mbox |
+
+</details>
+
+<details><summary>🌐 <strong>Amazon</strong></summary>
+
+| Action | Raindrop.io | [Archive&#8203;Box](https://github.com/yt-dlp/yt-dlp/blob/2026.12.12/yt_dlp/extractor/amazon.py#L17-L86) |
+| :--- | :---: | :---: |
+| 🎥 Product videos | — | ✅ |
+
+</details>
+
+<details><summary>🌐 <strong>IMDb, Rotten Tomatoes &amp; TheTVDB</strong></summary>
+
+| Action | Raindrop.io | [Archive&#8203;Box](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/imdb/on_Snapshot__53_imdb.js#L6-L98) |
+| :--- | :---: | :---: |
+| 🎥 Film trailers | — | ✅ |
+| 🎬 Film & TV details | — | ✅ |
+
+</details>
+
+<details><summary>🌐 <strong>Google Docs, Slides &amp; Drawings</strong></summary>
+
+| Action | [Raindrop.io](https://ifttt.com/connect/raindrop/google_docs) | [Archive&#8203;Box](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importers_browser/config.json) |
+| :--- | :---: | :---: |
+| 📥 Import your Docs | — | ✅ |
+| 📝 Google Docs | — | DOCX, PDF, EPUB |
+| 🖥️ Google Slides | — | PPTX & PDF |
+| 🎨 Google Drawings | — | SVG & PDF |
+| 📤 Export to Docs | IFTTT | — |
+
+</details>
+
+<details><summary>🌐 <strong>Microsoft 365, iCloud &amp; iWork</strong></summary>
+
+| Action | Raindrop.io | [Archive&#8203;Box](https://plugins.archivebox.io/#microsoft365) |
+| :--- | :---: | :---: |
+| 📝 Office files | — | ✅ |
+| 📄 Share&#8203;Point previews | — | ✅ |
+| ☁️ iCloud files | — | ✅ |
+| 📑 iWork PDFs | — | ✅ |
+| 🎥 Share&#8203;Point videos | — | ✅ |
+
+</details>
+
+<details><summary>🌐 <strong>Box, Nextcloud, ownCloud &amp; Proton Drive</strong></summary>
+
+| Action | Raindrop.io | [Archive&#8203;Box](https://plugins.archivebox.io/#box) |
+| :--- | :---: | :---: |
+| 📁 Shared folders | — | ✅ |
+| 🎞️ Box videos | — | ✅ |
+
+</details>
+
+<details><summary>🌐 <strong>MEGA &amp; WeTransfer</strong></summary>
+
+| Action | Raindrop.io | [Archive&#8203;Box](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/mega/on_Snapshot__53_mega.js#L83-L134) |
+| :--- | :---: | :---: |
+| 📁 MEGA files & folders | — | Opt-in |
+| 📦 WeTransfer downloads | — | ✅ |
+
+</details>
+
+<details><summary>🌐 <strong>Figma, Canva &amp; Miro</strong></summary>
+
+| Action | Raindrop.io | [Archive&#8203;Box](https://plugins.archivebox.io/#figma) |
+| :--- | :---: | :---: |
+| 🎨 Figma | — | [FIG](https://plugins.archivebox.io/#figma) |
+| 🖥️ Canva | — | [Office files](https://plugins.archivebox.io/#canva) |
+| 📋 Miro | — | [Board backup](https://plugins.archivebox.io/#miro) |
+| 📄 PDF export | — | ✅ |
+
+</details>
+
+<details><summary>🌐 <strong>Excalidraw, draw.io &amp; tldraw</strong></summary>
+
+| Action | Raindrop.io | [Archive&#8203;Box](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/excalidraw/on_Snapshot__53_excalidraw.js#L230-L251) |
+| :--- | :---: | :---: |
+| 🖍️ Excalidraw | — | [Editable & SVG](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/excalidraw/on_Snapshot__53_excalidraw.js#L230-L251) |
+| 📐 draw.io | — | [SVG](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/drawio/on_Snapshot__53_drawio.js#L221-L258) |
+| ✏️ tldraw | — | [Editable & SVG](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/tldraw/on_Snapshot__53_tldraw.js#L120-L147) |
+
+</details>
+
+<details><summary>🌐 <strong>GitHub, GitLab, Bitbucket, Gitea, Codeberg &amp; SourceHut</strong></summary>
+
+| Action | [Raindrop.io](https://ifttt.com/connect/raindrop/github) | [Archive&#8203;Box](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/git/on_Snapshot__34_git.finite.bg.py#L309-L355) |
+| :--- | :---: | :---: |
+| 🗃️ Clone repos | — | [ZIP + submodules](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/git/on_Snapshot__34_git.finite.bg.py#L309-L355) |
+| 💬 Git&#8203;Hub issues & PRs | IFTTT | [With comments](https://github.com/kepano/defuddle/blob/0.19.13/src/extractors/github.ts#L16-L66) |
+| 📡 Git&#8203;Hub releases | — | [RSS](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importer_rss/importer.py#L55-L108) |
+| 📥 New repos | IFTTT | — |
+
+</details>
+
+<details><summary>🌐 <strong>npm, PyPI, crates.io &amp; Docker Hub</strong></summary>
+
+| Action | Raindrop.io | [Archive&#8203;Box](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importer_rss/importer.py#L55-L108) |
+| :--- | :---: | :---: |
+| 📡 PyPI feeds | — | [✅](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importer_rss/importer.py#L55-L108) |
+| 📦 Package releases | — | [npm, PyPI, crates.io](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/packageregistry/on_Snapshot__34_packageregistry.py#L245-L296) |
+| 🐳 Docker image layers | — | [✅](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/packageregistry/on_Snapshot__34_packageregistry.py#L145-L225) |
+
+</details>
+
+<details><summary>🌐 <strong>arXiv, DOI, OpenAlex &amp; ORCID</strong></summary>
+
+| Action | Raindrop.io | [Archive&#8203;Box](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importer_rss/importer.py#L55-L108) |
+| :--- | :---: | :---: |
+| 📡 arXiv feeds | — | ✅ |
+| 📄 arXiv PDFs | — | ✅ |
+| 🔗 Find PDFs by DOI | — | ✅ |
+| 📚 OpenAlex citations | — | ✅ |
+| 👤 ORCID links | — | ✅ |
+
+</details>
+
+<details><summary>🌐 <strong>Internet Archive</strong></summary>
+
+| Action | Raindrop.io | [Archive&#8203;Box](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/archiveimport/on_Snapshot__34_archiveimport.py#L159-L264) |
+| :--- | :---: | :---: |
+| 🕸️ Submit to Wayback | — | [✅](https://plugins.archivebox.io/#archivedotorg) |
+| 🗓️ Read dated copies | — | [✅](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/archiveimport/on_Snapshot__34_archiveimport.py#L159-L264) |
+| 🎧 Audio & video | — | [✅](https://github.com/yt-dlp/yt-dlp/blob/2026.12.12/yt_dlp/extractor/archiveorg.py) |
+| 📦 Download item files | — | [✅](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/archiveimport/on_Snapshot__34_archiveimport.py#L159-L264) |
+
+</details>
+
+<details><summary>🌐 <strong>Ghostarchive &amp; Perma.cc</strong></summary>
+
+| Action | Raindrop.io | [Archive&#8203;Box](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/archiveimport/on_Snapshot__34_archiveimport.py#L209-L315) |
+| :--- | :---: | :---: |
+| 📦 Ghostarchive | — | WARC |
+| 📦 Perma.cc | — | WACZ via API |
+
+</details>
+
+<details><summary>🌐 <strong>Kagi, Brave, Exa &amp; DuckDuckGo</strong></summary>
+
+| Action | Raindrop.io | [Archive&#8203;Box](https://plugins.archivebox.io/#importer_search) |
+| :--- | :---: | :---: |
+| 🔍 Track search results | — | ✅ |
+
+</details>

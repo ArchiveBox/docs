@@ -2,72 +2,718 @@
 | :---: | :---: |
 | <img src="https://storage.ghost.io/c/8c/e4/8ce43dd8-e2b5-4b8d-9574-910942360f60/content/images/2026/08/PBU-Better-Search-1.jpg" alt="Readwise Reader search" width="420"> | <img src="https://archivebox.io/screenshots/readwise-import-snapshots-desktop.png" alt="Reader documents imported into ArchiveBox" width="420"> |
 
+<details open><summary>📖 <strong>Read saved articles</strong></summary>
+
 | Feature | [Readwise](https://readwise.io/read) | [Archive&#8203;Box](https://github.com/ArchiveBox/ArchiveBox) |
 | :--- | :---: | :---: |
-| 📖 **Read saved articles** | <details><summary>✅</summary><div align="left">• [Read the article](https://docs.readwise.io/reader/docs/faqs/parsing) or [listen & highlight](https://docs.readwise.io/reader/docs/faqs/text-to-speech).</div></details> | <details><summary>✅</summary><div align="left">• [Read the article](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/defuddle/on_Snapshot__66_defuddle.py#L114-L167) or save [HTML, plain text & Markdown](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/defuddle/on_Snapshot__66_defuddle.py#L165-L170).</div></details> |
-| 📝 **Add notes** | <details><summary>✅ Articles & high&#8203;lights</summary><div align="left">• Highlight [PDFs](https://docs.readwise.io/reader/docs/faqs/pdfs), EPUBs & articles.<br>• Add notes to a [document or passage](https://docs.readwise.io/reader/docs/faqs/highlights-tags-notes).</div></details> | <details><summary>✅ Pages & crawls</summary><div align="left">• Add a [note when saving URLs](https://github.com/ArchiveBox/ArchiveBox/blob/2cb19c5a7a5d5be7f38bceb6a90c51f584d437ea/archivebox/core/views.py#L2696-L2767) or attach it to a [schedule](https://github.com/ArchiveBox/ArchiveBox/blob/2cb19c5a7a5d5be7f38bceb6a90c51f584d437ea/archivebox/crawls/admin.py#L1330-L1352).<br>• Keep [notes on individual snapshots](https://github.com/ArchiveBox/ArchiveBox/blob/2cb19c5a7a5d5be7f38bceb6a90c51f584d437ea/archivebox/core/models.py#L4186-L4195) via the Python API.</div></details> |
-| 🧠 **Spaced repetition** | <details><summary>✅</summary><div align="left">• Resurface passages in [Daily Review](https://docs.readwise.io/highlights/docs/faqs/reviewing-highlights).<br>• Practice with [spaced repetition & flashcards](https://docs.readwise.io/highlights/guides/mastery).</div></details> | ❌ |
-| 📑 **Save browser tabs** | <details><summary>✅ Current tab</summary><div align="left">• [Save the open page, selected text or an image](https://addons.mozilla.org/en-US/firefox/addon/readwise-highlighter/).</div></details> | <details><summary>✅ One tab, all tabs & auto-save by URL</summary><div align="left">• [Save the current tab or the whole window](https://github.com/ArchiveBox/archivebox-browser-extension/blob/966e6c81eb9a148f3c53e1ea2e30919a5214db53/src/lib/actionMenu.ts#L51-L89). Optionally close saved tabs.<br>• [Auto-save URLs](https://github.com/ArchiveBox/archivebox-browser-extension/blob/966e6c81eb9a148f3c53e1ea2e30919a5214db53/entrypoints/background.ts#L808-L892) by [domain, path or regex](https://github.com/ArchiveBox/archivebox-browser-extension/blob/966e6c81eb9a148f3c53e1ea2e30919a5214db53/src/lib/siteRules.ts#L13-L69).<br>• Use [presets](https://github.com/ArchiveBox/archivebox-browser-extension/blob/966e6c81eb9a148f3c53e1ea2e30919a5214db53/src/lib/urlPresets.ts#L44-L76) for social posts, videos & more.</div></details> |
-| 🔐 **Save signed-in pages** | [✅](https://docs.readwise.io/reader/docs/faqs/parsing) Open tab | <details><summary>✅ Open tab & cookies</summary><div align="left">• Upload [Single&#8203;File HTML](https://github.com/ArchiveBox/archivebox-browser-extension/blob/966e6c81eb9a148f3c53e1ea2e30919a5214db53/entrypoints/background.ts#L635-L663) with the Single&#8203;File extension.<br>• Save [MHTML](https://github.com/ArchiveBox/archivebox-browser-extension/blob/966e6c81eb9a148f3c53e1ea2e30919a5214db53/entrypoints/background.ts#L514-L550) in Chrome or Edge & [visible or full-page PNGs](https://github.com/ArchiveBox/archivebox-browser-extension/blob/966e6c81eb9a148f3c53e1ea2e30919a5214db53/entrypoints/background.ts#L404-L454).<br>• Choose which files to [keep locally or upload](https://raw.githubusercontent.com/ArchiveBox/docs/master/screenshots/browser-extension/capture.png).<br>• Sync [cookies](https://github.com/ArchiveBox/archivebox-browser-extension/blob/966e6c81eb9a148f3c53e1ea2e30919a5214db53/src/lib/cookieSync.ts) for scheduled captures.</div></details> |
-| 💾 **Keep a page copy** | [✅](https://docs.readwise.io/reader/docs/faqs/parsing) Article copy | <details><summary>✅ Article & page</summary><div align="left">• Save [a self-contained HTML file](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/singlefile/on_Snapshot__50_singlefile.py), article text, PDFs & screen&#8203;shots.<br>• Use [Snapshot Again](https://github.com/ArchiveBox/ArchiveBox/blob/2cb19c5a7a5d5be7f38bceb6a90c51f584d437ea/archivebox/core/admin_snapshots.py#L2129-L2156) to keep another version of a URL.<br>• Record [WARC](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/wget/on_Snapshot__35_wget.finite.bg.py#L159-L187) or [WACZ](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/archivewebpage/config.json#L38-L48) for replay.</div></details> |
-| 🎬 **Videos & podcasts** | <details><summary>✅ Video & transcripts</summary><div align="left">• Highlight [podcast transcripts](https://docs.readwise.io/reader/docs/faqs/adding-new-content).<br>• Jump from a [YouTube highlight](https://docs.readwise.io/reader/docs/faqs/videos) to playback.</div></details> | <details><summary>✅ Video & transcripts</summary><div align="left">• Download [video, audio & captions](https://plugins.archivebox.io/#ytdlp).<br>• Keep [podcast episodes](https://plugins.archivebox.io/#podcast_archiver) & [image galleries](https://plugins.archivebox.io/#gallerydl).<br>• [Jump to a line in the transcript](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/ytdlp/templates/full.html#L165-L184).</div></details> |
-| 📂 **Organize the library** | [✅](https://docs.readwise.io/reader/docs/organizing-content) Feed folders & tags | <details><summary>✅ Folders & tags</summary><div align="left">• [Group pages in nested folders](https://archivebox.io/screenshots/#nested-snapshot-folders).<br>• Tag a page ⭐ to add it to [Favorites](https://github.com/ArchiveBox/ArchiveBox/blob/2cb19c5a7a5d5be7f38bceb6a90c51f584d437ea/archivebox/core/migrations/0069_default_smart_folders.py#L33-L44).</div></details> |
-| 🔎 **Search saved pages** | <details><summary>✅</summary><div align="left">• [Search full text](https://docs.readwise.io/reader/docs/faqs/searching) in Reader.<br>• Search docu&shy;ments & high&#8203;lights by meaning via [MCP](https://docs.readwise.io/tools/mcp).</div></details> | <details><summary>✅</summary><div align="left">• Search titles, URLs, page text & [scans with OCR](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/liteparse/config.json#L148-L152).<br>• Enable the [Word2Vec plugin](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/search_backend_word2vec/config.json#L86-L101) for local semantic search using `similar:` with MiniLM or a custom model.<br>• **&lt;100 ms** on a 1.5 TB archive stored in S3.</div></details> |
-| 🎛️ **Narrow results** | <details><summary>✅ Filtered Views</summary><div align="left">• Filter by reading progress, length or high&#8203;lights.<br>• Combine [saved filters](https://docs.readwise.io/reader/guides/filtering/syntax-guide) with nested `AND` & `OR`.</div></details> | <details><summary>✅ Smart Folders</summary><div align="left">• Filter by tag, domain, file type, links or [successful plugin](https://github.com/ArchiveBox/ArchiveBox/blob/2cb19c5a7a5d5be7f38bceb6a90c51f584d437ea/archivebox/search/language.py#L45-L63).<br>• Combine [Django lookups](https://github.com/ArchiveBox/ArchiveBox/blob/2cb19c5a7a5d5be7f38bceb6a90c51f584d437ea/archivebox/core/smart_folders.py#L17-L66) on related records with nested `AND`, `OR` & `~`.<br>• Save filters as a [Smart Folder](https://archivebox.io/screenshots/#smart-folder-rule-editor).</div></details> |
-| ✨ **Manage the library with AI** | <details><summary>✅ Ghost&#8203;reader & MCP</summary><div align="left">• Ask [Ghost&#8203;reader](https://docs.readwise.io/reader/guides/ghostreader/global) questions & jump to cited passages.<br>• Write rules to tag or move docu&shy;ments.<br>• Search & edit with [MCP](https://docs.readwise.io/tools/mcp).</div></details> | <details><summary>✅ Agent & MCP</summary><div align="left">• [Use MCP](https://github.com/ArchiveBox/ArchiveBox/blob/2cb19c5a7a5d5be7f38bceb6a90c51f584d437ea/archivebox/mcp/server.py#L420-L451) to run the Archive&#8203;Box CLI.<br>• Ask the [Archive&#8203;Box Agent](https://archivebox.io/screenshots/#ai-agent) to schedule a crawl or tag pages.</div></details> |
-| 📥 **Import in bulk** | <details><summary>✅</summary><div align="left">• [Import RSS, OPML, Markdown, PDFs & EPUBs](https://docs.readwise.io/reader/docs/faqs/adding-new-content).<br>• Upload a [CSV of URLs](https://docs.readwise.io/reader/docs/faqs/importing-content) or forward news&#8203;letters.</div></details> | <details><summary>✅</summary><div align="left">• Import book&#8203;mark HTML, CSV, JSON, JSONL & [RSS](https://plugins.archivebox.io/#importer_rss).<br>• Read [Safari ZIPs, book&#8203;marks & browser history](https://github.com/ArchiveBox/archivebox-browser-extension/blob/966e6c81eb9a148f3c53e1ea2e30919a5214db53/src/lib/browserData.ts#L20-L138).<br>• Schedule [account imports](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importers_browser/config.json#L91-L129) for Reddit saves or X book&#8203;marks.<br>• Ask the [Agent](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/opencode/create_importer_prompt.md) to write & repair a custom importer.</div></details> |
-| ⚡ **Automate new saves** | <details><summary>✅ Webhooks</summary><div align="left">• Send a [webhook](https://docs.readwise.io/highlights/docs/webhooks) when you save or highlight a document.<br>• Trigger work&#8203;flows on tags, moves or finished reads.</div></details> | <details><summary>✅ Webhooks & rules</summary><div align="left">• Trigger on [any event on any regis&shy;tered model](https://github.com/ArchiveBox/ArchiveBox/blob/2cb19c5a7a5d5be7f38bceb6a90c51f584d437ea/archivebox/api/webhook_events.py#L246-L266), like tag & folder edits.<br>• Send a webhook or run [Python, shell or CLI](https://archivebox.io/screenshots/#rule-scripts).<br>• [Check a saved search](https://github.com/ArchiveBox/ArchiveBox/blob/2cb19c5a7a5d5be7f38bceb6a90c51f584d437ea/archivebox/api/snapshot_rules.py#L15-L97) peri&shy;odically & recrawl matches.</div></details> |
-| 🕸️ **Follow links on a crawl** | — | <details><summary>✅ Up to 4 hops</summary><div align="left">• Start from [a site or sitemap](https://archivebox.io/screenshots/#domain-capture-options) and limit URLs, time or size.<br>• Discover links in [Word files & spread&#8203;sheets](https://plugins.archivebox.io/#parse_txt_urls).</div></details> |
-| 🗣️ **Control the browser with AI** | — | <details><summary>✅ Plain English</summary><div align="left">• Configure a model & prompt for [Stagehand](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/stagehand/README.md) or [browser-harness](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/browserharness/README.md).<br>• “Expand all replies before saving this page.”</div></details> |
-| 💻 **Run custom browser scripts** | — | <details><summary>✅ Play&#8203;wright & Puppeteer</summary><div align="left">• [Scroll & expand sections](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/infiniscroll/on_Snapshot__45_infiniscroll.js), [block ads](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/ublock/on_Snapshot__12_ublock.daemon.bg.js) & [dismiss popups](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/modalcloser/on_Snapshot__15_modalcloser.daemon.bg.js).<br>• Run your own [Play&#8203;wright](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/playwright/on_Snapshot__31_playwright.js#L32-L66) or [Puppeteer](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/puppeteer/on_Snapshot__31_puppeteer.js#L30-L51) script in the open tab.<br>• Run [Browser&#8203;trix behaviors](https://github.com/webrecorder/browsertrix-behaviors/blob/v0.16.0/README.md#use-puppeteer) in a hook.</div></details> |
-| 🛠️ **Add capture plugins** | — | <details><summary>✅ 100+ plugins</summary><div align="left">• Pick [what to run](https://github.com/ArchiveBox/ArchiveBox/blob/2cb19c5a7a5d5be7f38bceb6a90c51f584d437ea/archivebox/core/forms.py#L276-L336) for each crawl.<br>• Browse [plugins](https://plugins.archivebox.io/) for import, capture & indexing.</div></details> |
-| 🧾 **Proof of capture time** | — | [✅](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/opentimestamps/on_Snapshot__99_opentimestamps.py#L75-L165) Open&#8203;Time&#8203;stamps |
-| 🌎 **Share saved pages** | [✅](https://docs.readwise.io/reader/docs/faqs/sharing) Annotated articles | <details><summary>✅ Links & static sites</summary><div align="left">• Keep captures private, share by link or publish them.<br>• Export a [browsable website](https://archivebox.io/screenshots/#static-site-export) with local links.</div></details> |
-| 📤 **Export a collection** | <details><summary>✅</summary><div align="left">• Download [CSV, Markdown & OPML](https://docs.readwise.io/reader/docs/faqs/exporting).<br>• Export articles & uploads in ZIPs.<br>• [Print annotated articles to PDF](https://docs.readwise.io/reader/docs/faqs/exporting).</div></details> | <details><summary>✅</summary><div align="left">• Export [filtered results](https://archivebox.io/screenshots/#current-view-export-menu) as CSV, JSONL or RSS, or [URLs as TXT](https://github.com/ArchiveBox/ArchiveBox/blob/2cb19c5a7a5d5be7f38bceb6a90c51f584d437ea/archivebox/core/exports.py#L417-L421).<br>• Export [JSON](https://github.com/ArchiveBox/archivebox-browser-extension/blob/966e6c81eb9a148f3c53e1ea2e30919a5214db53/src/lib/downloads.ts#L69-L124) or [ZIP the browser files](https://github.com/ArchiveBox/archivebox-browser-extension/blob/966e6c81eb9a148f3c53e1ea2e30919a5214db53/src/options/OptionsApp.tsx#L1421-L1461).<br>• Download a [static HTML ZIP](https://archivebox.io/screenshots/#static-export-internal-navigation) with local links.<br>• Combine [existing WACZ record&#8203;ings](https://github.com/ArchiveBox/ArchiveBox/blob/2cb19c5a7a5d5be7f38bceb6a90c51f584d437ea/archivebox/domains/wacz.py#L115-L130) for replay.</div></details> |
-| 📱 **Save on iOS & Android** | [✅](https://readwise.io/read) | <details><summary>✅</summary><div align="left">• [iOS](https://github.com/ArchiveBox/ios-archivebox/blob/81c1ae1cad018113a3504ffdc0451fc2d04db61e/ShareExtension/ShareModel.swift#L137-L183) & [Android](https://github.com/ArchiveBox/android-archivebox/blob/091e7a23ce9ee3f69f3b9cdc61f738dd32dc2e78/app/src/main/java/io/archivebox/app/data/ArchiveApi.kt#L196-L210) share sheets.<br>• [Save & search with Apple Shortcuts](https://github.com/ArchiveBox/ios-archivebox/blob/81c1ae1cad018113a3504ffdc0451fc2d04db61e/App/ArchiveBoxIntents.swift#L8-L48).</div></details> |
-| 🔌 **Connect other apps** | <details><summary>✅ API, CLI & MCP</summary><div align="left">• [Reader API](https://readwise.io/reader_api) & [CLI](https://github.com/readwiseio/readwise-cli)<br>• [MCP](https://docs.readwise.io/tools/mcp) for searching & editing docu&shy;ments.</div></details> | [✅](https://github.com/ArchiveBox/ArchiveBox/blob/2cb19c5a7a5d5be7f38bceb6a90c51f584d437ea/archivebox/mcp/server.py#L433-L521) API, CLI & MCP |
-| 🖥️ **Hosting** | [✅](https://readwise.io/reader) Cloud | <details><summary>✅ Self-hosted</summary><div align="left">• Keep files on [disk, NAS or SFTP](https://github.com/ArchiveBox/ArchiveBox/wiki/Setting-Up-Storage).<br>• Use S3, Azure or Google Cloud Storage.</div></details> |
+| 📖 Article view | ✅ | ✅ |
+| 🎨 Fonts & themes | ✅ | — |
+| 🔊 Text to speech | CarPlay & Reader | — |
+
+</details>
+
+<details open><summary>📝 <strong>Add notes</strong></summary>
+
+| Feature | [Readwise](https://docs.readwise.io/reader/docs/faqs/pdfs) | [Archive&#8203;Box](https://github.com/ArchiveBox/ArchiveBox/blob/2cb19c5a7a5d5be7f38bceb6a90c51f584d437ea/archivebox/core/views.py#L2696-L2767) |
+| :--- | :---: | :---: |
+| 📝 Notes when saving | ✅ | ✅ |
+| 📄 Notes per page | ✅ | Python API |
+| 🖍️ High&#8203;light passages | Articles, EPUBs, PDFs | — |
+| ✏️ Stylus & figure clips | ✅ | — |
+| 🗓️ Schedule notes | — | ✅ |
+
+</details>
+
+<details><summary>🧠 <strong>Spaced repetition</strong></summary>
+
+| Feature | [Readwise](https://docs.readwise.io/highlights/docs/faqs/reviewing-highlights) | Archive&#8203;Box |
+| :--- | :---: | :---: |
+| 🧠 Flashcards | ✅ | ❌ |
+| 🎧 Daily Review | Text & audio | — |
+| 🔔 Reminders | Email & iOS | — |
+| 📲 High&#8203;lights widget | iPhone | — |
+
+</details>
+
+<details><summary>📑 <strong>Save browser tabs</strong></summary>
+
+| Feature | [Readwise](https://addons.mozilla.org/en-US/firefox/addon/readwise-highlighter/) | [Archive&#8203;Box](https://github.com/ArchiveBox/archivebox-browser-extension/blob/966e6c81eb9a148f3c53e1ea2e30919a5214db53/src/lib/actionMenu.ts#L51-L89) |
+| :--- | :---: | :---: |
+| 📑 Current tab | ✅ | ✅ |
+| 🖱️ Right-click save | Page or link | Page |
+| 📚 All tabs | — | ✅ |
+| ⚡ Auto-save by URL | — | Domain, path, regex |
+| 🎛️ URL presets | — | ✅ |
+
+</details>
+
+<details><summary>🔐 <strong>Save signed-in pages</strong></summary>
+
+| Feature | [Readwise](https://docs.readwise.io/reader/docs/faqs/parsing) | [Archive&#8203;Box](https://github.com/ArchiveBox/archivebox-browser-extension/blob/966e6c81eb9a148f3c53e1ea2e30919a5214db53/entrypoints/background.ts#L635-L663) |
+| :--- | :---: | :---: |
+| 🔐 Open signed-in tab | ✅ | ✅ |
+| 📄 Browser capture | Article | Single&#8203;File & MHTML |
+| 📸 Screen&#8203;shots | — | Visible or full page |
+| 🍪 Reuse browser state | — | Cookies & web storage |
+| 💽 Keep files locally | — | ✅ |
+
+</details>
+
+<details><summary>💾 <strong>Keep a page copy</strong></summary>
+
+| Feature | [Readwise](https://docs.readwise.io/reader/docs/faqs/parsing) | [Archive&#8203;Box](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/singlefile/on_Snapshot__50_singlefile.py) |
+| :--- | :---: | :---: |
+| 📰 Article text | ✅ | ✅ |
+| 📄 Stand&shy;alone HTML | — | ✅ |
+| 📸 PDF & screen&#8203;shots | — | ✅ |
+| 🗓️ Save same URL | Move to top | Snapshot Again |
+| ⏪ Replay formats | — | WARC & WACZ |
+| 🧾 Timestamp proof | — | [Open&#8203;Time&#8203;stamps](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/opentimestamps/on_Snapshot__99_opentimestamps.py#L75-L165) |
+
+</details>
+
+<details><summary>🎬 <strong>Videos &amp; podcasts</strong></summary>
+
+| Feature | [Readwise](https://docs.readwise.io/reader/docs/faqs/videos) | [Archive&#8203;Box](https://plugins.archivebox.io/#ytdlp) |
+| :--- | :---: | :---: |
+| 🎬 YouTube trans&#8203;cripts | ✅ | ✅ |
+| ⏩ Jump to playback | High&#8203;light | Trans&#8203;cript line |
+| 🎙️ Podcasts | Episode trans&#8203;cripts | Audio files |
+| 📥 Media downloads | — | Video, audio, captions |
+
+</details>
+
+<details><summary>📂 <strong>Organize the library</strong></summary>
+
+| Feature | [Readwise](https://docs.readwise.io/reader/docs/organizing-content) | [Archive&#8203;Box](https://github.com/ArchiveBox/ArchiveBox/pull/1950) |
+| :--- | :---: | :---: |
+| 🏷️ Tags | Documents & high&#8203;lights | Pages |
+| 📂 Folders | Feeds | Nested folders |
+| ⭐ Favorites | Tag & filtered view | ⭐ tag |
+| 📥 Reading queue | Inbox, Later, Shortlist | — |
+| 🔀 Merge tags | — | ✅ |
+
+</details>
+
+<details><summary>🗂️ <strong>Browse the library</strong></summary>
+
+| Feature | [Readwise](https://docs.readwise.io/reader/docs/faqs/filtered-views) | [Archive&#8203;Box](https://archivebox.io/screenshots/#snapshots-grid) |
+| :--- | :---: | :---: |
+| 🗂️ Browse by tag | ✅ | ✅ |
+| 📋 Library layout | Home views & tabs | List & grid |
+| 📰 Resurface saved articles | Daily Digest | — |
+| 🎧 Browse by media | Document types | Albums, shows, videos |
+| 🕸️ Page link graph | — | ✅ |
+
+</details>
+
+<details><summary>🗃️ <strong>Bulk actions</strong></summary>
+
+| Feature | [Readwise](https://docs.readwise.io/reader/docs/faqs/highlights-tags-notes) | [Archive&#8203;Box](https://github.com/ArchiveBox/ArchiveBox/blob/cf444adfa4d333a89410a6ab817f879b9f7c01f9/archivebox/core/admin_snapshots.py#L881-L893) |
+| :--- | :---: | :---: |
+| 🏷️ Bulk tag & delete | Filtered list | Selection |
+| ↩️ Undo bulk edits | ✅ | — |
+| 🗑️ Restore from Trash | Same device | — |
+| 🔐 Change access | — | ✅ |
+| 🔄 Retry failed captures | — | ✅ |
+
+</details>
+
+<details><summary>🔎 <strong>Search saved pages</strong></summary>
+
+| Feature | [Readwise](https://docs.readwise.io/reader/docs/faqs/searching) | [Archive&#8203;Box](https://github.com/ArchiveBox/ArchiveBox/blob/cf444adfa4d333a89410a6ab817f879b9f7c01f9/archivebox/search/interpreter.py) |
+| :--- | :---: | :---: |
+| 🔎 Full text | ✅ | ✅ |
+| 💻 Search engine | Online or on-device | SQLite, Sonic, ripgrep |
+| 🧠 Semantic search | MCP | <details><summary>✅ Word2Vec</summary>[MiniLM, Browser&#8203;Vec or custom](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/search_backend_word2vec/config.json#L86-L109)</details> |
+| ⚡ Search 1.5 TB on S3 | — | &lt;100 ms |
+| 🔤 OCR | — | ✅ |
+
+</details>
+
+<details><summary>🎛️ <strong>Narrow results</strong></summary>
+
+| Feature | [Readwise](https://docs.readwise.io/reader/guides/filtering/syntax-guide) | [Archive&#8203;Box](https://github.com/ArchiveBox/ArchiveBox/blob/cf444adfa4d333a89410a6ab817f879b9f7c01f9/archivebox/search/language.py#L114-L234) |
+| :--- | :---: | :---: |
+| 📅 Dates, tags & source | ✅ | ✅ |
+| 🎛️ Advanced filters | Progress, length, high&#8203;lights | Files, links, owner |
+| 🧮 Nested logic | AND, OR, ex&shy;clusions | AND, OR, ~ |
+| 🗄️ Django lookups | — | <details><summary>✅</summary>[Related fields](https://github.com/ArchiveBox/ArchiveBox/blob/cf444adfa4d333a89410a6ab817f879b9f7c01f9/archivebox/search/language.py#L114-L234)<br>JSON keys<br>Plugin results</details> |
+| 📂 Saved searches | Filtered Views | Smart Folders |
+
+</details>
+
+<details><summary>✨ <strong>Manage the library with AI</strong></summary>
+
+| Feature | [Readwise](https://docs.readwise.io/reader/guides/ghostreader/global) | [Archive&#8203;Box](https://github.com/ArchiveBox/ArchiveBox/blob/cf444adfa4d333a89410a6ab817f879b9f7c01f9/archivebox/mcp/server.py#L420-L451) |
+| :--- | :---: | :---: |
+| 🤖 Built-in assistant | Ghost&#8203;reader | Archive&#8203;Box Agent |
+| 🔎 Search via MCP | ✅ | ✅ |
+| 📝 Edit via MCP | ✅ | ✅ |
+| 🏷️ Tag by prompt | ✅ | ✅ |
+| 💬 Agent tasks | Recaps & high&#8203;light graphs | Tabs & chat threads |
+
+</details>
+
+<details><summary>🧠 <strong>Choose AI models</strong></summary>
+
+| Feature | [Readwise](https://docs.readwise.io/reader/docs/faqs/ghostreader) | [Archive&#8203;Box](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/opencode_providers/config.json) |
+| :--- | :---: | :---: |
+| 🏷️ Tag prompts | ✅ | ✅ |
+| 📝 Summary prompts | ✅ | ✅ |
+| 🧠 Model choice | Per prompt | Per plugin & Agent |
+| 🔑 Provider | OpenAI | Configurable |
+
+</details>
+
+<details><summary>📥 <strong>Import in bulk</strong></summary>
+
+| Feature | [Readwise](https://docs.readwise.io/reader/docs/faqs/adding-new-content) | [Archive&#8203;Box](https://github.com/ArchiveBox/ArchiveBox/blob/cf444adfa4d333a89410a6ab817f879b9f7c01f9/archivebox/templates/core/library_import_menu.html) |
+| :--- | :---: | :---: |
+| 📄 URL lists | CSV | HTML, CSV, JSON, JSONL |
+| 📚 Library imports | Matter, Raindrop | Reader, Safari, Sheets |
+| 📥 Document uploads | Markdown, EPUBs, PDFs | Files |
+| 👥 Account imports | X book&#8203;marks | Posts, likes, book&#8203;marks |
+| 🤖 AI-written importers | — | ✅ |
+
+</details>
+
+<details><summary>📰 <strong>RSS &amp; Atom</strong></summary>
+
+| Feature | [Readwise](https://docs.readwise.io/reader/docs/faqs/feed) | [Archive&#8203;Box](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importer_rss/importer.py#L55-L112) |
+| :--- | :---: | :---: |
+| 📰 Follow RSS | ✅ | ✅ |
+| 📄 Fetch full articles | ✅ | ✅ |
+| 📂 Feed or&shy;ganization | Folders | Category tags |
+| 📥 Import OPML | ✅ | — |
+| 📤 Publish RSS | — | Search or crawl |
+
+</details>
+
+<details><summary>⚡ <strong>Automate new saves</strong></summary>
+
+| Feature | [Readwise](https://docs.readwise.io/highlights/docs/webhooks) | [Archive&#8203;Box](https://github.com/ArchiveBox/ArchiveBox/blob/cf444adfa4d333a89410a6ab817f879b9f7c01f9/archivebox/api/webhook_events.py#L246-L266) |
+| :--- | :---: | :---: |
+| ⚡ Trigger on save | ✅ | ✅ |
+| 🏷️ Tag events | ✅ | ✅ |
+| 📡 Outgoing web&#8203;hooks | ✅ | ✅ |
+| 🔔 Other triggers | High&#8203;lights, moves, com&shy;pletion | <details><summary>✅ Any event</summary>[Any regis&shy;tered model](https://github.com/ArchiveBox/ArchiveBox/blob/cf444adfa4d333a89410a6ab817f879b9f7c01f9/archivebox/api/webhook_events.py#L246-L266)</details> |
+| 💻 Run commands | — | [Python, shell, CLI](https://github.com/ArchiveBox/ArchiveBox/wiki/Rules-Engine) |
+
+</details>
+
+<details><summary>🕸️ <strong>Follow links on a crawl</strong></summary>
+
+| Feature | Readwise | [Archive&#8203;Box](https://github.com/ArchiveBox/ArchiveBox/blob/cf444adfa4d333a89410a6ab817f879b9f7c01f9/archivebox/core/admin_snapshots.py#L2126-L2187) |
+| :--- | :---: | :---: |
+| 🔗 Follow links | — | Up to 4 hops |
+| 🧮 Crawl limits | — | Pages, time, size |
+| 🎯 Allow & deny URLs | — | Domain, path, regex |
+| 🗂️ Presets & URL tests | — | ✅ |
+| ✏️ Edit ex&shy;clusions mid-crawl | — | [✅](https://github.com/ArchiveBox/ArchiveBox/blob/cf444adfa4d333a89410a6ab817f879b9f7c01f9/archivebox/crawls/admin.py#L663-L679) |
+
+</details>
+
+<details><summary>🗣️ <strong>Control the browser with AI</strong></summary>
+
+| Feature | Readwise | [Archive&#8203;Box](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/stagehand/README.md) |
+| :--- | :---: | :---: |
+| 💬 Plain English prompts | — | ✅ |
+| 🧰 Browser tools | — | <details><summary>✅</summary>[Stagehand](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/stagehand/README.md)<br>[browser-harness](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/browserharness/README.md)</details> |
+| 🧠 Choose model | — | ✅ |
+
+</details>
+
+<details><summary>💻 <strong>Run custom browser scripts</strong></summary>
+
+| Feature | Readwise | [Archive&#8203;Box](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/infiniscroll/on_Snapshot__45_infiniscroll.js) |
+| :--- | :---: | :---: |
+| 💻 Custom scripts | — | Play&#8203;wright & Puppeteer |
+| 🧩 Browser&#8203;trix behaviors | — | [Via hook](https://github.com/webrecorder/browsertrix-behaviors/blob/v0.16.0/README.md#use-puppeteer) |
+| 📜 Scroll & expand | — | ✅ |
+| 🚫 Block ads & popups | — | ✅ |
+
+</details>
+
+<details><summary>🛠️ <strong>Add capture plugins</strong></summary>
+
+| Feature | Readwise | [Archive&#8203;Box](https://github.com/ArchiveBox/ArchiveBox/blob/2cb19c5a7a5d5be7f38bceb6a90c51f584d437ea/archivebox/core/forms.py#L276-L336) |
+| :--- | :---: | :---: |
+| 🧩 Plugin library | — | 100+ plugins |
+| 🛠️ Import, capture & index | — | ✅ |
+| 🎛️ Choose per crawl | — | ✅ |
+
+</details>
+
+<details><summary>🌎 <strong>Share saved pages</strong></summary>
+
+| Feature | [Readwise](https://docs.readwise.io/reader/docs/faqs/sharing) | [Archive&#8203;Box](https://github.com/ArchiveBox/ArchiveBox/blob/cf444adfa4d333a89410a6ab817f879b9f7c01f9/archivebox/core/permissions.py) |
+| :--- | :---: | :---: |
+| 🔗 Share by link | ✅ | ✅ |
+| 📄 Shared content | Annotated article | File or preview |
+| 📚 Share col&shy;lections | Article bundles | RSS or static site |
+| 🔐 Access controls | Revoke shared links | Private, unlisted, public |
+
+</details>
+
+<details><summary>📤 <strong>Export a collection</strong></summary>
+
+| Feature | [Readwise](https://docs.readwise.io/reader/docs/faqs/exporting) | [Archive&#8203;Box](https://github.com/ArchiveBox/ArchiveBox/blob/cf444adfa4d333a89410a6ab817f879b9f7c01f9/archivebox/core/exports.py#L355-L434) |
+| :--- | :---: | :---: |
+| 📋 CSV | ✅ | ✅ |
+| 📦 ZIP | Articles & uploads | Browser files & HTML |
+| 📡 Feeds | OPML | RSS |
+| 📄 Other formats | Markdown & annotated PDF | JSON, JSONL, TXT |
+| ⏪ WACZ col&shy;lection | — | ✅ |
+
+</details>
+
+<details><summary>📱 <strong>Save on iOS &amp; Android</strong></summary>
+
+| Feature | [Readwise](https://docs.readwise.io/reader/docs/faqs/adding-new-content) | [Archive&#8203;Box](https://github.com/ArchiveBox/ios-archivebox/blob/81c1ae1cad018113a3504ffdc0451fc2d04db61e/ShareExtension/ShareModel.swift#L46-L142) |
+| :--- | :---: | :---: |
+| 📱 iOS & Android | ✅ | ✅ |
+| 📤 Share sheet | ✅ | ✅ |
+| 🏷️ Tag on save | ✅ | ✅ |
+| 📷 Scan or dictate high&#8203;lights | ✅ | — |
+| ⚡ Apple Shortcuts | — | Save & search |
+
+</details>
+
+<details><summary>🔌 <strong>Connect other apps</strong></summary>
+
+| Feature | [Readwise](https://readwise.io/reader_api) | [Archive&#8203;Box](https://github.com/ArchiveBox/ArchiveBox/blob/cf444adfa4d333a89410a6ab817f879b9f7c01f9/archivebox/api/v1_api.py) |
+| :--- | :---: | :---: |
+| 🔌 REST API | ✅ | ✅ |
+| 🤖 MCP | ✅ | ✅ |
+| 💻 Command line | CLI & terminal UI | CLI |
+| 📦 Command output | JSON | JSONL |
+| 💬 Chat integrations | Discord bot | Archive&#8203;Box Chat Bot |
+
+</details>
+
+<details><summary>💻 <strong>Desktop apps</strong></summary>
+
+| Feature | [Readwise](https://readwise.io/read/download) | [Archive&#8203;Box](https://github.com/ArchiveBox/ios-archivebox/blob/81c1ae1cad018113a3504ffdc0451fc2d04db61e/App/SettingsView.swift) |
+| :--- | :---: | :---: |
+| 🍎 macOS | ✅ | ✅ |
+| 🪟 Windows | ✅ | ✅ |
+| 🌎 Web app | ✅ | ✅ |
+| 💽 Offline access | Selected downloads | Local col&shy;lection |
+
+</details>
+
+<details><summary>🖥️ <strong>Hosting</strong></summary>
+
+| Feature | [Readwise](https://readwise.io/reader) | [Archive&#8203;Box](https://github.com/ArchiveBox/ArchiveBox/wiki/Setting-Up-Storage) |
+| :--- | :---: | :---: |
+| 🖥️ Hosting | Cloud | Self-hosted |
+| 💾 File storage | — | Disk, NAS, SFTP |
+| ☁️ Object storage | — | S3, Azure, Google Cloud |
+
+</details>
 
 | ArchiveBox Readwise import | Readwise import history |
 | :---: | :---: |
 | <img src="https://archivebox.io/screenshots/readwise-import-desktop.png" alt="ArchiveBox Readwise import" width="420"> | <img src="https://archivebox.io/screenshots/readwise-import-history-desktop.png" alt="Readwise import history" width="420"> |
 
-| Site | [Readwise](https://readwise.io/read) | Archive&#8203;Box |
+<details><summary>🌐 <strong>X (Twitter)</strong></summary>
+
+| Action | [Readwise](https://docs.readwise.io/highlights/docs/importing-highlights/twitter) | [Archive&#8203;Box](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importers_browser/config.json) |
 | :--- | :---: | :---: |
-| X (Twitter) | <details><summary>✅ Book&#8203;marks & threads</summary><div align="left">• [Book&#8203;marks, threads & linked articles](https://docs.readwise.io/highlights/docs/importing-highlights/twitter)<br>• [Follow public Lists](https://docs.readwise.io/reader/docs/faqs/adding-new-content)</div></details> | <details><summary>✅ Book&#8203;marks & threads</summary><div align="left">• [📥 Import](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importers_browser/config.json) · Links to your posts, replies, book&#8203;marks, likes & followed accounts<br>• [🔗 Plugin](https://plugins.archivebox.io/#gallerydl) · Save photos from [bookmark folders](https://github.com/mikf/gallery-dl/blob/v1.32.22/gallery_dl/extractor/twitter.py#L1184-L1214) & [videos in posts](https://plugins.archivebox.io/#ytdlp)<br>• [Read threads & visible replies](https://github.com/kepano/defuddle/blob/0.19.13/src/extractors/twitter.ts).<br>• [Download media from X searches](https://github.com/mikf/gallery-dl/blob/v1.32.22/gallery_dl/extractor/twitter.py#L908-L936).</div></details> |
-| YouTube | <details><summary>✅ Feeds & transcripts</summary><div align="left">• [Channel feeds & high&#8203;lights synced to playback](https://docs.readwise.io/reader/docs/faqs/videos)</div></details> | <details><summary>✅ Feeds & transcripts</summary><div align="left">• [📥 Import](https://plugins.archivebox.io/#importer_rss) · New videos from channel feeds<br>• [🔗 Plugin](https://plugins.archivebox.io/#ytdlp) · Video, audio, subtitles & thumbnails<br>• Use a [playlist URL](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/ytdlp/config.json#L140-L155) to save the whole list. Supply a login for [Watch Later & likes](https://github.com/yt-dlp/yt-dlp/blob/master/yt_dlp/extractor/youtube/_redirect.py).<br>• [Search transcripts](https://github.com/kepano/defuddle/blob/0.19.13/src/extractors/youtube.ts#L403-L425) & [jump to a timestamp](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/ytdlp/templates/full.html#L165-L184).</div></details> |
-| Substack | [✅](https://docs.readwise.io/reader/docs/faqs/email-newsletters) RSS & email | <details><summary>✅ RSS & media</summary><div align="left">• [📥 Import](https://plugins.archivebox.io/#importer_rss "importer_rss") · New posts via RSS<br>• [🔗 Plugin](https://plugins.archivebox.io/#defuddle "defuddle") · Articles, Notes, [podcasts & video posts](https://plugins.archivebox.io/#ytdlp)</div></details> |
-| Gmail & email | <details><summary>✅ Email & EML</summary><div align="left">• [Forward mail to Reader](https://docs.readwise.io/reader/docs/faqs/email-newsletters).<br>• [Read attached .eml files](https://docs.readwise.io/changelog#march-27-2026).</div></details> | <details><summary>✅ Gmail & EML</summary><div align="left">• [Read open Gmail threads](https://github.com/kepano/defuddle/blob/0.19.13/src/extractors/gmail.ts#L20-L87).<br>• [Parse saved .eml messages & list attached files](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/email/on_Snapshot__66_email.js#L52-L209).</div></details> |
-| Notion & Proton Docs | <details><summary>✅ Notion pages</summary><div align="left">• Read [Notion pages](https://docs.readwise.io/changelog#october-23-2026) & [export high&#8203;lights](https://docs.readwise.io/highlights/docs/exporting-highlights/notion).</div></details> | <details><summary>✅ Notion pages</summary><div align="left">• [Save public Notion pages as HTML](https://plugins.archivebox.io/#notion).<br>• [Export Proton Docs](https://plugins.archivebox.io/#protondocs).</div></details> |
-| arXiv, DOI, OpenAlex & ORCID | [✅](https://addons.mozilla.org/en-US/firefox/addon/readwise-highlighter/) arXiv PDFs | <details><summary>✅ arXiv PDFs</summary><div align="left">• [Subscribe to arXiv feeds](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importer_rss/importer.py#L55-L108).<br>• Find [PDFs](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/papersdl/on_Snapshot__54_papersdl.finite.bg.py#L290-L355) from arXiv IDs & DOIs.<br>• Save [OpenAlex citations & author links](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/citationgraph/on_Snapshot__75_citationgraph.py#L161-L238) including ORCIDs.</div></details> |
-| Readwise Reader | [✅](https://docs.readwise.io/reader/docs/faqs/exporting) Export CSV, OPML & ZIP | <details><summary>✅ CSV & API import</summary><div align="left">• Import [source URLs, tags & dates](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importer_readwise/importer.py#L33-L63) via [API or CSV](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importer_readwise/importer.py#L137-L201).<br>• [Schedule imports by Reader location](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importer_readwise/importer.py#L91-L112).</div></details> |
-| Kindle, Kobo, Apple Books & Google Play Books | <details><summary>✅ Book highlights</summary><div align="left">• [Sync Kindle notes](https://addons.mozilla.org/en-US/firefox/addon/readwise/) & [import high&#8203;lights](https://docs.readwise.io/highlights/docs/all-integrations)<br>• [Send articles to Kindle](https://docs.readwise.io/reader/docs/faqs/exporting).</div></details> | — |
-| Obsidian, Logseq & Apple Notes | <details><summary>✅ Highlights & articles</summary><div align="left">• Sync high&#8203;lights to [Obsidian](https://github.com/readwiseio/obsidian-readwise/blob/master/src/main.ts), [Logseq](https://docs.readwise.io/highlights/docs/all-integrations) & [Apple Notes](https://github.com/readwiseio/apple-notes-readwise/blob/main/src/main/lib/sync.ts)<br>• [Export full articles to Obsidian](https://github.com/readwiseio/obsidian-readwise/blob/6a29ca237d4e10b8154e7988ff34710ec742551e/src/main.ts#L376-L392).</div></details> | — |
-| Pocket | [✅](https://docs.readwise.io/reader/docs/migrating-content) ZIP import | <details><summary>✅ HTML, CSV & JSON</summary><div align="left">• [📥 Import](https://plugins.archivebox.io/#parse_netscape_urls "parse_netscape_urls") · Bookmark HTML & [CSV or JSON with tags & dates](https://plugins.archivebox.io/#parse_jsonl_urls)</div></details> |
-| Zapier | [✅](https://docs.readwise.io/highlights/docs/webhooks) Zapier app | [✅](https://github.com/ArchiveBox/ArchiveBox/blob/2cb19c5a7a5d5be7f38bceb6a90c51f584d437ea/archivebox/api/webhook_actions.py#L269-L306) Send webhooks |
-| Good&#8203;reads, Story&#8203;Graph & Audible | [✅](https://docs.readwise.io/books/docs/faqs/imports-integrations) Import reading lists | [✅](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/parse_social_urls/on_Snapshot__72_parse_social_urls.py#L125-L135) Find Goodreads URLs |
-| Reddit | <details><summary>✅ Posts & feeds</summary><div align="left">• Read [full posts](https://docs.readwise.io/changelog#december-4-2026) & [subreddit feeds](https://wiseup.readwise.io/wiseup-vol-30-2/).</div></details> | <details><summary>✅ Posts & feeds</summary><div align="left">• [📥 Import](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importers_browser/config.json) · Your posts, replies, saved posts & saved comments<br>• [🔗 Plugin](https://plugins.archivebox.io/#mercury) · Read loaded replies & download [galleries](https://plugins.archivebox.io/#gallerydl) or [video](https://plugins.archivebox.io/#ytdlp)<br>• [Follow subreddit feeds](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importer_rss/importer.py#L55-L108).</div></details> |
-| Instagram | [✅](https://docs.readwise.io/changelog#december-4-2026) Carousels & Reel transcripts | <details><summary>✅ Carousels & Reels</summary><div align="left">• [📥 Import](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importers_browser/config.json) · Links from your posts, photos, comments, likes & follows<br>• [🔗 Plugin](https://plugins.archivebox.io/#gallerydl) · Download carousels, Reels, Stories, High&#8203;lights & saved collec&shy;tions</div></details> |
-| Facebook | [✅](https://docs.readwise.io/changelog#july-25-2025) Read posts | <details><summary>✅ Posts, photos & video</summary><div align="left">• [📥 Import](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importers_browser/config.json) · Links from your posts, comments, photos, reactions & follows<br>• [🔗 Plugin](https://plugins.archivebox.io/#gallerydl) · Download albums & [videos](https://plugins.archivebox.io/#ytdlp)</div></details> |
-| Bluesky | [✅](https://docs.readwise.io/changelog#december-11-2026) Read posts | <details><summary>✅ Posts & replies</summary><div align="left">• [Read threads & visible replies](https://github.com/kepano/defuddle/blob/0.19.13/src/extractors/bluesky.ts).<br>• [Save media](https://github.com/mikf/gallery-dl/blob/v1.32.22/gallery_dl/extractor/bluesky.py#L243-L280) from posts, [feeds, lists & likes](https://github.com/mikf/gallery-dl/blob/v1.32.22/gallery_dl/extractor/bluesky.py#L283-L314) or [book&#8203;marks](https://github.com/mikf/gallery-dl/blob/v1.32.22/gallery_dl/extractor/bluesky.py#L387-L398).<br>• [Download post videos](https://github.com/yt-dlp/yt-dlp/blob/2026.12.12/yt_dlp/extractor/bluesky.py).</div></details> |
-| Pinterest, Flickr & Imgur | — | <details><summary>✅ Boards & albums</summary><div align="left">• [Pinterest board sections](https://github.com/mikf/gallery-dl/blob/v1.32.22/gallery_dl/extractor/pinterest.py#L260-L359), [Flickr favorites](https://github.com/mikf/gallery-dl/blob/v1.32.22/gallery_dl/extractor/flickr.py#L214-L224) & [Imgur albums](https://github.com/mikf/gallery-dl/blob/v1.32.22/gallery_dl/extractor/imgur.py#L90-L125).<br>• [Save pin sources & comments](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/pinterest/on_Snapshot__53_pinterest.js).<br>• [Pinterest](https://github.com/yt-dlp/yt-dlp/blob/2026.12.12/yt_dlp/extractor/pinterest.py), [Flickr](https://github.com/yt-dlp/yt-dlp/blob/2026.12.12/yt_dlp/extractor/flickr.py) & [Imgur videos](https://github.com/yt-dlp/yt-dlp/blob/2026.12.12/yt_dlp/extractor/imgur.py).</div></details> |
-| Telegram & WhatsApp | — | <details><summary>✅ Posts & videos</summary><div align="left">• [Save Telegram posts, previews & comments](https://plugins.archivebox.io/#telegram).<br>• [Download Telegram videos](https://github.com/yt-dlp/yt-dlp/blob/2026.12.12/yt_dlp/extractor/telegram.py).<br>• [Save WhatsApp channel updates](https://plugins.archivebox.io/#whatsapp).</div></details> |
-| TikTok, Vimeo, Twitch & Sound&#8203;Cloud | — | <details><summary>✅ Videos & audio</summary><div align="left">• Download [videos & audio](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/ytdlp/on_Snapshot__31_ytdlp.finite.bg.py#L235-L291).<br>• Save [TikTok Stories, likes & favorites](https://github.com/mikf/gallery-dl/blob/v1.32.22/gallery_dl/extractor/tiktok.py#L751-L812).<br>• [Follow Vimeo feeds](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importer_rss/importer.py#L55-L108).</div></details> |
-| Hacker News, Discourse & phpBB | [✅](https://docs.readwise.io/changelog#september-26-2025) Read Hacker News | <details><summary>✅ Threads & feeds</summary><div align="left">• [Read Hacker News](https://github.com/kepano/defuddle/blob/0.19.13/src/extractors/hackernews.ts) & [Discourse](https://github.com/kepano/defuddle/blob/0.19.13/src/extractors/discourse.ts) threads.<br>• [Follow feeds](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importer_rss/importer.py#L55-L108) for new posts.<br>• [Export threads](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/forumdl/on_Snapshot__33_forumdl.finite.bg.py#L82-L109) as JSONL, WARC or mbox.</div></details> |
-| Amazon products | — | [✅](https://github.com/yt-dlp/yt-dlp/blob/2026.12.12/yt_dlp/extractor/amazon.py#L17-L86) Product videos |
-| IMDb, Rotten Tomatoes & TheTVDB | [✅](https://docs.readwise.io/changelog#october-23-2026) Read IMDb pages | <details><summary>✅ Movie & TV details</summary><div align="left">• [Save film & TV details](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/imdb/on_Snapshot__53_imdb.js#L6-L98).<br>• [IMDb](https://github.com/yt-dlp/yt-dlp/blob/2026.12.12/yt_dlp/extractor/imdb.py) & [Rotten Tomatoes trailers](https://github.com/yt-dlp/yt-dlp/blob/2026.12.12/yt_dlp/extractor/rottentomatoes.py).</div></details> |
-| Google Docs, Slides & Drawings | [✅](https://docs.readwise.io/highlights/docs/exporting-highlights/notebooklm) Export to Docs | <details><summary>✅ Export docu&shy;ments</summary><div align="left">• [📥 Import](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importers_browser/config.json) · Your Docs & those with your comments<br>• [🔗 Plugin](https://plugins.archivebox.io/#googledocs) · Docs as Word, Slides as Power&#8203;Point, Drawings as SVG<br>• Save PDFs or export Docs as EPUB, HTML ZIP or Markdown.</div></details> |
-| Google Sheets | — | <details><summary>✅ Extract links & tabs</summary><div align="left">• [📥 Import](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importers_browser/config.json) · URLs from private sheets or [CSV feeds](https://plugins.archivebox.io/#importer_sheets)<br>• [🔗 Plugin](https://plugins.archivebox.io/#googledocs) · XLSX workbook, PDF & CSV per tab. Optional ODS & TSV.<br>• [Find links in formulas](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/parse_txt_urls/document_sources.py#L96-L180)</div></details> |
-| Google Alerts | — | [✅](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importer_rss/importer.py#L69-L103) Follow alerts to publisher URLs |
-| Google Drive, Dropbox & OneDrive | [✅](https://docs.readwise.io/changelog#june-19-2026) OneDrive via OneNote | <details><summary>✅ Files & folder ZIPs</summary><div align="left">• [🔗 Plugin](https://plugins.archivebox.io/#googledrive) · Drive & [Dropbox](https://plugins.archivebox.io/#dropbox) folder ZIPs<br>• [OneDrive Personal files](https://plugins.archivebox.io/#onedrive)</div></details> |
-| Microsoft 365, iCloud & iWork | [✅](https://docs.readwise.io/highlights/docs/exporting-highlights/onenote) OneNote export | <details><summary>✅ Files & videos</summary><div align="left">• [🔗 Plugin](https://plugins.archivebox.io/#microsoft365) · Office files, Share&#8203;Point previews, [iCloud files](https://plugins.archivebox.io/#iclouddrive) & [iWork PDFs](https://plugins.archivebox.io/#iwork)<br>• [Download SharePoint videos](https://github.com/yt-dlp/yt-dlp/blob/2026.12.12/yt_dlp/extractor/sharepoint.py).</div></details> |
-| Box, Next&#8203;cloud, ownCloud & Proton Drive | — | <details><summary>✅ Files & folders</summary><div align="left">• [Save shared files](https://plugins.archivebox.io/#box) & [folders](https://plugins.archivebox.io/#protondrive).<br>• [Download Box videos](https://github.com/yt-dlp/yt-dlp/blob/2026.12.12/yt_dlp/extractor/box.py).</div></details> |
-| MEGA & We&#8203;Transfer | — | <details><summary>✅ Files & ZIPs</summary><div align="left">• [MEGA files & folders](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/mega/on_Snapshot__53_mega.js#L83-L134) (opt-in).<br>• [WeTransfer downloads](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/wetransfer/on_Snapshot__53_wetransfer.js#L184-L229).</div></details> |
-| Figma, Canva & Miro | — | <details><summary>✅ Editable files & PDFs</summary><div align="left">• [🔗 Plugin](https://plugins.archivebox.io/#figma) · FIG files, [editable Office files](https://plugins.archivebox.io/#canva), [board backups](https://plugins.archivebox.io/#miro) & PDFs</div></details> |
-| Excali&#8203;draw, draw.io & tldraw | — | <details><summary>✅ Drawings & SVG</summary><div align="left">• [Excalidraw](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/excalidraw/on_Snapshot__53_excalidraw.js#L230-L251) & [tldraw](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/tldraw/on_Snapshot__53_tldraw.js#L120-L147) save editable files & SVG.<br>• [draw.io](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/drawio/on_Snapshot__53_drawio.js#L221-L258) exports SVG.</div></details> |
-| GitHub, GitLab, Bit&#8203;bucket, Gitea, Codeberg & Source&#8203;Hut | [✅](https://docs.readwise.io/changelog#december-4-2026) Read GitHub pages | <details><summary>✅ Repos & issues</summary><div align="left">• [ZIP a shallow clone](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/git/on_Snapshot__34_git.finite.bg.py#L309-L355) & its sub&#8203;modules.<br>• Save [GitHub issues & pull requests](https://github.com/kepano/defuddle/blob/0.19.13/src/extractors/github.ts#L16-L66) with comments.<br>• [Follow GitHub release feeds](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importer_rss/importer.py#L55-L108).</div></details> |
-| npm, PyPI, crates.io & Docker Hub | — | <details><summary>✅ Releases & files</summary><div align="left">• [Follow PyPI release feeds](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importer_rss/importer.py#L55-L108).<br>• [Releases](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/packageregistry/on_Snapshot__34_packageregistry.py#L245-L296) from npm, PyPI & crates.io.<br>• [Image layers](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/packageregistry/on_Snapshot__34_packageregistry.py#L145-L225) from Docker Hub.</div></details> |
-| Internet Archive | [✅](https://docs.readwise.io/changelog#november-27-2026) Read Wayback pages | <details><summary>✅ Wayback replays</summary><div align="left">• [Download public item files](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/archiveimport/on_Snapshot__34_archiveimport.py#L159-L264) or save a dated Wayback replay.<br>• [Submit a URL to Wayback](https://plugins.archivebox.io/#archivedotorg).<br>• [Download audio & video](https://github.com/yt-dlp/yt-dlp/blob/2026.12.12/yt_dlp/extractor/archiveorg.py).</div></details> |
-| Ghost&#8203;archive & Perma.cc | — | <details><summary>✅ Download recordings</summary><div align="left">• [Ghost&#8203;archive](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/archiveimport/on_Snapshot__34_archiveimport.py#L209-L315) · Original WARC<br>• Perma.cc · WACZ with an API key</div></details> |
-| Kagi, Brave, Exa & Duck&#8203;DuckGo | — | [✅](https://plugins.archivebox.io/#importer_search) Track search results |
-| ChatGPT | [✅](https://blog.readwise.io/update-dec2025/) Save chat high&#8203;lights | <details><summary>✅ Read con&shy;versations</summary><div align="left">• Save [questions & replies](https://github.com/kepano/defuddle/blob/0.19.13/src/extractors/_conversation.ts#L13-L41) from the open page.<br>• Match chat URLs with the [AI chats preset](https://github.com/ArchiveBox/archivebox-browser-extension/blob/966e6c81eb9a148f3c53e1ea2e30919a5214db53/src/lib/urlPresets.ts#L333-L339).</div></details> |
+| 🔖 Import book&#8203;marks | ✅ | ✅ |
+| 📥 Import posts & replies | — | ✅ |
+| ❤️ Import likes | — | ✅ |
+| 🧵 Read threads | ✅ | ✅ |
+| 💬 Expand quoted posts | — | ✅ |
+| 🎞️ Save post media | — | Photos & video |
+| 📋 Follow public Lists | ✅ | — |
+| 🔎 Save search results | — | Media |
+
+</details>
+
+<details open><summary>🌐 <strong>YouTube</strong></summary>
+
+| Action | [Readwise](https://docs.readwise.io/reader/docs/faqs/videos) | [Archive&#8203;Box](https://plugins.archivebox.io/#importer_rss) |
+| :--- | :---: | :---: |
+| 📺 Follow channels | ✅ | [RSS](https://plugins.archivebox.io/#importer_rss) |
+| 📁 Save playlists | — | [✅](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/ytdlp/config.json#L140-L155) |
+| 🕒 Watch Later | — | [Signed in](https://github.com/yt-dlp/yt-dlp/blob/master/yt_dlp/extractor/youtube/_redirect.py) |
+| 👍 Liked videos | — | [Signed in](https://github.com/yt-dlp/yt-dlp/blob/master/yt_dlp/extractor/youtube/_redirect.py) |
+| 🎬 Download videos | — | [Video & audio](https://plugins.archivebox.io/#ytdlp) |
+| 💬 Trans&#8203;cripts | ✅ | [✅](https://github.com/kepano/defuddle/blob/0.19.13/src/extractors/youtube.ts#L403-L425) |
+| ⏱️ Jump to playback | ✅ | [✅](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/ytdlp/templates/full.html#L165-L184) |
+| 📰 Community posts | ✅ | — |
+
+</details>
+
+<details><summary>🌐 <strong>Substack</strong></summary>
+
+| Action | [Readwise](https://docs.readwise.io/reader/docs/faqs/email-newsletters) | [Archive&#8203;Box](https://plugins.archivebox.io/#importer_rss) |
+| :--- | :---: | :---: |
+| 📡 New posts | RSS & email | RSS |
+| 📝 Substack Notes | — | ✅ |
+| 🎧 Podcasts & videos | — | ✅ |
+
+</details>
+
+<details><summary>🌐 <strong>Gmail &amp; email</strong></summary>
+
+| Action | [Readwise](https://docs.readwise.io/reader/docs/faqs/email-newsletters) | [Archive&#8203;Box](https://github.com/kepano/defuddle/blob/0.19.13/src/extractors/gmail.ts#L20-L87) |
+| :--- | :---: | :---: |
+| 📩 Read Gmail threads | — | [✅](https://github.com/kepano/defuddle/blob/0.19.13/src/extractors/gmail.ts#L20-L87) |
+| 📎 Read EML files | ✅ | [✅](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/email/on_Snapshot__66_email.js#L52-L209) |
+| 🔗 Save links by email | — | [Chat Bot](https://github.com/ArchiveBox/archivebox-chat-bot/blob/9aafa316d44974430b4efae2ca28cac370d62d51/archivebox_chat_bot/transports/email.py) |
+| 📨 Forward email | Feed or Library | — |
+
+</details>
+
+<details><summary>🌐 <strong>Notion &amp; Proton Docs</strong></summary>
+
+| Action | [Readwise](https://docs.readwise.io/changelog#october-23-2026) | [Archive&#8203;Box](https://plugins.archivebox.io/#notion) |
+| :--- | :---: | :---: |
+| 📄 Save Notion pages | ✅ | Public HTML |
+| 📥 Proton Docs exports | — | ✅ |
+| 📤 Export to Notion | High&#8203;lights | — |
+
+</details>
+
+<details><summary>🌐 <strong>arXiv, DOI, OpenAlex &amp; ORCID</strong></summary>
+
+| Action | [Readwise](https://addons.mozilla.org/en-US/firefox/addon/readwise-highlighter/) | [Archive&#8203;Box](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importer_rss/importer.py#L55-L108) |
+| :--- | :---: | :---: |
+| 📡 arXiv feeds | — | ✅ |
+| 📄 arXiv PDFs | ✅ | ✅ |
+| 🔗 Find PDFs by DOI | — | ✅ |
+| 📚 OpenAlex citations | — | ✅ |
+| 👤 ORCID links | — | ✅ |
+
+</details>
+
+<details><summary>🌐 <strong>Readwise Reader</strong></summary>
+
+| Action | [Readwise](https://docs.readwise.io/reader/docs/faqs/exporting) | [Archive&#8203;Box](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importer_readwise/importer.py#L33-L63) |
+| :--- | :---: | :---: |
+| 📥 Import Reader CSV | — | [✅](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importer_readwise/importer.py#L137-L201) |
+| 🔁 Scheduled API import | — | [✅](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importer_readwise/importer.py#L91-L112) |
+| 🏷️ Keep tags & dates | — | [✅](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importer_readwise/importer.py#L33-L63) |
+| 📤 Export Reader library | CSV, OPML, ZIP | — |
+
+</details>
+
+<details><summary>🌐 <strong>Kindle, Kobo, Apple Books &amp; Google Play Books</strong></summary>
+
+| Action | [Readwise](https://addons.mozilla.org/en-US/firefox/addon/readwise/) | Archive&#8203;Box |
+| :--- | :---: | :---: |
+| 📝 Import high&#8203;lights | ✅ | — |
+| 📨 Send articles to Kindle | ✅ | — |
+
+</details>
+
+<details><summary>🌐 <strong>Obsidian, Logseq &amp; Apple Notes</strong></summary>
+
+| Action | [Readwise](https://github.com/readwiseio/obsidian-readwise) | Archive&#8203;Box |
+| :--- | :---: | :---: |
+| 📝 Sync high&#8203;lights | ✅ | — |
+| 📄 Sync Obsidian articles | ✅ | — |
+| ✍️ Keep local edits | ✅ | — |
+
+</details>
+
+<details><summary>🌐 <strong>Pocket</strong></summary>
+
+| Action | [Readwise](https://docs.readwise.io/reader/docs/migrating-content) | [Archive&#8203;Box](https://plugins.archivebox.io/#parse_netscape_urls) |
+| :--- | :---: | :---: |
+| 📥 Import CSV | — | ✅ |
+| 📄 Import HTML | — | ✅ |
+| ⭐ JSON favorites | — | ✅ |
+| 📦 Import ZIP | ✅ | — |
+
+</details>
+
+<details><summary>🌐 <strong>Zapier</strong></summary>
+
+| Action | [Readwise](https://blog.readwise.io/update-dec2025/) | [Archive&#8203;Box](https://github.com/ArchiveBox/ArchiveBox/blob/2cb19c5a7a5d5be7f38bceb6a90c51f584d437ea/archivebox/api/webhook_actions.py#L269-L306) |
+| :--- | :---: | :---: |
+| ⚡ Trigger Zaps | Zapier app | Web&#8203;hooks |
+| 🖍️ High&#8203;light edits | ✅ | — |
+
+</details>
+
+<details><summary>🌐 <strong>Goodreads, StoryGraph &amp; Audible</strong></summary>
+
+| Action | [Readwise](https://docs.readwise.io/books/docs/faqs/imports-integrations) | [Archive&#8203;Box](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/parse_social_urls/on_Snapshot__72_parse_social_urls.py#L125-L135) |
+| :--- | :---: | :---: |
+| 📚 Import reading lists | ✅ | — |
+| ⭐ Story&#8203;Graph ratings | ✅ | — |
+| 📝 Post Goodreads reviews | ✅ | — |
+| 🔎 Find Goodreads links | — | ✅ |
+
+</details>
+
+<details><summary>🌐 <strong>Reddit</strong></summary>
+
+| Action | [Readwise](https://docs.readwise.io/changelog#december-4-2026) | [Archive&#8203;Box](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importers_browser/config.json) |
+| :--- | :---: | :---: |
+| 🔖 Import saved posts | — | ✅ |
+| 💬 Import saved comments | — | ✅ |
+| 📥 Your posts & replies | — | ✅ |
+| 🧵 Read replies | — | ✅ |
+| 🎥 Download video | — | ✅ |
+| 🖼️ Download galleries | — | ✅ |
+| 📡 Subreddit feeds | ✅ | ✅ |
+| 📰 Save posts | ✅ | ✅ |
+
+</details>
+
+<details><summary>🌐 <strong>Instagram</strong></summary>
+
+| Action | [Readwise](https://docs.readwise.io/changelog#december-4-2026) | [Archive&#8203;Box](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importers_browser/config.json) |
+| :--- | :---: | :---: |
+| 📥 Import account activity | — | Posts, likes, follows |
+| 📸 Save carousels | ✅ | ✅ |
+| 🎞️ Download Reels | — | ✅ |
+| 🕑 Stories & High&#8203;lights | — | ✅ |
+| 💬 Expand comments | — | ✅ |
+| 🎙️ Reel trans&#8203;cripts | ✅ | — |
+
+</details>
+
+<details><summary>🌐 <strong>Facebook</strong></summary>
+
+| Action | [Readwise](https://docs.readwise.io/changelog#july-25-2025) | [Archive&#8203;Box](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importers_browser/config.json) |
+| :--- | :---: | :---: |
+| 📥 Import account activity | — | Posts, photos, likes |
+| 💬 Expand comments | — | ✅ |
+| 📷 Save photos | — | ✅ |
+| 🎬 Download videos | — | ✅ |
+| 📰 Read posts | ✅ | ✅ |
+
+</details>
+
+<details><summary>🌐 <strong>Bluesky</strong></summary>
+
+| Action | [Readwise](https://docs.readwise.io/changelog#december-11-2026) | [Archive&#8203;Box](https://github.com/kepano/defuddle/blob/0.19.13/src/extractors/bluesky.ts) |
+| :--- | :---: | :---: |
+| 🧵 Read threads | — | ✅ |
+| 🎞️ Download videos | — | ✅ |
+| 📸 Save post media | — | Feeds, lists, likes |
+| 🌐 Multilingual replay | — | ✅ |
+| 📰 Save posts | ✅ | ✅ |
+
+</details>
+
+<details><summary>🌐 <strong>Pinterest, Flickr &amp; Imgur</strong></summary>
+
+| Action | Readwise | [Archive&#8203;Box](https://github.com/mikf/gallery-dl/blob/v1.32.22/gallery_dl/extractor/pinterest.py#L260-L359) |
+| :--- | :---: | :---: |
+| 📌 Pinterest pins | — | [Board sections](https://github.com/mikf/gallery-dl/blob/v1.32.22/gallery_dl/extractor/pinterest.py#L260-L359) |
+| ⭐ Flickr favorites | — | [✅](https://github.com/mikf/gallery-dl/blob/v1.32.22/gallery_dl/extractor/flickr.py#L214-L224) |
+| 🖼️ Imgur albums | — | [✅](https://github.com/mikf/gallery-dl/blob/v1.32.22/gallery_dl/extractor/imgur.py#L90-L125) |
+| 📽️ Download videos | — | [✅](https://github.com/yt-dlp/yt-dlp/blob/2026.12.12/yt_dlp/extractor/pinterest.py) |
+
+</details>
+
+<details><summary>🌐 <strong>Telegram &amp; WhatsApp</strong></summary>
+
+| Action | Readwise | [Archive&#8203;Box](https://plugins.archivebox.io/#telegram) |
+| :--- | :---: | :---: |
+| 📜 Scroll public channels | — | ✅ |
+| 💬 Posts & comments | — | ✅ |
+| 🎥 Telegram videos | — | ✅ |
+| 📣 WhatsApp updates | — | ✅ |
+
+</details>
+
+<details><summary>🌐 <strong>TikTok, Vimeo, Twitch &amp; SoundCloud</strong></summary>
+
+| Action | Readwise | [Archive&#8203;Box](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/ytdlp/on_Snapshot__31_ytdlp.finite.bg.py#L235-L291) |
+| :--- | :---: | :---: |
+| ❤️ TikTok favorites | — | ✅ |
+| 🎥 TikTok videos | — | ✅ |
+| 📡 Vimeo feeds | — | ✅ |
+| 🎮 Twitch downloads | — | ✅ |
+| 🎧 Sound&#8203;Cloud downloads | — | ✅ |
+
+</details>
+
+<details><summary>🌐 <strong>Hacker News, Discourse &amp; phpBB</strong></summary>
+
+| Action | [Readwise](https://docs.readwise.io/changelog#september-26-2025) | [Archive&#8203;Box](https://github.com/kepano/defuddle/blob/0.19.13/src/extractors/hackernews.ts) |
+| :--- | :---: | :---: |
+| 📰 Hacker News posts | Articles | [Threads & RSS](https://github.com/kepano/defuddle/blob/0.19.13/src/extractors/hackernews.ts) |
+| 💬 Discourse posts | — | [Threads & RSS](https://github.com/kepano/defuddle/blob/0.19.13/src/extractors/discourse.ts) |
+| 📥 phpBB threads | — | [✅](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importer_rss/importer.py#L55-L108) |
+| 📦 Export discussions | — | [WARC, JSONL, mbox](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/forumdl/on_Snapshot__33_forumdl.finite.bg.py#L82-L109) |
+
+</details>
+
+<details><summary>🌐 <strong>Amazon products</strong></summary>
+
+| Action | Readwise | [Archive&#8203;Box](https://github.com/yt-dlp/yt-dlp/blob/2026.12.12/yt_dlp/extractor/amazon.py#L17-L86) |
+| :--- | :---: | :---: |
+| 🎥 Product videos | — | ✅ |
+
+</details>
+
+<details><summary>🌐 <strong>IMDb, Rotten Tomatoes &amp; TheTVDB</strong></summary>
+
+| Action | [Readwise](https://docs.readwise.io/changelog#october-23-2026) | [Archive&#8203;Box](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/imdb/on_Snapshot__53_imdb.js#L6-L98) |
+| :--- | :---: | :---: |
+| 🎥 Film trailers | — | ✅ |
+| 🎬 Film & TV details | IMDb | ✅ |
+
+</details>
+
+<details><summary>🌐 <strong>Google Docs, Slides &amp; Drawings</strong></summary>
+
+| Action | [Readwise](https://docs.readwise.io/highlights/docs/exporting-highlights/notebooklm) | [Archive&#8203;Box](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importers_browser/config.json) |
+| :--- | :---: | :---: |
+| 📥 Import your Docs | — | ✅ |
+| 📝 Google Docs | — | DOCX, PDF, EPUB |
+| 🖥️ Google Slides | — | PPTX & PDF |
+| 🎨 Google Drawings | — | SVG & PDF |
+| 📤 Export to Docs | ✅ | — |
+
+</details>
+
+<details><summary>🌐 <strong>Google Sheets</strong></summary>
+
+| Action | Readwise | [Archive&#8203;Box](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importers_browser/config.json) |
+| :--- | :---: | :---: |
+| 🔗 Import sheet URLs | — | ✅ |
+| 🧮 Links in formulas | — | ✅ |
+| 📊 Workbook | — | XLSX, PDF, ODS |
+| 📄 In&shy;dividual tabs | — | CSV & TSV |
+
+</details>
+
+<details><summary>🌐 <strong>Google Alerts</strong></summary>
+
+| Action | Readwise | [Archive&#8203;Box](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importer_rss/importer.py#L69-L103) |
+| :--- | :---: | :---: |
+| 🔔 Follow alerts | — | Publisher URLs |
+
+</details>
+
+<details><summary>🌐 <strong>Google Drive, Dropbox &amp; OneDrive</strong></summary>
+
+| Action | [Readwise](https://docs.readwise.io/changelog#june-19-2026) | [Archive&#8203;Box](https://plugins.archivebox.io/#googledrive) |
+| :--- | :---: | :---: |
+| 📁 Google Drive | — | Folder ZIP |
+| 📂 Dropbox | — | Folder ZIP |
+| 📄 One&#8203;Drive files | — | ✅ |
+| 📓 One&#8203;Note sync | ✅ | — |
+
+</details>
+
+<details><summary>🌐 <strong>Microsoft 365, iCloud &amp; iWork</strong></summary>
+
+| Action | [Readwise](https://docs.readwise.io/highlights/docs/exporting-highlights/onenote) | [Archive&#8203;Box](https://plugins.archivebox.io/#microsoft365) |
+| :--- | :---: | :---: |
+| 📝 Office files | — | ✅ |
+| 📄 Share&#8203;Point previews | — | ✅ |
+| ☁️ iCloud files | — | ✅ |
+| 📑 iWork PDFs | — | ✅ |
+| 🎥 Share&#8203;Point videos | — | ✅ |
+| 📤 One&#8203;Note export | ✅ | — |
+
+</details>
+
+<details><summary>🌐 <strong>Box, Nextcloud, ownCloud &amp; Proton Drive</strong></summary>
+
+| Action | Readwise | [Archive&#8203;Box](https://plugins.archivebox.io/#box) |
+| :--- | :---: | :---: |
+| 📁 Shared folders | — | ✅ |
+| 🎞️ Box videos | — | ✅ |
+
+</details>
+
+<details><summary>🌐 <strong>MEGA &amp; WeTransfer</strong></summary>
+
+| Action | Readwise | [Archive&#8203;Box](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/mega/on_Snapshot__53_mega.js#L83-L134) |
+| :--- | :---: | :---: |
+| 📁 MEGA files & folders | — | Opt-in |
+| 📦 WeTransfer downloads | — | ✅ |
+
+</details>
+
+<details><summary>🌐 <strong>Figma, Canva &amp; Miro</strong></summary>
+
+| Action | Readwise | [Archive&#8203;Box](https://plugins.archivebox.io/#figma) |
+| :--- | :---: | :---: |
+| 🎨 Figma | — | [FIG](https://plugins.archivebox.io/#figma) |
+| 🖥️ Canva | — | [Office files](https://plugins.archivebox.io/#canva) |
+| 📋 Miro | — | [Board backup](https://plugins.archivebox.io/#miro) |
+| 📄 PDF export | — | ✅ |
+
+</details>
+
+<details><summary>🌐 <strong>Excalidraw, draw.io &amp; tldraw</strong></summary>
+
+| Action | Readwise | [Archive&#8203;Box](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/excalidraw/on_Snapshot__53_excalidraw.js#L230-L251) |
+| :--- | :---: | :---: |
+| 🖍️ Excalidraw | — | [Editable & SVG](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/excalidraw/on_Snapshot__53_excalidraw.js#L230-L251) |
+| 📐 draw.io | — | [SVG](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/drawio/on_Snapshot__53_drawio.js#L221-L258) |
+| ✏️ tldraw | — | [Editable & SVG](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/tldraw/on_Snapshot__53_tldraw.js#L120-L147) |
+
+</details>
+
+<details><summary>🌐 <strong>GitHub, GitLab, Bitbucket, Gitea, Codeberg &amp; SourceHut</strong></summary>
+
+| Action | [Readwise](https://docs.readwise.io/changelog#december-4-2026) | [Archive&#8203;Box](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/git/on_Snapshot__34_git.finite.bg.py#L309-L355) |
+| :--- | :---: | :---: |
+| 🗃️ Clone repos | — | [ZIP + submodules](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/git/on_Snapshot__34_git.finite.bg.py#L309-L355) |
+| 💬 Git&#8203;Hub issues & PRs | — | [With comments](https://github.com/kepano/defuddle/blob/0.19.13/src/extractors/github.ts#L16-L66) |
+| 📡 Git&#8203;Hub releases | — | [RSS](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importer_rss/importer.py#L55-L108) |
+| 📖 Save Git&#8203;Hub pages | ✅ | ✅ |
+
+</details>
+
+<details><summary>🌐 <strong>npm, PyPI, crates.io &amp; Docker Hub</strong></summary>
+
+| Action | Readwise | [Archive&#8203;Box](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importer_rss/importer.py#L55-L108) |
+| :--- | :---: | :---: |
+| 📡 PyPI feeds | — | [✅](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importer_rss/importer.py#L55-L108) |
+| 📦 Package releases | — | [npm, PyPI, crates.io](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/packageregistry/on_Snapshot__34_packageregistry.py#L245-L296) |
+| 🐳 Docker image layers | — | [✅](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/packageregistry/on_Snapshot__34_packageregistry.py#L145-L225) |
+
+</details>
+
+<details><summary>🌐 <strong>Internet Archive</strong></summary>
+
+| Action | [Readwise](https://docs.readwise.io/changelog#november-27-2026) | [Archive&#8203;Box](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/archiveimport/on_Snapshot__34_archiveimport.py#L159-L264) |
+| :--- | :---: | :---: |
+| 🕸️ Submit to Wayback | — | ✅ |
+| 🗓️ Read dated copies | ✅ | ✅ |
+| 🎧 Audio & video | — | ✅ |
+| 📦 Download item files | — | ✅ |
+
+</details>
+
+<details><summary>🌐 <strong>Ghostarchive &amp; Perma.cc</strong></summary>
+
+| Action | Readwise | [Archive&#8203;Box](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/archiveimport/on_Snapshot__34_archiveimport.py#L209-L315) |
+| :--- | :---: | :---: |
+| 📦 Ghostarchive | — | WARC |
+| 📦 Perma.cc | — | WACZ via API |
+
+</details>
+
+<details><summary>🌐 <strong>Kagi, Brave, Exa &amp; DuckDuckGo</strong></summary>
+
+| Action | Readwise | [Archive&#8203;Box](https://plugins.archivebox.io/#importer_search) |
+| :--- | :---: | :---: |
+| 🔍 Track search results | — | ✅ |
+
+</details>
+
+<details><summary>🌐 <strong>ChatGPT</strong></summary>
+
+| Action | [Readwise](https://blog.readwise.io/update-dec2025/) | [Archive&#8203;Box](https://github.com/kepano/defuddle/blob/0.19.13/src/extractors/_conversation.ts#L13-L41) |
+| :--- | :---: | :---: |
+| 💬 Save conversations | — | ✅ |
+| 🔍 Match chat URLs | — | AI chats preset |
+| 📝 Save high&#8203;lights | ✅ | — |
+
+</details>

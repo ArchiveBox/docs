@@ -2,68 +2,659 @@
 | :---: | :---: |
 | <img src="https://mymind.com/assets/uploads/external/how-to-make-a-moodboard-with-mymind-1.png.webp" alt="mymind color search" width="420"> | <img src="https://archivebox.io/screenshots/snapshots-grid-desktop.png" alt="ArchiveBox screenshot grid" width="420"> |
 
+<details open><summary>📑 <strong>Save browser tabs</strong></summary>
+
 | Feature | [mymind](https://mymind.com/) | [Archive&#8203;Box](https://github.com/ArchiveBox/ArchiveBox) |
 | :--- | :---: | :---: |
-| 📑 **Save browser tabs** | <details><summary>✅ Current tab</summary><div align="left">• [Save the open page, selected text or an image](https://mymind.com/browser-extensions).</div></details> | <details><summary>✅ One tab, all tabs & auto-save by URL</summary><div align="left">• [Save the current tab or the whole window](https://github.com/ArchiveBox/archivebox-browser-extension/blob/966e6c81eb9a148f3c53e1ea2e30919a5214db53/src/lib/actionMenu.ts#L51-L89). Optionally close saved tabs.<br>• [Auto-save URLs](https://github.com/ArchiveBox/archivebox-browser-extension/blob/966e6c81eb9a148f3c53e1ea2e30919a5214db53/entrypoints/background.ts#L808-L892) by [domain, path or regex](https://github.com/ArchiveBox/archivebox-browser-extension/blob/966e6c81eb9a148f3c53e1ea2e30919a5214db53/src/lib/siteRules.ts#L13-L69).<br>• Use [presets](https://github.com/ArchiveBox/archivebox-browser-extension/blob/966e6c81eb9a148f3c53e1ea2e30919a5214db53/src/lib/urlPresets.ts#L44-L76) for social posts, videos & more.</div></details> |
-| 💾 **Keep a page copy** | <details><summary>✅ Open tab</summary><div align="left">• Save [signed-in pages](https://mymind.helpscoutdocs.com/article/76-paywall-and-login-screens) with a [screen&#8203;shot](https://mymind.helpscoutdocs.com/article/61-what-type-of-things-can-i-save).<br>• Keep [article backups](https://mymind.com/pricing) for reading.</div></details> | <details><summary>✅ Open tab</summary><div align="left">• Upload [Single&#8203;File HTML](https://github.com/ArchiveBox/archivebox-browser-extension/blob/966e6c81eb9a148f3c53e1ea2e30919a5214db53/entrypoints/background.ts#L635-L663) with the Single&#8203;File extension.<br>• Save [MHTML](https://github.com/ArchiveBox/archivebox-browser-extension/blob/966e6c81eb9a148f3c53e1ea2e30919a5214db53/entrypoints/background.ts#L514-L550) in Chrome or Edge & [visible or full-page PNGs](https://github.com/ArchiveBox/archivebox-browser-extension/blob/966e6c81eb9a148f3c53e1ea2e30919a5214db53/entrypoints/background.ts#L404-L454).<br>• Choose which files to [keep locally or upload](https://raw.githubusercontent.com/ArchiveBox/docs/master/screenshots/browser-extension/capture.png).<br>• Use [Snapshot Again](https://github.com/ArchiveBox/ArchiveBox/blob/2cb19c5a7a5d5be7f38bceb6a90c51f584d437ea/archivebox/core/admin_snapshots.py#L2129-L2156) to keep another version of a URL.</div></details> |
-| 📖 **Read without page clutter** | [✅](https://mymind.helpscoutdocs.com/article/67-how-reading-mode-works) Reading Mode (Master&#8203;mind) | [✅](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/defuddle/on_Snapshot__66_defuddle.py#L114-L167) Article view |
-| 📝 **Add notes** | [✅](https://mymind.helpscoutdocs.com/article/49-using-mymind-as-a-notes-app) Card & linked notes | <details><summary>✅ Pages & crawls</summary><div align="left">• Add a [note when saving URLs](https://github.com/ArchiveBox/ArchiveBox/blob/2cb19c5a7a5d5be7f38bceb6a90c51f584d437ea/archivebox/core/views.py#L2696-L2767) or attach it to a [schedule](https://github.com/ArchiveBox/ArchiveBox/blob/2cb19c5a7a5d5be7f38bceb6a90c51f584d437ea/archivebox/crawls/admin.py#L1330-L1352).<br>• Keep [notes on individual snapshots](https://github.com/ArchiveBox/ArchiveBox/blob/2cb19c5a7a5d5be7f38bceb6a90c51f584d437ea/archivebox/core/models.py#L4186-L4195) via the Python API.</div></details> |
-| 🎬 **Save media** | <details><summary>✅ Links & uploads</summary><div align="left">• Save media URLs or [upload videos](https://mymind.helpscoutdocs.com/article/42-video-types-supported-in-mymind) on Master&#8203;mind.</div></details> | <details><summary>✅ Links & uploads</summary><div align="left">• [Attach files to a snapshot](https://github.com/ArchiveBox/ArchiveBox/blob/2cb19c5a7a5d5be7f38bceb6a90c51f584d437ea/archivebox/api/v1_core.py#L602-L645) via the API.<br>• Download [video, audio & captions](https://plugins.archivebox.io/#ytdlp).<br>• Keep [podcast episodes](https://plugins.archivebox.io/#podcast_archiver) & [image galleries](https://plugins.archivebox.io/#gallerydl).</div></details> |
-| 🎨 **Extract a color palette** | [✅](https://mymind.helpscoutdocs.com/article/52-saving-and-finding-color-palettes-in-mymind) Hex codes | ❌ |
-| 📂 **Organize the library** | [✅](https://mymind.com/pricing) Tags & Spaces | <details><summary>✅ Folders & tags</summary><div align="left">• [Group pages in nested folders](https://archivebox.io/screenshots/#nested-snapshot-folders).<br>• Tag a page ⭐ to add it to [Favorites](https://github.com/ArchiveBox/ArchiveBox/blob/2cb19c5a7a5d5be7f38bceb6a90c51f584d437ea/archivebox/core/migrations/0069_default_smart_folders.py#L33-L44).</div></details> |
-| 🔎 **Search saved pages** | <details><summary>✅</summary><div align="left">• Find [objects, colors & brands](https://mymind.helpscoutdocs.com/article/48-using-search) or text in screen&#8203;shots and hand&#8203;writing.<br>• Search from the address bar or find similar images with [Same Vibe](https://mymind.com/pricing).<br>• Describe [an image in words](https://mymind.helpscoutdocs.com/article/126-vibe-search).</div></details> | <details><summary>✅</summary><div align="left">• Search titles, URLs, page text & [scans with OCR](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/liteparse/config.json#L148-L152).<br>• Enable the [Word2Vec plugin](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/search_backend_word2vec/config.json#L86-L101) for local semantic search using `similar:` with MiniLM or a custom model.<br>• **&lt;100 ms** on a 1.5 TB archive stored in S3.</div></details> |
-| 🎛️ **Group new matches** | <details><summary>✅ Smart Spaces</summary><div align="left">• Combine [color, object, site & date](https://mymind.helpscoutdocs.com/article/48-using-search).<br>• Combine terms with [AND, OR & ex&shy;clusions](https://mymind.helpscoutdocs.com/article/116-advanced-searches-and-queries). Save a [Space](https://mymind.helpscoutdocs.com/article/46-how-to-use-spaces) that updates auto&shy;matically.</div></details> | <details><summary>✅ Smart Folders</summary><div align="left">• Filter by tag, domain, file type, links or [successful plugin](https://github.com/ArchiveBox/ArchiveBox/blob/2cb19c5a7a5d5be7f38bceb6a90c51f584d437ea/archivebox/search/language.py#L45-L63).<br>• Combine [Django lookups](https://github.com/ArchiveBox/ArchiveBox/blob/2cb19c5a7a5d5be7f38bceb6a90c51f584d437ea/archivebox/core/smart_folders.py#L17-L66) on related records with nested `AND`, `OR` & `~`.<br>• Save filters as a [Smart Folder](https://archivebox.io/screenshots/#smart-folder-rule-editor).</div></details> |
-| ✨ **Auto-tag & sum&shy;marize** | <details><summary>✅</summary><div align="left">• Tag [images & PDFs](https://mymind.com/pricing) auto&shy;matically.<br>• Summarize articles & PDFs.</div></details> | <details><summary>✅</summary><div align="left">• Enable [automatic tags](https://archivebox.io/screenshots/#snapshot-view-automatic-tags) & [summaries](https://archivebox.io/screenshots/#snapshot-view-automatic-summary).<br>• Choose the model & prompt for each.</div></details> |
-| 🤖 **Manage the library with AI** | [✅](https://mymind.helpscoutdocs.com/article/108-api-and-mcp-extensions) MCP | <details><summary>✅ Agent & MCP</summary><div align="left">• [Use MCP](https://github.com/ArchiveBox/ArchiveBox/blob/2cb19c5a7a5d5be7f38bceb6a90c51f584d437ea/archivebox/mcp/server.py#L420-L451) to run the Archive&#8203;Box CLI.<br>• Ask the [Archive&#8203;Box Agent](https://archivebox.io/screenshots/#ai-agent) to schedule a crawl or tag pages.</div></details> |
-| 📥 **Import in bulk** | [✅](https://mymind.helpscoutdocs.com/article/108-api-and-mcp-extensions) API & MCP | <details><summary>✅ API & MCP</summary><div align="left">• [Submit URLs via MCP](https://github.com/ArchiveBox/ArchiveBox/blob/2cb19c5a7a5d5be7f38bceb6a90c51f584d437ea/archivebox/mcp/server.py#L433-L521) or the API.<br>• Import book&#8203;mark HTML, CSV, JSON, JSONL & [RSS](https://plugins.archivebox.io/#importer_rss).<br>• Read [Safari ZIPs, book&#8203;marks & browser history](https://github.com/ArchiveBox/archivebox-browser-extension/blob/966e6c81eb9a148f3c53e1ea2e30919a5214db53/src/lib/browserData.ts#L20-L138).<br>• Schedule [account imports](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importers_browser/config.json#L91-L129) for Reddit saves or X book&#8203;marks.<br>• Ask the [Agent](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/opencode/create_importer_prompt.md) to write & repair a custom importer.</div></details> |
-| ⚡ **Automate saves** | [✅](https://mymind.helpscoutdocs.com/article/108-api-and-mcp-extensions) API work&#8203;flows | <details><summary>✅ API & rules</summary><div align="left">• Trigger on [any event on any regis&shy;tered model](https://github.com/ArchiveBox/ArchiveBox/blob/2cb19c5a7a5d5be7f38bceb6a90c51f584d437ea/archivebox/api/webhook_events.py#L246-L266), like tag & folder edits.<br>• Send a webhook or run [Python, shell or CLI](https://archivebox.io/screenshots/#rule-scripts).<br>• [Check a saved search](https://github.com/ArchiveBox/ArchiveBox/blob/2cb19c5a7a5d5be7f38bceb6a90c51f584d437ea/archivebox/api/snapshot_rules.py#L15-L97) peri&shy;odically & recrawl matches.</div></details> |
-| 🕸️ **Follow links on a crawl** | — | <details><summary>✅ Up to 4 hops</summary><div align="left">• Start from [a site or sitemap](https://archivebox.io/screenshots/#domain-capture-options) and limit URLs, time or size.<br>• Discover links in [Word files & spread&#8203;sheets](https://plugins.archivebox.io/#parse_txt_urls).</div></details> |
-| 🗣️ **Control the browser with AI** | — | <details><summary>✅ Plain English</summary><div align="left">• Configure a model & prompt for [Stagehand](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/stagehand/README.md) or [browser-harness](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/browserharness/README.md).<br>• “Expand all replies before saving this page.”</div></details> |
-| 💻 **Run custom browser scripts** | — | <details><summary>✅ Play&#8203;wright & Puppeteer</summary><div align="left">• [Scroll & expand sections](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/infiniscroll/on_Snapshot__45_infiniscroll.js), [block ads](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/ublock/on_Snapshot__12_ublock.daemon.bg.js) & [dismiss popups](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/modalcloser/on_Snapshot__15_modalcloser.daemon.bg.js).<br>• Run your own [Play&#8203;wright](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/playwright/on_Snapshot__31_playwright.js#L32-L66) or [Puppeteer](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/puppeteer/on_Snapshot__31_puppeteer.js#L30-L51) script in the open tab.<br>• Run [Browser&#8203;trix behaviors](https://github.com/webrecorder/browsertrix-behaviors/blob/v0.16.0/README.md#use-puppeteer) in a hook.</div></details> |
-| 🛠️ **Add capture plugins** | — | <details><summary>✅ 100+ plugins</summary><div align="left">• Pick [what to run](https://github.com/ArchiveBox/ArchiveBox/blob/2cb19c5a7a5d5be7f38bceb6a90c51f584d437ea/archivebox/core/forms.py#L276-L336) for each crawl.<br>• Browse [plugins](https://plugins.archivebox.io/) for import, capture & indexing.</div></details> |
-| 🧾 **Proof of capture time** | — | [✅](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/opentimestamps/on_Snapshot__99_opentimestamps.py#L75-L165) Open&#8203;Time&#8203;stamps |
-| 🌎 **Share saved pages** | [✅](https://mymind.helpscoutdocs.com/article/86-why-cant-i-share-spaces) Links & files | <details><summary>✅ Links & static sites</summary><div align="left">• Keep captures private, share by link or publish them.<br>• Export a [browsable website](https://archivebox.io/screenshots/#static-site-export) with local links.</div></details> |
-| 📤 **Export a collection** | <details><summary>✅</summary><div align="left">• [Download CSV, images & PDFs](https://mymind.helpscoutdocs.com/article/18-can-i-export).</div></details> | <details><summary>✅</summary><div align="left">• Export [filtered results](https://archivebox.io/screenshots/#current-view-export-menu) as CSV, JSONL or RSS, or [URLs as TXT](https://github.com/ArchiveBox/ArchiveBox/blob/2cb19c5a7a5d5be7f38bceb6a90c51f584d437ea/archivebox/core/exports.py#L417-L421).<br>• Export [JSON](https://github.com/ArchiveBox/archivebox-browser-extension/blob/966e6c81eb9a148f3c53e1ea2e30919a5214db53/src/lib/downloads.ts#L69-L124) or [ZIP the browser files](https://github.com/ArchiveBox/archivebox-browser-extension/blob/966e6c81eb9a148f3c53e1ea2e30919a5214db53/src/options/OptionsApp.tsx#L1421-L1461).<br>• Download a [static HTML ZIP](https://archivebox.io/screenshots/#static-export-internal-navigation) with local links.<br>• Combine [existing WACZ record&#8203;ings](https://github.com/ArchiveBox/ArchiveBox/blob/2cb19c5a7a5d5be7f38bceb6a90c51f584d437ea/archivebox/domains/wacz.py#L115-L130) for replay.</div></details> |
-| 📱 **Save on iOS & Android** | [✅](https://mymind.com/) | <details><summary>✅</summary><div align="left">• [iOS](https://github.com/ArchiveBox/ios-archivebox/blob/81c1ae1cad018113a3504ffdc0451fc2d04db61e/ShareExtension/ShareModel.swift#L137-L183) & [Android](https://github.com/ArchiveBox/android-archivebox/blob/091e7a23ce9ee3f69f3b9cdc61f738dd32dc2e78/app/src/main/java/io/archivebox/app/data/ArchiveApi.kt#L196-L210) share sheets.<br>• [Save & search with Apple Shortcuts](https://github.com/ArchiveBox/ios-archivebox/blob/81c1ae1cad018113a3504ffdc0451fc2d04db61e/App/ArchiveBoxIntents.swift#L8-L48).</div></details> |
-| 🔌 **Connect other apps** | [✅](https://mymind.helpscoutdocs.com/article/108-api-and-mcp-extensions) API & MCP | [✅](https://github.com/ArchiveBox/ArchiveBox/blob/2cb19c5a7a5d5be7f38bceb6a90c51f584d437ea/archivebox/mcp/server.py#L433-L521) API, CLI & MCP |
-| 🖥️ **Hosting** | [✅](https://mymind.com/) Cloud | <details><summary>✅ Self-hosted</summary><div align="left">• Keep files on [disk, NAS or SFTP](https://github.com/ArchiveBox/ArchiveBox/wiki/Setting-Up-Storage).<br>• Use S3, Azure or Google Cloud Storage.</div></details> |
+| 📑 Current tab | ✅ | ✅ |
+| 🖱️ Right-click save | Link, image, text | Page |
+| 📚 All tabs | — | ✅ |
+| ⚡ Auto-save by URL | — | Domain, path, regex |
+| 🎛️ URL presets | — | ✅ |
+
+</details>
+
+<details open><summary>💾 <strong>Keep a page copy</strong></summary>
+
+| Feature | [mymind](https://mymind.helpscoutdocs.com/article/76-paywall-and-login-screens) | [Archive&#8203;Box](https://github.com/ArchiveBox/archivebox-browser-extension/blob/966e6c81eb9a148f3c53e1ea2e30919a5214db53/entrypoints/background.ts#L635-L663) |
+| :--- | :---: | :---: |
+| 🔐 Open signed-in tab | ✅ | ✅ |
+| 📰 Article copy | ✅ | ✅ |
+| 📸 Screen&#8203;shots | ✅ | ✅ |
+| 📄 Stand&shy;alone HTML | — | Single&#8203;File & MHTML |
+| 🗓️ Save same URL | Move up, merge tags | Snapshot Again |
+| 🧾 Timestamp proof | — | [Open&#8203;Time&#8203;stamps](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/opentimestamps/on_Snapshot__99_opentimestamps.py#L75-L165) |
+
+</details>
+
+<details><summary>📖 <strong>Read without page clutter</strong></summary>
+
+| Feature | [mymind](https://mymind.helpscoutdocs.com/article/67-how-reading-mode-works) | [Archive&#8203;Box](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/defuddle/on_Snapshot__66_defuddle.py#L114-L167) |
+| :--- | :---: | :---: |
+| 📖 Article view | Reading Mode (Master&#8203;mind) | ✅ |
+| 🖍️ Save high&#8203;lights & quotes | ✅ | — |
+| 📚 Track unread articles | ✅ | — |
+
+</details>
+
+<details><summary>📝 <strong>Add notes</strong></summary>
+
+| Feature | [mymind](https://mymind.helpscoutdocs.com/article/49-using-mymind-as-a-notes-app) | [Archive&#8203;Box](https://github.com/ArchiveBox/ArchiveBox/blob/2cb19c5a7a5d5be7f38bceb6a90c51f584d437ea/archivebox/core/views.py#L2696-L2767) |
+| :--- | :---: | :---: |
+| 📝 Notes when saving | ✅ | ✅ |
+| 📄 Notes per page | Card notes | Python API |
+| 🔗 Linked notes | Mind Links | — |
+| ☑️ Markdown & checklists | ✅ | — |
+| 🗓️ Schedule notes | — | ✅ |
+
+</details>
+
+<details><summary>🎬 <strong>Save media</strong></summary>
+
+| Feature | [mymind](https://mymind.helpscoutdocs.com/article/19-what-files-do-you-support) | [Archive&#8203;Box](https://github.com/ArchiveBox/ArchiveBox/blob/2cb19c5a7a5d5be7f38bceb6a90c51f584d437ea/archivebox/api/v1_core.py#L602-L645) |
+| :--- | :---: | :---: |
+| 🔗 Media links | ✅ | ✅ |
+| 📤 File uploads | Images, PDFs, Markdown | Files |
+| 🎬 Video | 500 MB uploads (Master&#8203;mind) | Downloads & captions |
+| 🎧 Audio | Research Labs | Downloads & podcasts |
+| 🖼️ Gallery downloads | — | ✅ |
+
+</details>
+
+<details><summary>🎨 <strong>Extract a color palette</strong></summary>
+
+| Feature | [mymind](https://mymind.helpscoutdocs.com/article/52-saving-and-finding-color-palettes-in-mymind) | Archive&#8203;Box |
+| :--- | :---: | :---: |
+| 🎨 Colors from images | Hex codes | ❌ |
+| 🖌️ Create palette cards | From hex codes | — |
+
+</details>
+
+<details><summary>📂 <strong>Organize the library</strong></summary>
+
+| Feature | [mymind](https://mymind.helpscoutdocs.com/article/46-how-to-use-spaces) | [Archive&#8203;Box](https://github.com/ArchiveBox/ArchiveBox/pull/1950) |
+| :--- | :---: | :---: |
+| 🏷️ Edit tags | ✅ | ✅ |
+| 📂 Group pages | Spaces | Nested folders |
+| ⭐ Favorites | Top of Mind | ⭐ tag |
+| 🔀 Merge tags | iOS Research Labs | ✅ |
+| 📋 Track progress | Read, watch, buy | — |
+
+</details>
+
+<details><summary>🗂️ <strong>Browse the library</strong></summary>
+
+| Feature | [mymind](https://mymind.helpscoutdocs.com/article/47-smart-bookmarking) | [Archive&#8203;Box](https://archivebox.io/screenshots/#snapshots-grid) |
+| :--- | :---: | :---: |
+| 🖼️ Grid | ✅ | ✅ |
+| 📋 Card layouts | Books, recipes, products | Articles, PDFs, videos |
+| 🖌️ Custom thumb&shy;nails | ✅ | — |
+| 🎲 Rediscover saves | Serendipity | — |
+| 🕸️ Page link graph | — | ✅ |
+
+</details>
+
+<details><summary>🗃️ <strong>Bulk actions</strong></summary>
+
+| Feature | [mymind](https://mymind.helpscoutdocs.com/article/39-tagging-or-deleting-multiple-cards-at-once-bulk-editing-cards) | [Archive&#8203;Box](https://github.com/ArchiveBox/ArchiveBox/blob/cf444adfa4d333a89410a6ab817f879b9f7c01f9/archivebox/core/admin_snapshots.py#L881-L893) |
+| :--- | :---: | :---: |
+| 🏷️ Bulk tag, group & delete | ✅ | ✅ |
+| 🗑️ Restore from Trash | 30 days | — |
+| 🔐 Change access | — | ✅ |
+| 🔄 Retry failed captures | — | ✅ |
+
+</details>
+
+<details><summary>🔎 <strong>Search saved pages</strong></summary>
+
+| Feature | [mymind](https://mymind.helpscoutdocs.com/article/48-using-search) | [Archive&#8203;Box](https://github.com/ArchiveBox/ArchiveBox/blob/cf444adfa4d333a89410a6ab817f879b9f7c01f9/archivebox/search/interpreter.py) |
+| :--- | :---: | :---: |
+| 🔎 Text search | Keywords & PDF summaries | Full text |
+| 📸 OCR | ✅ | ✅ |
+| 💡 Related pages | Same Vibe | <details><summary>✅ Word2Vec</summary>[MiniLM, Browser&#8203;Vec or custom](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/search_backend_word2vec/config.json#L86-L109)</details> |
+| ⚡ Search 1.5 TB on S3 | — | &lt;100 ms |
+
+</details>
+
+<details><summary>🎛️ <strong>Group new matches</strong></summary>
+
+| Feature | [mymind](https://mymind.helpscoutdocs.com/article/48-using-search) | [Archive&#8203;Box](https://github.com/ArchiveBox/ArchiveBox/blob/cf444adfa4d333a89410a6ab817f879b9f7c01f9/archivebox/search/language.py#L114-L234) |
+| :--- | :---: | :---: |
+| 📅 Dates, tags & sites | ✅ | ✅ |
+| 🎛️ Advanced filters | Colors, objects, com&shy;pletion | Files, links, owner |
+| 🧮 Boolean logic | AND, OR, ex&shy;clusions | Nested AND, OR, ~ |
+| 🗄️ Django lookups | — | <details><summary>✅</summary>[Related fields](https://github.com/ArchiveBox/ArchiveBox/blob/cf444adfa4d333a89410a6ab817f879b9f7c01f9/archivebox/search/language.py#L114-L234)<br>JSON keys<br>Plugin results</details> |
+| 📂 Saved searches | Smart Spaces | Smart Folders |
+
+</details>
+
+<details><summary>✨ <strong>Auto-tag &amp; summarize</strong></summary>
+
+| Feature | [mymind](https://mymind.com/pricing) | [Archive&#8203;Box](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/autotag/on_Snapshot__85_autotag.py#L75-L103) |
+| :--- | :---: | :---: |
+| 🏷️ Automatic tags | ✅ | ✅ |
+| 📝 Article summaries | ✅ | ✅ |
+| ✏️ Refresh edited notes | ✅ | — |
+| 🎛️ Custom prompts | — | Tags & summaries |
+| 🌐 Tag language & style | — | ✅ |
+
+</details>
+
+<details><summary>🤖 <strong>Manage the library with AI</strong></summary>
+
+| Feature | [mymind](https://mymind.helpscoutdocs.com/article/108-api-and-mcp-extensions) | [Archive&#8203;Box](https://github.com/ArchiveBox/ArchiveBox/blob/cf444adfa4d333a89410a6ab817f879b9f7c01f9/archivebox/mcp/server.py#L420-L451) |
+| :--- | :---: | :---: |
+| 🤖 MCP | ✅ | ✅ |
+| 🔎 Search with AI | ✅ | ✅ |
+| 📝 Edit with AI | ✅ | ✅ |
+| 💬 Assistant | Claude, ChatGPT, local agents | Archive&#8203;Box Agent |
+| 📱 iOS share sheet tasks | — | ✅ |
+
+</details>
+
+<details><summary>📥 <strong>Import in bulk</strong></summary>
+
+| Feature | [mymind](https://mymind.helpscoutdocs.com/article/19-what-files-do-you-support) | [Archive&#8203;Box](https://github.com/ArchiveBox/ArchiveBox/blob/cf444adfa4d333a89410a6ab817f879b9f7c01f9/archivebox/api/v1_crawls.py#L120-L158) |
+| :--- | :---: | :---: |
+| 🔌 Add via API | ✅ | ✅ |
+| 🤖 Add via MCP | ✅ | ✅ |
+| 📥 File imports | Bulk uploads (Master&#8203;mind) | HTML, CSV, JSON, JSONL |
+| 👥 Scheduled imports | — | Accounts, RSS, Sheets |
+| 🧩 AI-written importers | — | ✅ |
+
+</details>
+
+<details><summary>⚡ <strong>Automate saves</strong></summary>
+
+| Feature | [mymind](https://mymind.helpscoutdocs.com/article/108-api-and-mcp-extensions) | [Archive&#8203;Box](https://github.com/ArchiveBox/ArchiveBox/blob/cf444adfa4d333a89410a6ab817f879b9f7c01f9/archivebox/api/webhook_events.py#L246-L266) |
+| :--- | :---: | :---: |
+| 🔌 API workflows | ✅ | ✅ |
+| ⚡ Event triggers | — | <details><summary>✅ Any event</summary>[Any regis&shy;tered model](https://github.com/ArchiveBox/ArchiveBox/blob/cf444adfa4d333a89410a6ab817f879b9f7c01f9/archivebox/api/webhook_events.py#L246-L266)</details> |
+| 🗓️ Schedule searches | — | ✅ |
+| 📡 Outgoing web&#8203;hooks | — | ✅ |
+| 💻 Run commands | — | [Python, shell, CLI](https://github.com/ArchiveBox/ArchiveBox/wiki/Rules-Engine) |
+
+</details>
+
+<details><summary>🕸️ <strong>Follow links on a crawl</strong></summary>
+
+| Feature | mymind | [Archive&#8203;Box](https://github.com/ArchiveBox/ArchiveBox/blob/cf444adfa4d333a89410a6ab817f879b9f7c01f9/archivebox/core/admin_snapshots.py#L2126-L2187) |
+| :--- | :---: | :---: |
+| 🔗 Follow links | — | Up to 4 hops |
+| 🧮 Crawl limits | — | Pages, time, size |
+| 🎯 Allow & deny URLs | — | Domain, path, regex |
+| 🗂️ Presets & URL tests | — | ✅ |
+| ✏️ Edit ex&shy;clusions mid-crawl | — | [✅](https://github.com/ArchiveBox/ArchiveBox/blob/cf444adfa4d333a89410a6ab817f879b9f7c01f9/archivebox/crawls/admin.py#L663-L679) |
+
+</details>
+
+<details><summary>🗣️ <strong>Control the browser with AI</strong></summary>
+
+| Feature | mymind | [Archive&#8203;Box](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/stagehand/README.md) |
+| :--- | :---: | :---: |
+| 💬 Plain English prompts | — | ✅ |
+| 🧰 Browser tools | — | <details><summary>✅</summary>[Stagehand](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/stagehand/README.md)<br>[browser-harness](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/browserharness/README.md)</details> |
+| 🧠 Choose model | — | ✅ |
+
+</details>
+
+<details><summary>💻 <strong>Run custom browser scripts</strong></summary>
+
+| Feature | mymind | [Archive&#8203;Box](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/infiniscroll/on_Snapshot__45_infiniscroll.js) |
+| :--- | :---: | :---: |
+| 💻 Custom scripts | — | Play&#8203;wright & Puppeteer |
+| 🧩 Browser&#8203;trix behaviors | — | [Via hook](https://github.com/webrecorder/browsertrix-behaviors/blob/v0.16.0/README.md#use-puppeteer) |
+| 📜 Scroll & expand | — | ✅ |
+| 🚫 Block ads & popups | — | ✅ |
+
+</details>
+
+<details><summary>🛠️ <strong>Add capture plugins</strong></summary>
+
+| Feature | mymind | [Archive&#8203;Box](https://github.com/ArchiveBox/ArchiveBox/blob/2cb19c5a7a5d5be7f38bceb6a90c51f584d437ea/archivebox/core/forms.py#L276-L336) |
+| :--- | :---: | :---: |
+| 🧩 Plugin library | — | 100+ plugins |
+| 🛠️ Import, capture & index | — | ✅ |
+| 🎛️ Choose per crawl | — | ✅ |
+
+</details>
+
+<details><summary>🌎 <strong>Share saved pages</strong></summary>
+
+| Feature | [mymind](https://mymind.helpscoutdocs.com/article/86-why-cant-i-share-spaces) | [Archive&#8203;Box](https://github.com/ArchiveBox/ArchiveBox/blob/cf444adfa4d333a89410a6ab817f879b9f7c01f9/archivebox/core/permissions.py) |
+| :--- | :---: | :---: |
+| 🔗 Share links | ✅ | ✅ |
+| 📄 Share files | ✅ | ✅ |
+| 📡 Publish RSS | — | ✅ |
+| 🌐 Publish static site | — | ✅ |
+
+</details>
+
+<details><summary>📤 <strong>Export a collection</strong></summary>
+
+| Feature | [mymind](https://mymind.helpscoutdocs.com/article/18-can-i-export) | [Archive&#8203;Box](https://github.com/ArchiveBox/ArchiveBox/blob/cf444adfa4d333a89410a6ab817f879b9f7c01f9/archivebox/core/exports.py#L355-L434) |
+| :--- | :---: | :---: |
+| 📋 CSV | Links, quotes, notes, high&#8203;lights | Selection or search |
+| 📦 Download files | Images & PDFs | Browser files & HTML |
+| 📡 Filtered RSS | — | ✅ |
+| 📄 Other formats | — | JSON, JSONL, TXT |
+| ⏪ WACZ col&shy;lection | — | ✅ |
+
+</details>
+
+<details><summary>📱 <strong>Save on iOS &amp; Android</strong></summary>
+
+| Feature | [mymind](https://mymind.helpscoutdocs.com/article/31-how-to-save-something-to-mymind-on-mobile) | [Archive&#8203;Box](https://github.com/ArchiveBox/ios-archivebox/blob/81c1ae1cad018113a3504ffdc0451fc2d04db61e/ShareExtension/ShareModel.swift#L46-L142) |
+| :--- | :---: | :---: |
+| 📱 iOS & Android | ✅ | ✅ |
+| 📤 Share links | ✅ | ✅ |
+| 🏷️ Tag on save | ✅ | ✅ |
+| 🔎 iOS search | Spotlight (Research Labs) | Apple Shortcuts |
+| 🎛️ Choose server & depth | — | ✅ |
+
+</details>
+
+<details><summary>🔌 <strong>Connect other apps</strong></summary>
+
+| Feature | [mymind](https://mymind.helpscoutdocs.com/article/108-api-and-mcp-extensions) | [Archive&#8203;Box](https://github.com/ArchiveBox/ArchiveBox/blob/cf444adfa4d333a89410a6ab817f879b9f7c01f9/archivebox/api/v1_api.py) |
+| :--- | :---: | :---: |
+| 🔌 API | ✅ | ✅ |
+| 🤖 MCP | ✅ | ✅ |
+| 💻 CLI | — | JSONL |
+| 💬 Chat & email | API & forwarding | Archive&#8203;Box Chat Bot |
+
+</details>
+
+<details><summary>🔐 <strong>Privacy &amp; sign-in</strong></summary>
+
+| Feature | [mymind](https://mymind.helpscoutdocs.com/article/6-signin-options) | [Archive&#8203;Box](https://github.com/ArchiveBox/ArchiveBox/blob/cf444adfa4d333a89410a6ab817f879b9f7c01f9/archivebox/core/settings.py#L138-L175) |
+| :--- | :---: | :---: |
+| 🔑 Sign-in | Apple & Google | LDAP, OIDC, SAML |
+| 🔐 Visi&shy;bility | Hidden cards | Private, unlisted, public |
+| 🔌 App per&shy;missions | Read-only or full | — |
+
+</details>
+
+<details><summary>💻 <strong>Desktop apps</strong></summary>
+
+| Feature | [mymind](https://mymind.helpscoutdocs.com/article/16-do-you-have-an-app) | [Archive&#8203;Box](https://github.com/ArchiveBox/ios-archivebox/blob/81c1ae1cad018113a3504ffdc0451fc2d04db61e/App/SettingsView.swift) |
+| :--- | :---: | :---: |
+| 🍎 macOS | ✅ | ✅ |
+| 🌎 Web app | ✅ | ✅ |
+| 🪟 Windows app | — | ✅ |
+| 💽 Offline access | Mac, iPhone, iPad | Local col&shy;lection |
+
+</details>
+
+<details><summary>🖥️ <strong>Hosting</strong></summary>
+
+| Feature | [mymind](https://mymind.com/) | [Archive&#8203;Box](https://github.com/ArchiveBox/ArchiveBox/wiki/Setting-Up-Storage) |
+| :--- | :---: | :---: |
+| 🖥️ Hosting | Cloud | Self-hosted |
+| 💾 File storage | — | Disk, NAS, SFTP |
+| ☁️ Object storage | — | S3, Azure, Google Cloud |
+
+</details>
 
 | ArchiveBox Pinterest capture | ArchiveBox image gallery |
 | :---: | :---: |
 | <img src="https://archivebox.io/screenshots/snapshot-view-pinterest-desktop.png" alt="ArchiveBox Pinterest capture" width="420"> | <img src="https://archivebox.io/screenshots/snapshot-view-gallerydl-desktop.png" alt="ArchiveBox image gallery" width="420"> |
 
-| Site | [mymind](https://mymind.com/) | Archive&#8203;Box |
+<details><summary>🌐 <strong>X (Twitter)</strong></summary>
+
+| Action | [mymind](https://mymind.helpscoutdocs.com/article/27-how-to-save-tweets-to-your-mind) | [Archive&#8203;Box](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/screenshot/on_Snapshot__51_screenshot.js) |
 | :--- | :---: | :---: |
-| X (Twitter) | [✅](https://mymind.helpscoutdocs.com/article/27-how-to-save-tweets-to-your-mind) Visual copies | <details><summary>✅ Copies & threads</summary><div align="left">• [Keep a screenshot](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/screenshot/on_Snapshot__51_screenshot.js).<br>• [📥 Import](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importers_browser/config.json) · Links to your posts, replies, book&#8203;marks, likes & followed accounts<br>• [🔗 Plugin](https://plugins.archivebox.io/#gallerydl) · Save photos from [bookmark folders](https://github.com/mikf/gallery-dl/blob/v1.32.22/gallery_dl/extractor/twitter.py#L1184-L1214) & [videos in posts](https://plugins.archivebox.io/#ytdlp)<br>• [Read threads & visible replies](https://github.com/kepano/defuddle/blob/0.19.13/src/extractors/twitter.ts).<br>• [Download media from X searches](https://github.com/mikf/gallery-dl/blob/v1.32.22/gallery_dl/extractor/twitter.py#L908-L936).</div></details> |
-| YouTube | [✅](https://mymind.helpscoutdocs.com/article/42-video-types-supported-in-mymind) Watch saved videos | <details><summary>✅ Watch saved videos</summary><div align="left">• [📥 Import](https://plugins.archivebox.io/#importer_rss) · New videos from channel feeds<br>• [🔗 Plugin](https://plugins.archivebox.io/#ytdlp) · Video, audio, subtitles & thumbnails<br>• Use a [playlist URL](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/ytdlp/config.json#L140-L155) to save the whole list. Supply a login for [Watch Later & likes](https://github.com/yt-dlp/yt-dlp/blob/master/yt_dlp/extractor/youtube/_redirect.py).<br>• [Search transcripts](https://github.com/kepano/defuddle/blob/0.19.13/src/extractors/youtube.ts#L403-L425) & [jump to a timestamp](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/ytdlp/templates/full.html#L165-L184).</div></details> |
-| Instagram | [✅](https://mymind.helpscoutdocs.com/article/20-how-can-i-save-instagram-images) Save linked images | <details><summary>✅ Photos & Reels</summary><div align="left">• [📥 Import](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importers_browser/config.json) · Links from your posts, photos, comments, likes & follows<br>• [🔗 Plugin](https://plugins.archivebox.io/#gallerydl) · Download carousels, Reels, Stories, High&#8203;lights & saved collec&shy;tions</div></details> |
-| TikTok, Vimeo, Twitch & Sound&#8203;Cloud | [✅](https://mymind.helpscoutdocs.com/article/42-video-types-supported-in-mymind) Vimeo cards & TikTok links | <details><summary>✅ Videos & audio</summary><div align="left">• Download [videos & audio](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/ytdlp/on_Snapshot__31_ytdlp.finite.bg.py#L235-L291).<br>• Save [TikTok Stories, likes & favorites](https://github.com/mikf/gallery-dl/blob/v1.32.22/gallery_dl/extractor/tiktok.py#L751-L812).<br>• [Follow Vimeo feeds](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importer_rss/importer.py#L55-L108).</div></details> |
-| Amazon | <details><summary>✅ Product cards</summary><div align="left">• [Save the price](https://mymind.helpscoutdocs.com/article/61-what-type-of-things-can-i-save) when mymind detects a product.</div></details> | [✅](https://github.com/yt-dlp/yt-dlp/blob/2026.12.12/yt_dlp/extractor/amazon.py#L17-L86) Product videos |
-| IMDb, Rotten Tomatoes & TheTVDB | [✅](https://mymind.com/new-improved-movie-support) IMDb & Rotten Tomatoes ratings | <details><summary>✅ Movie & TV details</summary><div align="left">• [Save film & TV details](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/imdb/on_Snapshot__53_imdb.js#L6-L98).<br>• [IMDb](https://github.com/yt-dlp/yt-dlp/blob/2026.12.12/yt_dlp/extractor/imdb.py) & [Rotten Tomatoes trailers](https://github.com/yt-dlp/yt-dlp/blob/2026.12.12/yt_dlp/extractor/rottentomatoes.py).</div></details> |
-| GitHub, GitLab, Bit&#8203;bucket, Gitea, Codeberg & Source&#8203;Hut | [✅](https://mymind.helpscoutdocs.com/article/61-what-type-of-things-can-i-save) Preview GitHub repos | <details><summary>✅ Repos & issues</summary><div align="left">• [ZIP a shallow clone](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/git/on_Snapshot__34_git.finite.bg.py#L309-L355) & its sub&#8203;modules.<br>• Save [GitHub issues & pull requests](https://github.com/kepano/defuddle/blob/0.19.13/src/extractors/github.ts#L16-L66) with comments.<br>• [Follow GitHub release feeds](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importer_rss/importer.py#L55-L108).</div></details> |
-| Wikipedia | [✅](https://mymind.helpscoutdocs.com/article/61-what-type-of-things-can-i-save) Article cards | <details><summary>✅ Articles & images</summary><div align="left">• [Extract the article](https://github.com/kepano/defuddle/blob/0.19.13/src/extractors/wikipedia.ts) & [save images](https://github.com/mikf/gallery-dl/blob/v1.32.22/gallery_dl/extractor/wikimedia.py#L238-L292).<br>• [Auto-save Wikipedia pages](https://github.com/ArchiveBox/archivebox-browser-extension/blob/966e6c81eb9a148f3c53e1ea2e30919a5214db53/src/lib/urlPresets.ts#L45-L47) from the browser.</div></details> |
-| Reddit | [✅](https://mymind.com/reddit-support) Post cards | <details><summary>✅ Posts & replies</summary><div align="left">• [📥 Import](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importers_browser/config.json) · Your posts, replies, saved posts & saved comments<br>• [🔗 Plugin](https://plugins.archivebox.io/#mercury) · Read loaded replies & download [galleries](https://plugins.archivebox.io/#gallerydl) or [video](https://plugins.archivebox.io/#ytdlp)<br>• [Follow subreddit feeds](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importer_rss/importer.py#L55-L108).</div></details> |
-| Facebook | — | <details><summary>✅ Posts, photos & video</summary><div align="left">• [📥 Import](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importers_browser/config.json) · Links from your posts, comments, photos, reactions & follows<br>• [🔗 Plugin](https://plugins.archivebox.io/#gallerydl) · Download albums & [videos](https://plugins.archivebox.io/#ytdlp)</div></details> |
-| Bluesky | [✅](https://mymind.com/new-bluesky-support) Searchable copies | <details><summary>✅ Posts & replies</summary><div align="left">• [Read threads & visible replies](https://github.com/kepano/defuddle/blob/0.19.13/src/extractors/bluesky.ts).<br>• [Save media](https://github.com/mikf/gallery-dl/blob/v1.32.22/gallery_dl/extractor/bluesky.py#L243-L280) from posts, [feeds, lists & likes](https://github.com/mikf/gallery-dl/blob/v1.32.22/gallery_dl/extractor/bluesky.py#L283-L314) or [book&#8203;marks](https://github.com/mikf/gallery-dl/blob/v1.32.22/gallery_dl/extractor/bluesky.py#L387-L398).<br>• [Download post videos](https://github.com/yt-dlp/yt-dlp/blob/2026.12.12/yt_dlp/extractor/bluesky.py).</div></details> |
-| Pinterest, Flickr & Imgur | — | <details><summary>✅ Boards & albums</summary><div align="left">• [Pinterest board sections](https://github.com/mikf/gallery-dl/blob/v1.32.22/gallery_dl/extractor/pinterest.py#L260-L359), [Flickr favorites](https://github.com/mikf/gallery-dl/blob/v1.32.22/gallery_dl/extractor/flickr.py#L214-L224) & [Imgur albums](https://github.com/mikf/gallery-dl/blob/v1.32.22/gallery_dl/extractor/imgur.py#L90-L125).<br>• [Save pin sources & comments](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/pinterest/on_Snapshot__53_pinterest.js).<br>• [Pinterest](https://github.com/yt-dlp/yt-dlp/blob/2026.12.12/yt_dlp/extractor/pinterest.py), [Flickr](https://github.com/yt-dlp/yt-dlp/blob/2026.12.12/yt_dlp/extractor/flickr.py) & [Imgur videos](https://github.com/yt-dlp/yt-dlp/blob/2026.12.12/yt_dlp/extractor/imgur.py).</div></details> |
-| Telegram & WhatsApp | — | <details><summary>✅ Posts & videos</summary><div align="left">• [Save Telegram posts, previews & comments](https://plugins.archivebox.io/#telegram).<br>• [Download Telegram videos](https://github.com/yt-dlp/yt-dlp/blob/2026.12.12/yt_dlp/extractor/telegram.py).<br>• [Save WhatsApp channel updates](https://plugins.archivebox.io/#whatsapp).</div></details> |
-| Substack | [✅](https://mymind.helpscoutdocs.com/article/116-advanced-searches-and-queries) Find Substack Notes | <details><summary>✅ Posts & Notes</summary><div align="left">• [📥 Import](https://plugins.archivebox.io/#importer_rss "importer_rss") · New posts via RSS<br>• [🔗 Plugin](https://plugins.archivebox.io/#defuddle "defuddle") · Articles, Notes, [podcasts & video posts](https://plugins.archivebox.io/#ytdlp)</div></details> |
-| Hacker News, Discourse & phpBB | — | <details><summary>✅ Threads & feeds</summary><div align="left">• [Read Hacker News](https://github.com/kepano/defuddle/blob/0.19.13/src/extractors/hackernews.ts) & [Discourse](https://github.com/kepano/defuddle/blob/0.19.13/src/extractors/discourse.ts) threads.<br>• [Follow feeds](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importer_rss/importer.py#L55-L108) for new posts.<br>• [Export threads](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/forumdl/on_Snapshot__33_forumdl.finite.bg.py#L82-L109) as JSONL, WARC or mbox.</div></details> |
-| Google Docs, Slides & Drawings | — | <details><summary>✅ Export docu&shy;ments</summary><div align="left">• [📥 Import](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importers_browser/config.json) · Your Docs & those with your comments<br>• [🔗 Plugin](https://plugins.archivebox.io/#googledocs) · Docs as Word, Slides as Power&#8203;Point, Drawings as SVG<br>• Save PDFs or export Docs as EPUB, HTML ZIP or Markdown.</div></details> |
-| Google Sheets | — | <details><summary>✅ Extract links & tabs</summary><div align="left">• [📥 Import](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importers_browser/config.json) · URLs from private sheets or [CSV feeds](https://plugins.archivebox.io/#importer_sheets)<br>• [🔗 Plugin](https://plugins.archivebox.io/#googledocs) · XLSX workbook, PDF & CSV per tab. Optional ODS & TSV.<br>• [Find links in formulas](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/parse_txt_urls/document_sources.py#L96-L180)</div></details> |
-| Google Alerts | — | [✅](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importer_rss/importer.py#L69-L103) Follow alerts to publisher URLs |
-| Gmail & email | [✅](https://mymind.helpscoutdocs.com/article/104-forward-emails-to-mymind) Forward plain text | <details><summary>✅ Gmail & EML</summary><div align="left">• [Read open Gmail threads](https://github.com/kepano/defuddle/blob/0.19.13/src/extractors/gmail.ts#L20-L87).<br>• [Parse saved .eml messages & list attached files](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/email/on_Snapshot__66_email.js#L52-L209).</div></details> |
-| Google Drive, Dropbox & OneDrive | — | <details><summary>✅ Files & folder ZIPs</summary><div align="left">• [🔗 Plugin](https://plugins.archivebox.io/#googledrive) · Drive & [Dropbox](https://plugins.archivebox.io/#dropbox) folder ZIPs<br>• [OneDrive Personal files](https://plugins.archivebox.io/#onedrive)</div></details> |
-| Microsoft 365, iCloud & iWork | — | <details><summary>✅ Files & videos</summary><div align="left">• [🔗 Plugin](https://plugins.archivebox.io/#microsoft365) · Office files, Share&#8203;Point previews, [iCloud files](https://plugins.archivebox.io/#iclouddrive) & [iWork PDFs](https://plugins.archivebox.io/#iwork)<br>• [Download SharePoint videos](https://github.com/yt-dlp/yt-dlp/blob/2026.12.12/yt_dlp/extractor/sharepoint.py).</div></details> |
-| Box, Next&#8203;cloud, ownCloud & Proton Drive | — | <details><summary>✅ Files & folders</summary><div align="left">• [Save shared files](https://plugins.archivebox.io/#box) & [folders](https://plugins.archivebox.io/#protondrive).<br>• [Download Box videos](https://github.com/yt-dlp/yt-dlp/blob/2026.12.12/yt_dlp/extractor/box.py).</div></details> |
-| MEGA & We&#8203;Transfer | — | <details><summary>✅ Files & ZIPs</summary><div align="left">• [MEGA files & folders](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/mega/on_Snapshot__53_mega.js#L83-L134) (opt-in).<br>• [WeTransfer downloads](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/wetransfer/on_Snapshot__53_wetransfer.js#L184-L229).</div></details> |
-| Notion & Proton Docs | — | ✅ [Public Notion HTML](https://plugins.archivebox.io/#notion) & [Proton Docs exports](https://plugins.archivebox.io/#protondocs) |
-| Figma, Canva & Miro | — | <details><summary>✅ Editable files & PDFs</summary><div align="left">• [🔗 Plugin](https://plugins.archivebox.io/#figma) · FIG files, [editable Office files](https://plugins.archivebox.io/#canva), [board backups](https://plugins.archivebox.io/#miro) & PDFs</div></details> |
-| Excali&#8203;draw, draw.io & tldraw | — | <details><summary>✅ Drawings & SVG</summary><div align="left">• [Excalidraw](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/excalidraw/on_Snapshot__53_excalidraw.js#L230-L251) & [tldraw](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/tldraw/on_Snapshot__53_tldraw.js#L120-L147) save editable files & SVG.<br>• [draw.io](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/drawio/on_Snapshot__53_drawio.js#L221-L258) exports SVG.</div></details> |
-| npm, PyPI, crates.io & Docker Hub | — | <details><summary>✅ Releases & files</summary><div align="left">• [Follow PyPI release feeds](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importer_rss/importer.py#L55-L108).<br>• [Releases](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/packageregistry/on_Snapshot__34_packageregistry.py#L245-L296) from npm, PyPI & crates.io.<br>• [Image layers](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/packageregistry/on_Snapshot__34_packageregistry.py#L145-L225) from Docker Hub.</div></details> |
-| arXiv, DOI, OpenAlex & ORCID | — | <details><summary>✅ Papers & feeds</summary><div align="left">• [Subscribe to arXiv feeds](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importer_rss/importer.py#L55-L108).<br>• Find [PDFs](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/papersdl/on_Snapshot__54_papersdl.finite.bg.py#L290-L355) from arXiv IDs & DOIs.<br>• Save [OpenAlex citations & author links](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/citationgraph/on_Snapshot__75_citationgraph.py#L161-L238) including ORCIDs.</div></details> |
-| Internet Archive | — | <details><summary>✅ Items & replays</summary><div align="left">• [Download public item files](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/archiveimport/on_Snapshot__34_archiveimport.py#L159-L264) or save a dated Wayback replay.<br>• [Submit a URL to Wayback](https://plugins.archivebox.io/#archivedotorg).<br>• [Download audio & video](https://github.com/yt-dlp/yt-dlp/blob/2026.12.12/yt_dlp/extractor/archiveorg.py).</div></details> |
-| Ghost&#8203;archive & Perma.cc | — | <details><summary>✅ Download recordings</summary><div align="left">• [Ghost&#8203;archive](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/archiveimport/on_Snapshot__34_archiveimport.py#L209-L315) · Original WARC<br>• Perma.cc · WACZ with an API key</div></details> |
-| Readwise Reader | — | <details><summary>✅ CSV & API import</summary><div align="left">• Import [source URLs, tags & dates](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importer_readwise/importer.py#L33-L63) via [API or CSV](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importer_readwise/importer.py#L137-L201).<br>• [Schedule imports by Reader location](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importer_readwise/importer.py#L91-L112).</div></details> |
-| Pocket | — | <details><summary>✅ HTML, CSV & JSON</summary><div align="left">• [📥 Import](https://plugins.archivebox.io/#parse_netscape_urls "parse_netscape_urls") · Bookmark HTML & [CSV or JSON with tags & dates](https://plugins.archivebox.io/#parse_jsonl_urls)</div></details> |
-| Kagi, Brave, Exa & Duck&#8203;DuckGo | — | [✅](https://plugins.archivebox.io/#importer_search) Track search results |
+| 🔖 Import book&#8203;marks | — | ✅ |
+| 📥 Import posts & replies | — | ✅ |
+| ❤️ Import likes | — | ✅ |
+| 🧵 Read threads | — | ✅ |
+| 💬 Expand quoted posts | — | ✅ |
+| 🎞️ Save post media | — | Photos & video |
+| 📸 Visual copies | ✅ | ✅ |
+| 🔎 Save search results | — | Media |
+
+</details>
+
+<details open><summary>🌐 <strong>YouTube</strong></summary>
+
+| Action | [mymind](https://mymind.helpscoutdocs.com/article/42-video-types-supported-in-mymind) | [Archive&#8203;Box](https://plugins.archivebox.io/#importer_rss) |
+| :--- | :---: | :---: |
+| 📺 Follow channels | — | [RSS](https://plugins.archivebox.io/#importer_rss) |
+| 📁 Save playlists | — | [✅](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/ytdlp/config.json#L140-L155) |
+| 🕒 Watch Later | — | [Signed in](https://github.com/yt-dlp/yt-dlp/blob/master/yt_dlp/extractor/youtube/_redirect.py) |
+| 👍 Liked videos | — | [Signed in](https://github.com/yt-dlp/yt-dlp/blob/master/yt_dlp/extractor/youtube/_redirect.py) |
+| 🎬 Download videos | — | [Video & audio](https://plugins.archivebox.io/#ytdlp) |
+| 💬 Trans&#8203;cripts | — | [✅](https://github.com/kepano/defuddle/blob/0.19.13/src/extractors/youtube.ts#L403-L425) |
+| ⏱️ Jump to playback | — | [✅](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/ytdlp/templates/full.html#L165-L184) |
+| ▶️ Play saved videos | ✅ | ✅ |
+
+</details>
+
+<details><summary>🌐 <strong>Instagram</strong></summary>
+
+| Action | [mymind](https://mymind.helpscoutdocs.com/article/20-how-can-i-save-instagram-images) | [Archive&#8203;Box](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importers_browser/config.json) |
+| :--- | :---: | :---: |
+| 📥 Import account activity | — | Posts, likes, follows |
+| 📸 Save carousels | — | ✅ |
+| 🎞️ Download Reels | — | ✅ |
+| 🕑 Stories & High&#8203;lights | — | ✅ |
+| 💬 Expand comments | — | ✅ |
+| 🖼️ Save post images | ✅ | ✅ |
+
+</details>
+
+<details><summary>🌐 <strong>TikTok, Vimeo, Twitch &amp; SoundCloud</strong></summary>
+
+| Action | [mymind](https://mymind.helpscoutdocs.com/article/42-video-types-supported-in-mymind) | [Archive&#8203;Box](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/ytdlp/on_Snapshot__31_ytdlp.finite.bg.py#L235-L291) |
+| :--- | :---: | :---: |
+| ❤️ TikTok favorites | — | ✅ |
+| 🎥 TikTok videos | — | ✅ |
+| 📡 Vimeo feeds | — | ✅ |
+| 🎮 Twitch downloads | — | ✅ |
+| 🎧 Sound&#8203;Cloud downloads | — | ✅ |
+| 🖼️ Vimeo cards | ✅ | — |
+
+</details>
+
+<details><summary>🌐 <strong>Amazon</strong></summary>
+
+| Action | [mymind](https://mymind.helpscoutdocs.com/article/61-what-type-of-things-can-i-save) | [Archive&#8203;Box](https://github.com/yt-dlp/yt-dlp/blob/2026.12.12/yt_dlp/extractor/amazon.py#L17-L86) |
+| :--- | :---: | :---: |
+| 🎥 Product videos | — | ✅ |
+| 🛒 Product cards | Price & purchases | — |
+| 🖼️ Edit product image | ✅ | — |
+
+</details>
+
+<details><summary>🌐 <strong>IMDb, Rotten Tomatoes &amp; TheTVDB</strong></summary>
+
+| Action | [mymind](https://mymind.com/new-improved-movie-support) | [Archive&#8203;Box](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/imdb/on_Snapshot__53_imdb.js#L6-L98) |
+| :--- | :---: | :---: |
+| 🎥 Film trailers | — | ✅ |
+| 🎬 Film & TV details | Posters & ratings | ✅ |
+| 🍿 Watch Later & Watched | ✅ | — |
+
+</details>
+
+<details><summary>🌐 <strong>GitHub, GitLab, Bitbucket, Gitea, Codeberg &amp; SourceHut</strong></summary>
+
+| Action | [mymind](https://mymind.helpscoutdocs.com/article/61-what-type-of-things-can-i-save) | [Archive&#8203;Box](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/git/on_Snapshot__34_git.finite.bg.py#L309-L355) |
+| :--- | :---: | :---: |
+| 🗃️ Clone repos | — | [ZIP + submodules](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/git/on_Snapshot__34_git.finite.bg.py#L309-L355) |
+| 💬 Git&#8203;Hub issues & PRs | — | [With comments](https://github.com/kepano/defuddle/blob/0.19.13/src/extractors/github.ts#L16-L66) |
+| 📡 Git&#8203;Hub releases | — | [RSS](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importer_rss/importer.py#L55-L108) |
+| 📖 Save Git&#8203;Hub pages | Preview | ✅ |
+
+</details>
+
+<details><summary>🌐 <strong>Wikipedia</strong></summary>
+
+| Action | [mymind](https://mymind.helpscoutdocs.com/article/61-what-type-of-things-can-i-save) | [Archive&#8203;Box](https://github.com/kepano/defuddle/blob/0.19.13/src/extractors/wikipedia.ts) |
+| :--- | :---: | :---: |
+| 📖 Articles | ✅ | ✅ |
+| 🖼️ Extract images | — | ✅ |
+| 🔁 Auto-save by URL | — | ✅ |
+
+</details>
+
+<details><summary>🌐 <strong>Reddit</strong></summary>
+
+| Action | [mymind](https://mymind.com/reddit-support) | [Archive&#8203;Box](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importers_browser/config.json) |
+| :--- | :---: | :---: |
+| 🔖 Import saved posts | — | ✅ |
+| 💬 Import saved comments | — | ✅ |
+| 📥 Your posts & replies | — | ✅ |
+| 🧵 Read replies | — | ✅ |
+| 🎥 Download video | — | ✅ |
+| 🖼️ Download galleries | — | ✅ |
+| 📡 Subreddit feeds | — | ✅ |
+| 📰 Save posts | ✅ | ✅ |
+
+</details>
+
+<details><summary>🌐 <strong>Facebook</strong></summary>
+
+| Action | mymind | [Archive&#8203;Box](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importers_browser/config.json) |
+| :--- | :---: | :---: |
+| 📥 Import account activity | — | Posts, photos, likes |
+| 💬 Expand comments | — | ✅ |
+| 📷 Save photos | — | ✅ |
+| 🎬 Download videos | — | ✅ |
+
+</details>
+
+<details><summary>🌐 <strong>Bluesky</strong></summary>
+
+| Action | [mymind](https://mymind.com/new-bluesky-support) | [Archive&#8203;Box](https://github.com/kepano/defuddle/blob/0.19.13/src/extractors/bluesky.ts) |
+| :--- | :---: | :---: |
+| 🧵 Read threads | — | ✅ |
+| 🎞️ Download videos | — | ✅ |
+| 📸 Save post media | — | Feeds, lists, likes |
+| 🌐 Multilingual replay | — | ✅ |
+| 📰 Save posts | ✅ | ✅ |
+
+</details>
+
+<details><summary>🌐 <strong>Pinterest, Flickr &amp; Imgur</strong></summary>
+
+| Action | mymind | [Archive&#8203;Box](https://github.com/mikf/gallery-dl/blob/v1.32.22/gallery_dl/extractor/pinterest.py#L260-L359) |
+| :--- | :---: | :---: |
+| 📌 Pinterest pins | — | [Board sections](https://github.com/mikf/gallery-dl/blob/v1.32.22/gallery_dl/extractor/pinterest.py#L260-L359) |
+| ⭐ Flickr favorites | — | [✅](https://github.com/mikf/gallery-dl/blob/v1.32.22/gallery_dl/extractor/flickr.py#L214-L224) |
+| 🖼️ Imgur albums | — | [✅](https://github.com/mikf/gallery-dl/blob/v1.32.22/gallery_dl/extractor/imgur.py#L90-L125) |
+| 📽️ Download videos | — | [✅](https://github.com/yt-dlp/yt-dlp/blob/2026.12.12/yt_dlp/extractor/pinterest.py) |
+
+</details>
+
+<details><summary>🌐 <strong>Telegram &amp; WhatsApp</strong></summary>
+
+| Action | mymind | [Archive&#8203;Box](https://plugins.archivebox.io/#telegram) |
+| :--- | :---: | :---: |
+| 📜 Scroll public channels | — | ✅ |
+| 💬 Posts & comments | — | ✅ |
+| 🎥 Telegram videos | — | ✅ |
+| 📣 WhatsApp updates | — | ✅ |
+
+</details>
+
+<details><summary>🌐 <strong>Substack</strong></summary>
+
+| Action | [mymind](https://mymind.helpscoutdocs.com/article/116-advanced-searches-and-queries) | [Archive&#8203;Box](https://plugins.archivebox.io/#importer_rss) |
+| :--- | :---: | :---: |
+| 📡 New posts | — | RSS |
+| 📝 Substack Notes | ✅ | ✅ |
+| 🎧 Podcasts & videos | — | ✅ |
+
+</details>
+
+<details><summary>🌐 <strong>Hacker News, Discourse &amp; phpBB</strong></summary>
+
+| Action | mymind | [Archive&#8203;Box](https://github.com/kepano/defuddle/blob/0.19.13/src/extractors/hackernews.ts) |
+| :--- | :---: | :---: |
+| 📰 Hacker News posts | — | [Threads & RSS](https://github.com/kepano/defuddle/blob/0.19.13/src/extractors/hackernews.ts) |
+| 💬 Discourse posts | — | [Threads & RSS](https://github.com/kepano/defuddle/blob/0.19.13/src/extractors/discourse.ts) |
+| 📥 phpBB threads | — | [✅](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importer_rss/importer.py#L55-L108) |
+| 📦 Export discussions | — | [WARC, JSONL, mbox](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/forumdl/on_Snapshot__33_forumdl.finite.bg.py#L82-L109) |
+
+</details>
+
+<details><summary>🌐 <strong>Google Docs, Slides &amp; Drawings</strong></summary>
+
+| Action | mymind | [Archive&#8203;Box](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importers_browser/config.json) |
+| :--- | :---: | :---: |
+| 📥 Import your Docs | — | ✅ |
+| 📝 Google Docs | — | DOCX, PDF, EPUB |
+| 🖥️ Google Slides | — | PPTX & PDF |
+| 🎨 Google Drawings | — | SVG & PDF |
+
+</details>
+
+<details><summary>🌐 <strong>Google Sheets</strong></summary>
+
+| Action | mymind | [Archive&#8203;Box](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importers_browser/config.json) |
+| :--- | :---: | :---: |
+| 🔗 Import sheet URLs | — | ✅ |
+| 🧮 Links in formulas | — | ✅ |
+| 📊 Workbook | — | XLSX, PDF, ODS |
+| 📄 In&shy;dividual tabs | — | CSV & TSV |
+
+</details>
+
+<details><summary>🌐 <strong>Google Alerts</strong></summary>
+
+| Action | mymind | [Archive&#8203;Box](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importer_rss/importer.py#L69-L103) |
+| :--- | :---: | :---: |
+| 🔔 Follow alerts | — | Publisher URLs |
+
+</details>
+
+<details><summary>🌐 <strong>Gmail &amp; email</strong></summary>
+
+| Action | [mymind](https://mymind.helpscoutdocs.com/article/104-forward-emails-to-mymind) | [Archive&#8203;Box](https://github.com/kepano/defuddle/blob/0.19.13/src/extractors/gmail.ts#L20-L87) |
+| :--- | :---: | :---: |
+| 📩 Read Gmail threads | — | [✅](https://github.com/kepano/defuddle/blob/0.19.13/src/extractors/gmail.ts#L20-L87) |
+| 📎 Read EML files | — | [✅](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/email/on_Snapshot__66_email.js#L52-L209) |
+| 🔗 Save links by email | — | [Chat Bot](https://github.com/ArchiveBox/archivebox-chat-bot/blob/9aafa316d44974430b4efae2ca28cac370d62d51/archivebox_chat_bot/transports/email.py) |
+| 📨 Forward email | Plain text | — |
+
+</details>
+
+<details><summary>🌐 <strong>Google Drive, Dropbox &amp; OneDrive</strong></summary>
+
+| Action | mymind | [Archive&#8203;Box](https://plugins.archivebox.io/#googledrive) |
+| :--- | :---: | :---: |
+| 📁 Google Drive | — | Folder ZIP |
+| 📂 Dropbox | — | Folder ZIP |
+| 📄 One&#8203;Drive files | — | ✅ |
+
+</details>
+
+<details><summary>🌐 <strong>Microsoft 365, iCloud &amp; iWork</strong></summary>
+
+| Action | mymind | [Archive&#8203;Box](https://plugins.archivebox.io/#microsoft365) |
+| :--- | :---: | :---: |
+| 📝 Office files | — | ✅ |
+| 📄 Share&#8203;Point previews | — | ✅ |
+| ☁️ iCloud files | — | ✅ |
+| 📑 iWork PDFs | — | ✅ |
+| 🎥 Share&#8203;Point videos | — | ✅ |
+
+</details>
+
+<details><summary>🌐 <strong>Box, Nextcloud, ownCloud &amp; Proton Drive</strong></summary>
+
+| Action | mymind | [Archive&#8203;Box](https://plugins.archivebox.io/#box) |
+| :--- | :---: | :---: |
+| 📁 Shared folders | — | ✅ |
+| 🎞️ Box videos | — | ✅ |
+
+</details>
+
+<details><summary>🌐 <strong>MEGA &amp; WeTransfer</strong></summary>
+
+| Action | mymind | [Archive&#8203;Box](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/mega/on_Snapshot__53_mega.js#L83-L134) |
+| :--- | :---: | :---: |
+| 📁 MEGA files & folders | — | Opt-in |
+| 📦 WeTransfer downloads | — | ✅ |
+
+</details>
+
+<details><summary>🌐 <strong>Notion &amp; Proton Docs</strong></summary>
+
+| Action | mymind | [Archive&#8203;Box](https://plugins.archivebox.io/#notion) |
+| :--- | :---: | :---: |
+| 📄 Save Notion pages | — | Public HTML |
+| 📥 Proton Docs exports | — | ✅ |
+
+</details>
+
+<details><summary>🌐 <strong>Figma, Canva &amp; Miro</strong></summary>
+
+| Action | mymind | [Archive&#8203;Box](https://plugins.archivebox.io/#figma) |
+| :--- | :---: | :---: |
+| 🎨 Figma | — | [FIG](https://plugins.archivebox.io/#figma) |
+| 🖥️ Canva | — | [Office files](https://plugins.archivebox.io/#canva) |
+| 📋 Miro | — | [Board backup](https://plugins.archivebox.io/#miro) |
+| 📄 PDF export | — | ✅ |
+
+</details>
+
+<details><summary>🌐 <strong>Excalidraw, draw.io &amp; tldraw</strong></summary>
+
+| Action | mymind | [Archive&#8203;Box](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/excalidraw/on_Snapshot__53_excalidraw.js#L230-L251) |
+| :--- | :---: | :---: |
+| 🖍️ Excalidraw | — | [Editable & SVG](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/excalidraw/on_Snapshot__53_excalidraw.js#L230-L251) |
+| 📐 draw.io | — | [SVG](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/drawio/on_Snapshot__53_drawio.js#L221-L258) |
+| ✏️ tldraw | — | [Editable & SVG](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/tldraw/on_Snapshot__53_tldraw.js#L120-L147) |
+
+</details>
+
+<details><summary>🌐 <strong>npm, PyPI, crates.io &amp; Docker Hub</strong></summary>
+
+| Action | mymind | [Archive&#8203;Box](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importer_rss/importer.py#L55-L108) |
+| :--- | :---: | :---: |
+| 📡 PyPI feeds | — | [✅](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importer_rss/importer.py#L55-L108) |
+| 📦 Package releases | — | [npm, PyPI, crates.io](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/packageregistry/on_Snapshot__34_packageregistry.py#L245-L296) |
+| 🐳 Docker image layers | — | [✅](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/packageregistry/on_Snapshot__34_packageregistry.py#L145-L225) |
+
+</details>
+
+<details><summary>🌐 <strong>arXiv, DOI, OpenAlex &amp; ORCID</strong></summary>
+
+| Action | mymind | [Archive&#8203;Box](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importer_rss/importer.py#L55-L108) |
+| :--- | :---: | :---: |
+| 📡 arXiv feeds | — | ✅ |
+| 📄 arXiv PDFs | — | ✅ |
+| 🔗 Find PDFs by DOI | — | ✅ |
+| 📚 OpenAlex citations | — | ✅ |
+| 👤 ORCID links | — | ✅ |
+
+</details>
+
+<details><summary>🌐 <strong>Internet Archive</strong></summary>
+
+| Action | mymind | [Archive&#8203;Box](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/archiveimport/on_Snapshot__34_archiveimport.py#L159-L264) |
+| :--- | :---: | :---: |
+| 🕸️ Submit to Wayback | — | [✅](https://plugins.archivebox.io/#archivedotorg) |
+| 🗓️ Read dated copies | — | [✅](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/archiveimport/on_Snapshot__34_archiveimport.py#L159-L264) |
+| 🎧 Audio & video | — | [✅](https://github.com/yt-dlp/yt-dlp/blob/2026.12.12/yt_dlp/extractor/archiveorg.py) |
+| 📦 Download item files | — | [✅](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/archiveimport/on_Snapshot__34_archiveimport.py#L159-L264) |
+
+</details>
+
+<details><summary>🌐 <strong>Ghostarchive &amp; Perma.cc</strong></summary>
+
+| Action | mymind | [Archive&#8203;Box](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/archiveimport/on_Snapshot__34_archiveimport.py#L209-L315) |
+| :--- | :---: | :---: |
+| 📦 Ghostarchive | — | WARC |
+| 📦 Perma.cc | — | WACZ via API |
+
+</details>
+
+<details><summary>🌐 <strong>Readwise Reader</strong></summary>
+
+| Action | mymind | [Archive&#8203;Box](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importer_readwise/importer.py#L33-L63) |
+| :--- | :---: | :---: |
+| 📥 Import Reader CSV | — | [✅](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importer_readwise/importer.py#L137-L201) |
+| 🔁 Scheduled API import | — | [✅](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importer_readwise/importer.py#L91-L112) |
+| 🏷️ Keep tags & dates | — | [✅](https://github.com/ArchiveBox/abx-plugins/blob/v1.14.275/abx_plugins/plugins/importer_readwise/importer.py#L33-L63) |
+
+</details>
+
+<details><summary>🌐 <strong>Pocket</strong></summary>
+
+| Action | mymind | [Archive&#8203;Box](https://plugins.archivebox.io/#parse_netscape_urls) |
+| :--- | :---: | :---: |
+| 📥 Import CSV | — | ✅ |
+| 📄 Import HTML | — | ✅ |
+| ⭐ JSON favorites | — | ✅ |
+
+</details>
+
+<details><summary>🌐 <strong>Kagi, Brave, Exa &amp; DuckDuckGo</strong></summary>
+
+| Action | mymind | [Archive&#8203;Box](https://plugins.archivebox.io/#importer_search) |
+| :--- | :---: | :---: |
+| 🔍 Track search results | — | ✅ |
+
+</details>
