@@ -1,6 +1,6 @@
 # Production Setup
 
-[Download docker-compose.yml](https://raw.githubusercontent.com/ArchiveBox/docker-archivebox/main/production/docker-compose.yml) to run ArchiveBox with public HTTPS and isolated snapshot replay through Cloudflare Tunnel.
+[Download docker-compose.cluster.yml](https://raw.githubusercontent.com/ArchiveBox/docker-archivebox/main/docker-compose.cluster.yml) to run ArchiveBox with public HTTPS and isolated snapshot replay through Cloudflare Tunnel.
 
 ## docker-compose
 
@@ -11,11 +11,12 @@ mkdir -p ~/archivebox-cloudflare/etc/cloudflared
 cd ~/archivebox-cloudflare
 ```
 
-Download the file. For a new three-server installation, prepare the
+Download the file on each host and set `COMPOSE_FILE` in its `.env` so Docker Compose uses it by default. For a new three-server installation, prepare the
 PostgreSQL cluster under **Start and verify** before starting ArchiveBox.
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/ArchiveBox/docker-archivebox/main/production/docker-compose.yml -o docker-compose.yml
+curl -fsSL https://raw.githubusercontent.com/ArchiveBox/docker-archivebox/main/docker-compose.cluster.yml -o docker-compose.cluster.yml
+echo "COMPOSE_FILE=docker-compose.cluster.yml" >> .env
 ```
 
 [Create a locally managed Cloudflare Tunnel](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/do-more-with-tunnels/local-management/create-local-tunnel/)
