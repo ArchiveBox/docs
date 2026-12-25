@@ -11,22 +11,35 @@ mkdir -p ~/archivebox-cloudflare/etc/cloudflared
 cd ~/archivebox-cloudflare
 ```
 
-Download the file and replace `example.org` with a dedicated domain in your
-Cloudflare account. Starting the tunnel replaces any existing wildcard DNS
-record for that domain.
+Download the file. For a new three-server installation, prepare the
+PostgreSQL cluster under **Start and verify** before starting ArchiveBox.
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/ArchiveBox/docker-archivebox/main/production/docker-compose.yml -o docker-compose.yml
 ```
 
-[Get a Cloudflare certificate](https://dash.cloudflare.com/argotunnel) for
-your domain and save it as `./etc/cloudflared/cert.pem`. Give `cloudflared`
-access to the certificate and a private directory for its tunnel credentials.
+[Create a locally managed Cloudflare Tunnel](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/do-more-with-tunnels/local-management/create-local-tunnel/)
+once from a machine with `cloudflared`. Replace `example.org` with a dedicated
+domain. Keep the account certificate on the machine that manages DNS.
 
 ```bash
-sudo chown 65532:65532 ./etc/cloudflared ./etc/cloudflared/cert.pem
-sudo chmod 700 ./etc/cloudflared
-sudo chmod 600 ./etc/cloudflared/cert.pem
+cloudflared tunnel login
+cloudflared tunnel create archivebox
+cloudflared tunnel route dns archivebox '*.example.org'
+```
+
+On each public server, install the same `<UUID>.json` credentials file and
+set the following values in `.env`, replacing `<UUID>` with the tunnel ID.
+Only the `tunnel` profile starts a public connector.
+
+```bash
+sudo install -o 65532 -g 65532 -m 600 '<UUID>.json' ./etc/cloudflared/tunnel.json
+```
+
+```dotenv
+BASE_URL=https://example.org
+COMPOSE_PROFILES=tunnel
+TUNNEL_ID=<UUID>
 ```
 
 The default configuration stores the collection in `./data` and makes captures
@@ -37,9 +50,9 @@ open [Admin → Machine → Storage setup](#storage-setup) after signing in.
 ```yaml
 services:
     archivebox:
-        image: archivebox/archivebox:dev
+        image: archivebox/archivebox:${ARCHIVEBOX_TAG:-dev}
         restart: unless-stopped
-        stop_grace_period: 40s
+        stop_grace_period: 90s
         shm_size: 1gb
         ulimits:
             nofile:
@@ -50,10 +63,21 @@ services:
         volumes:
             - ./data:/data
         environment:
-            BASE_URL: https://example.org
+            BASE_URL: ${BASE_URL:-https://example.org}
             SERVER_SECURITY_MODE: safe-subdomains-fullreplay
-            PERMISSIONS: public
+            PERMISSIONS: ${PERMISSIONS:-public}
             PUBLIC_ADD_VIEW: "False"
+            ARCHIVEBOX_MACHINE_ID:
+            SECRET_KEY:
+            ARCHIVEBOX_DATABASE_ENGINE:
+            ARCHIVEBOX_DATABASE_HOST:
+            ARCHIVEBOX_DATABASE_PORT:
+            ARCHIVEBOX_DATABASE_NAME:
+            ARCHIVEBOX_DATABASE_USER:
+            ARCHIVEBOX_DATABASE_PASSWORD:
+            # libpq tries the next host when this one is a standby.
+            PGTARGETSESSIONATTRS: read-write
+            PGSSLMODE:
 
     # Opt in with COMPOSE_PROFILES=watchtower in .env. The socket grants control of Docker.
     watchtower:
@@ -61,7 +85,7 @@ services:
         image: nickfedor/watchtower:1.23.2
         restart: unless-stopped
         # Limit updates to this project's ArchiveBox server, including on shared hosts.
-        command: --scope ${COMPOSE_PROJECT_NAME} --cleanup --interval 120 --stop-timeout 40s
+        command: --scope ${COMPOSE_PROJECT_NAME} --cleanup --interval 90 --stop-timeout 90s
         labels:
             com.centurylinklabs.watchtower.scope: "${COMPOSE_PROJECT_NAME}"
             com.centurylinklabs.watchtower.enable: "false"
@@ -69,17 +93,20 @@ services:
             - /var/run/docker.sock:/var/run/docker.sock
 
     argo:
+        profiles: [tunnel]
         image: cloudflare/cloudflared
-        # Keep cloudflared from using its log format as the tunnel export format.
+        depends_on:
+            archivebox:
+                condition: service_healthy
+        # Each public server runs the same named tunnel to its own origin.
         command: >-
-            tunnel --output= --no-autoupdate --loglevel info --retries 15 --protocol http2
-            --overwrite-dns --hostname *.example.org --url http://archivebox:5797
-            --name archivebox.example.org
+            tunnel --no-autoupdate --loglevel info --protocol http2 --url http://archivebox:5797
+            run --credentials-file /etc/cloudflared/tunnel.json ${TUNNEL_ID:-}
         volumes:
-            - ./etc/cloudflared:/etc/cloudflared
-        cpus: 4
-        mem_limit: 2048m
-        restart: always
+            - ./etc/cloudflared/tunnel.json:/etc/cloudflared/tunnel.json:ro
+        cpus: 1
+        mem_limit: 256m
+        restart: unless-stopped
 
     archivebox-chat-bot:
         profiles: [chatbot, chatbot-public]
@@ -105,6 +132,141 @@ services:
             - ./etc/cloudflared:/etc/cloudflared
         restart: always
 
+    # Run the postgres profile on three hosts with private, mutually reachable IPs.
+    # Each member holds one vote. Only Patroni starts or promotes PostgreSQL.
+    etcd:
+        profiles: [postgres]
+        image: registry.k8s.io/etcd:3.6.18-0
+        restart: unless-stopped
+        # etcd verifies the peer's source IP against its certificate. Docker
+        # port forwarding can replace the source with the bridge gateway.
+        network_mode: host
+        entrypoint: [etcd]
+        environment:
+            ETCD_NAME: ${ARCHIVEBOX_MACHINE_ID:-node}
+            ETCD_DATA_DIR: /etcd
+            ETCD_INITIAL_CLUSTER: ${ETCD_INITIAL_CLUSTER:-}
+            ETCD_LISTEN_CLIENT_URLS: https://${NODE_IP:-127.0.0.1}:2379
+            ETCD_ADVERTISE_CLIENT_URLS: https://${NODE_IP:-127.0.0.1}:2379
+            ETCD_LISTEN_PEER_URLS: https://${NODE_IP:-127.0.0.1}:2380
+            ETCD_INITIAL_ADVERTISE_PEER_URLS: https://${NODE_IP:-127.0.0.1}:2380
+            ETCD_TRUSTED_CA_FILE: /tls/ca.crt
+            ETCD_CERT_FILE: /tls/node.crt
+            ETCD_KEY_FILE: /tls/node.key
+            ETCD_CLIENT_CERT_AUTH: "true"
+            ETCD_PEER_TRUSTED_CA_FILE: /tls/ca.crt
+            ETCD_PEER_CERT_FILE: /tls/node.crt
+            ETCD_PEER_KEY_FILE: /tls/node.key
+            ETCD_PEER_CLIENT_CERT_AUTH: "true"
+            ETCD_HEARTBEAT_INTERVAL: "250"
+            ETCD_ELECTION_TIMEOUT: "3000"
+            ETCD_AUTO_COMPACTION_RETENTION: 1h
+        volumes:
+            - ${ETCD_DIR:-./etcd}:/etcd
+            - ${TLS_DIR:-./tls}:/tls:ro
+
+    postgres:
+        profiles: [postgres]
+        image: timescale/timescaledb-ha:pg17.12-ts2.32.3-oss-r645.1
+        restart: unless-stopped
+        stop_grace_period: 120s
+        shm_size: 512m
+        # Start Patroni directly so the image's standalone initdb never runs.
+        entrypoint: [patroni, /etc/patroni.yml]
+        env_file: ["${PATRONI_ENV:-./patroni.env}"]
+        environment:
+            PGPORT: "15432"
+            PGHOST: /var/run/postgresql
+            PATRONI_NAME: ${ARCHIVEBOX_MACHINE_ID:-node}
+            PATRONI_ETCD3_HOSTS: ${ETCD_HOSTS:-127.0.0.1:2379}
+            PATRONI_SUPERUSER_USERNAME: postgres
+            PATRONI_REPLICATION_USERNAME: replicator
+        configs:
+            - source: patroni
+              target: /etc/patroni.yml
+            - source: postgresql
+              target: /etc/postgresql.conf
+        ports:
+            - "${NODE_IP:-127.0.0.1}:8008:8008"
+            - "${NODE_IP:-127.0.0.1}:15432:15432"
+        volumes:
+            - ${POSTGRES_DIR:-./postgres}:/pg
+            - ${TLS_DIR:-./tls}:/tls:ro
+        healthcheck:
+            test: ["CMD", "curl", "-fsS", "--cert", "/tls/node.crt", "--key", "/tls/node.key", "--cacert", "/tls/ca.crt", "https://127.0.0.1:8008/health"]
+            interval: 30s
+            timeout: 5s
+            retries: 5
+            start_period: 60s
+
+configs:
+    postgresql:
+        content: |
+            shared_buffers = '384MB'
+            maintenance_work_mem = '128MB'
+            max_wal_size = '4GB'
+            wal_compression = on
+            hot_standby_feedback = on
+            autovacuum_vacuum_scale_factor = 0.08
+            autovacuum_analyze_scale_factor = 0.02
+            log_lock_waits = on
+    patroni:
+        content: |
+            scope: archivebox
+            etcd3:
+              protocol: https
+              cacert: /tls/ca.crt
+              cert: /tls/node.crt
+              key: /tls/node.key
+            restapi:
+              listen: 0.0.0.0:8008
+              connect_address: ${NODE_IP:-127.0.0.1}:8008
+              certfile: /tls/node.crt
+              keyfile: /tls/node.key
+              cafile: /tls/ca.crt
+              verify_client: required
+            ctl:
+              certfile: /tls/node.crt
+              keyfile: /tls/node.key
+              cacert: /tls/ca.crt
+            tags:
+              failover_priority: ${FAILOVER_PRIORITY:-1}
+            bootstrap:
+              initdb:
+                - data-checksums
+                - encoding: UTF8
+                - locale: C.UTF-8
+              dcs:
+                ttl: 40
+                loop_wait: 10
+                retry_timeout: 10
+                primary_start_timeout: 10
+                check_timeline: true
+                postgresql:
+                  use_pg_rewind: true
+                  parameters:
+                    max_connections: 180
+                    max_wal_senders: 12
+                    max_replication_slots: 12
+                    wal_log_hints: "on"
+            postgresql:
+              data_dir: /pg/data
+              custom_conf: /etc/postgresql.conf
+              listen: 0.0.0.0:15432
+              connect_address: ${NODE_IP:-127.0.0.1}:15432
+              use_unix_socket: true
+              pgpass: /tmp/pgpass
+              parameters:
+                unix_socket_directories: /var/run/postgresql
+                ssl: "on"
+                ssl_cert_file: /tls/node.crt
+                ssl_key_file: /tls/node.key
+                password_encryption: scram-sha-256
+                shared_preload_libraries: pg_stat_statements
+              pg_hba:
+                - local all all trust
+                - hostssl replication replicator all scram-sha-256
+                - hostssl all all all scram-sha-256
 ```
 
 ## Start and verify
@@ -131,6 +293,91 @@ claim the new crawl.
 | --- | --- |
 | Two or more containers on one Docker host with SQLite | Mount the same local Docker volume at `/data` in every container. This shares `index.sqlite3`, `ArchiveBox.conf`, and captures. Keep SQLite on a local filesystem with working file locks. Never put it on NFS, SMB, or an object storage mount. |
 | Multiple hosts with PostgreSQL and Backblaze B2 or S3 | Give each server its own local `/data`. Set `ARCHIVEBOX_DATABASE_ENGINE=postgresql` and point `ARCHIVEBOX_DATABASE_HOST`, `ARCHIVEBOX_DATABASE_PORT`, `ARCHIVEBOX_DATABASE_NAME`, `ARCHIVEBOX_DATABASE_USER`, and `ARCHIVEBOX_DATABASE_PASSWORD` at the same database. Configure [Storage setup](#storage-setup) once for the collection and restart all servers. |
+
+For **automatic PostgreSQL failover on three Linux hosts**, use the
+`postgres` profile above. [Patroni](https://patroni.github.io/latest/replication_modes.html)
+manages PostgreSQL 17 streaming replication. Each host has an etcd vote.
+Two hosts can elect a new writer in about a minute. Replication is
+asynchronous, so a sudden failure can lose writes still in transit.
+A higher `FAILOVER_PRIORITY` favors a caught-up replica in an election.
+A returning primary rejoins as a replica.
+
+Use private addresses reachable from all three hosts and their containers.
+Allow TCP 2379 and 2380 for etcd, 8008 for Patroni and 15432 for PostgreSQL
+between hosts. Restrict these ports to the private network. Give each host
+a separate data directory and TLS certificate. The following example uses
+`node1`, `node2` and `node3`. Replace the addresses everywhere.
+
+On a trusted machine, generate a private CA and credentials **once** with
+Bash and OpenSSL. Keep the CA key offline. Copy only each host's own
+`tls/` directory and the shared `patroni.env` to its deployment directory.
+
+```bash
+umask 077
+openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:prime256v1 -nodes -keyout ca.key -out ca.crt -days 3650 -subj /CN=ArchiveBox
+for member in node1=10.0.0.1 node2=10.0.0.2 node3=10.0.0.3; do
+    name=${member%=*}; ip=${member#*=}
+    mkdir -p "$name/tls"
+    cp ca.crt "$name/tls/"
+    openssl req -new -newkey ec -pkeyopt ec_paramgen_curve:prime256v1 -nodes -keyout "$name/tls/node.key" -out "$name/node.csr" -subj "/CN=$name"
+    openssl x509 -req -in "$name/node.csr" -CA ca.crt -CAkey ca.key -CAcreateserial -days 3650 -extfile <(echo "subjectAltName=IP:$ip,IP:127.0.0.1") -out "$name/tls/node.crt"
+done
+echo "PATRONI_SUPERUSER_PASSWORD=$(openssl rand -hex 32)" > patroni.env
+echo "PATRONI_REPLICATION_PASSWORD=$(openssl rand -hex 32)" >> patroni.env
+```
+
+On each host, add the following to `.env`. Set `ARCHIVEBOX_MACHINE_ID`,
+`NODE_IP` and priority per host (for example 100, 90, 80). Use the same
+random application password and secret key on all three. Set
+`COMPOSE_PROFILES=postgres,watchtower` on a private node. Use the same
+`BASE_URL` everywhere. For an existing deployment, preserve its secret key.
+
+```dotenv
+COMPOSE_PROFILES=postgres,watchtower,tunnel
+ARCHIVEBOX_MACHINE_ID=node1
+NODE_IP=10.0.0.1
+FAILOVER_PRIORITY=100
+ETCD_INITIAL_CLUSTER=node1=https://10.0.0.1:2380,node2=https://10.0.0.2:2380,node3=https://10.0.0.3:2380
+ETCD_HOSTS=10.0.0.1:2379,10.0.0.2:2379,10.0.0.3:2379
+ARCHIVEBOX_DATABASE_ENGINE=postgresql
+ARCHIVEBOX_DATABASE_HOST=10.0.0.1,10.0.0.2,10.0.0.3
+ARCHIVEBOX_DATABASE_PORT=15432
+ARCHIVEBOX_DATABASE_NAME=archivebox
+ARCHIVEBOX_DATABASE_USER=archivebox
+ARCHIVEBOX_DATABASE_PASSWORD=<application-password>
+SECRET_KEY=<collection-secret>
+PGSSLMODE=require
+```
+
+For a **new** cluster, run these commands on each host. Start all three
+etcd members before starting the first PostgreSQL server. To adopt existing
+data, follow [Patroni’s conversion procedure](https://patroni.github.io/latest/existing_data.html)
+instead. Only one manager may start PostgreSQL on a given data directory.
+
+```bash
+chmod 600 .env patroni.env
+sudo install -d -m 700 -o 1000 -g 1000 ./postgres
+sudo chown -R 1000:1000 ./tls
+docker compose up -d etcd
+```
+
+Start PostgreSQL first on the preferred primary, then on both peers.
+Wait for one leader and two streaming replicas.
+
+```bash
+docker compose up -d postgres
+docker compose exec postgres patronictl -c /etc/patroni.yml list
+```
+
+On the leader, create the application role and database once, entering
+the application password from `.env`. Then run `docker compose up -d` on
+every host. The shared host list and `PGTARGETSESSIONATTRS=read-write`
+direct new connections to the writable server.
+
+```bash
+docker compose exec postgres createuser --pwprompt archivebox
+docker compose exec postgres createdb --owner=archivebox archivebox
+```
 
 When servers start together, `archivebox init` serializes migrations using a
 PostgreSQL advisory lock or a local file lock on SQLite. Use a direct
@@ -268,7 +515,9 @@ For a remote host, run `ssh -L 5798:127.0.0.1:5798 user@your-server` first.
 Set the ArchiveBox server URL to `http://archivebox:5797`, enter your
 ArchiveBox API key, and choose a chat provider.
 
-If the provider needs a public webhook, start the bot’s own tunnel.
+If the provider needs a public webhook, install its Cloudflare account certificate
+as `./etc/cloudflared/cert.pem` with the directory and file writable by UID 65532,
+then start the bot’s own tunnel.
 This sets the DNS record for `chatbot.example.org`.
 
 ```bash
