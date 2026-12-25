@@ -45,8 +45,7 @@ TUNNEL_ID=<UUID>
 
 The default configuration stores the collection in `./data` and makes captures
 public. **For a private collection**, set `PERMISSIONS: private` and
-`PUBLIC_INDEX: "False"` before starting ArchiveBox. For remote storage,
-open [Admin → Machine → Storage setup](#storage-setup) after signing in.
+`PUBLIC_INDEX: "False"` before starting ArchiveBox. For remote storage, see [Storage setup](#storage-setup).
 
 ```yaml
 services:
@@ -79,6 +78,17 @@ services:
             # libpq tries the next host when this one is a standby.
             PGTARGETSESSIONATTRS: read-write
             PGSSLMODE:
+            # Optional S3-compatible storage (including Backblaze B2). Leave
+            # the provider unset to use the collection's saved connection.
+            ARCHIVEBOX_STORAGE_PROVIDER:
+            ARCHIVEBOX_STORAGE_BUCKET_NAME:
+            ARCHIVEBOX_STORAGE_ENDPOINT_URL:
+            ARCHIVEBOX_STORAGE_REGION_NAME:
+            ARCHIVEBOX_STORAGE_LOCATION:
+            ARCHIVEBOX_STORAGE_ACCESS_KEY:
+            ARCHIVEBOX_STORAGE_SECRET_KEY:
+            ARCHIVEBOX_STORAGE_UPLOAD:
+            ARCHIVEBOX_STORAGE_CACHE_MAX_BYTES:
 
     # Opt in with COMPOSE_PROFILES=watchtower in .env. The socket grants control of Docker.
     watchtower:
@@ -293,7 +303,7 @@ claim the new crawl.
 | Deployment | What to share |
 | --- | --- |
 | Two or more containers on one Docker host with SQLite | Mount the same local Docker volume at `/data` in every container. This shares `index.sqlite3`, `ArchiveBox.conf`, and captures. Keep SQLite on a local filesystem with working file locks. Never put it on NFS, SMB, or an object storage mount. |
-| Multiple hosts with PostgreSQL and Backblaze B2 or S3 | Give each server its own local `/data`. Set `ARCHIVEBOX_DATABASE_ENGINE=postgresql` and point `ARCHIVEBOX_DATABASE_HOST`, `ARCHIVEBOX_DATABASE_PORT`, `ARCHIVEBOX_DATABASE_NAME`, `ARCHIVEBOX_DATABASE_USER`, and `ARCHIVEBOX_DATABASE_PASSWORD` at the same database. Configure [Storage setup](#storage-setup) once for the collection and restart all servers. |
+| Multiple hosts with PostgreSQL and Backblaze B2 or S3 | Give each server its own local `/data`. Set `ARCHIVEBOX_DATABASE_ENGINE=postgresql` and point `ARCHIVEBOX_DATABASE_HOST`, `ARCHIVEBOX_DATABASE_PORT`, `ARCHIVEBOX_DATABASE_NAME`, `ARCHIVEBOX_DATABASE_USER`, and `ARCHIVEBOX_DATABASE_PASSWORD` at the same database. Use the same [storage settings](#storage-setup) on every host. |
 
 For **automatic PostgreSQL failover on three Linux hosts**, use the
 `postgres` profile above. [Patroni](https://patroni.github.io/latest/replication_modes.html)
@@ -393,7 +403,7 @@ run in that service. On SQLite, setting this on every container enables
 coordination between runners. Keep temporary directories local to each node.
 
 Use the same `BASE_URL`, `SECRET_KEY`, permissions, and capture defaults on
-every server. The storage connection is shared through the database and
+every server. Storage connections saved in the admin are shared through the database and
 encrypted using `SECRET_KEY`. Keep this key stable across restarts and
 back it up with the database. With uploads enabled, the storage worker
 mirrors import originals from `sources/` and portable persona files
@@ -437,7 +447,28 @@ and follow the setup wizard’s DNS and TLS checks.
 
 ## Storage setup
 
-Keep the `./data:/data` volume. As a superuser, open [Admin → Machine → Storage setup](Setting-Up-Storage), choose a destination and click **Continue**. Enter the destination and credentials, then check the list time and upload and download speeds. Leave the local cache limit at `0` to keep all local copies.
+Keep the `./data:/data` volume. For **Backblaze B2**, add these settings to
+`.env` on each host before starting ArchiveBox. Use the bucket’s S3 endpoint,
+the application key ID for `ARCHIVEBOX_STORAGE_ACCESS_KEY` and the application key for `ARCHIVEBOX_STORAGE_SECRET_KEY`.
+Use the same bucket and folder on every host. Omit `ARCHIVEBOX_STORAGE_LOCATION` for the bucket root.
+
+```dotenv
+ARCHIVEBOX_STORAGE_PROVIDER=s3
+ARCHIVEBOX_STORAGE_BUCKET_NAME=<bucket-name>
+ARCHIVEBOX_STORAGE_ENDPOINT_URL=https://s3.us-west-004.backblazeb2.com
+ARCHIVEBOX_STORAGE_LOCATION=archivebox
+ARCHIVEBOX_STORAGE_ACCESS_KEY=<application-key-id>
+ARCHIVEBOX_STORAGE_SECRET_KEY=<application-key>
+ARCHIVEBOX_STORAGE_UPLOAD=true
+```
+
+ArchiveBox detects the B2 region from the endpoint. Set `ARCHIVEBOX_STORAGE_CACHE_MAX_BYTES`
+to limit the local cache. Keep `.env` private and run `docker compose up -d archivebox`
+on each host after edits. Setting `ARCHIVEBOX_STORAGE_PROVIDER` overrides the entire saved
+connection on that host.
+
+To configure storage through the admin instead, leave `ARCHIVEBOX_STORAGE_PROVIDER` unset.
+As a superuser, open [Admin → Machine → Storage setup](Setting-Up-Storage), choose a destination and click **Continue**. Enter the destination and credentials, then check the list time and upload and download speeds. Leave the local cache limit at `0` to keep all local copies.
 
 ![Choosing a storage provider in the Admin UI](screenshots/storage/storage-provider.png)
 
