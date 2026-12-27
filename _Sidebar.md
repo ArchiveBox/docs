@@ -23,6 +23,7 @@
  - 📦 [Dependencies](https://github.com/ArchiveBox/ArchiveBox#dependencies)
  - 💿 [Disk Layout](https://github.com/ArchiveBox/ArchiveBox#archive-layout)
  - 🔒 [[Security Overview]]
+ - 🔑 [[Sharing and Permissions]]
  - 📝 [Developer Documentation](https://github.com/ArchiveBox/ArchiveBox#archivebox-development)
 
 # Guides

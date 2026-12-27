@@ -6,10 +6,10 @@
 
 <img src="https://imgur.zervice.io/aQZZcku.png" width="20%" align="right"/>
 
-- [CLI Usage](#CLI-Usage): Docs and examples for the ArchiveBox command line interface.
-- [Admin UI Usage](#UI-Usage): Docs and screenshots for the outputted HTML archive interface.
-- [Browser Extension Usage](#Browser-Extension-Usage): Docs and screenshots for the outputted HTML archive interface.
-- [Disk Layout](#Disk-Layout): Description of the archive folder structure and contents.
+- [CLI Usage](#cli-usage): Docs and examples for the ArchiveBox command line interface.
+- [Admin UI Usage](#ui-usage): Docs and screenshots for the outputted HTML archive interface.
+- [Browser Extension Usage](#browser-extension-usage): Docs and screenshots for the outputted HTML archive interface.
+- [Disk Layout](#disk-layout): Description of the archive folder structure and contents.
 
 **Related:**
 
@@ -37,10 +37,10 @@ You can share a single archivebox data directory between Docker and non-Docker i
 
 For more examples see [README: Usage](https://github.com/ArchiveBox/ArchiveBox#%EF%B8%8F-cli-usage) and [Docker](https://github.com/ArchiveBox/ArchiveBox/wiki/Docker) pages.
 
-- [Run ArchiveBox with configuration options](#Run-ArchiveBox-with-configuration-options)
-- [Import a single URL](#Import-a-single-URL)
-- [Import a list of URLs from a text file](#Import-a-list-of-URLs-from-a-text-file)
-- [Import list of links from browser history](#Import-list-of-links-from-browser-history)
+- [Run ArchiveBox with configuration options](#run-archivebox-with-configuration-options)
+- [Import a single URL](#import-a-single-url)
+- [Import a list of URLs from a text file](#import-a-list-of-urls-from-a-text-file)
+- [Import list of links from browser history](#import-list-of-links-from-browser-history)
 
 ---
 
@@ -134,16 +134,7 @@ archivebox add < safari_history.json
 
 ### Import browser cookies into a persona
 
-To archive logged-in sites, you can import cookies from your browser into a persona. This generates a `cookies.txt` file in the persona directory (used by wget/curl/yt-dlp, etc.) and, for Chromium-based browsers, also copies the profile into the persona so Chrome-based extractors can reuse it.
-
-```bash
-archivebox persona create --import=chrome personal
-# supported: chrome/chromium/brave/edge (Chromium-based only)
-# use --profile to target a specific profile (e.g. Default, Profile 1)
-# re-running import merges/dedupes cookies.txt (by domain/path/name) but replaces chrome_user_data
-```
-
-If cookie extraction fails, you can still export a Netscape-format `cookies.txt` using a browser extension and place it at `data/personas/<NAME>/cookies.txt`.
+See [Chrome profile setup](Chromium-Install.md#import-an-existing-browser-profile) for cookies, bookmarks, and host/Docker imports. Select the imported identity with `archivebox add --persona=personal URL`.
 
 <br/>
 
@@ -164,7 +155,7 @@ archivebox server 0.0.0.0:5797     # start the archivebox web server
 
 Open <http://admin.archivebox.localhost:5797/admin/> in a browser to create the first admin and finish web setup. To create additional accounts from the CLI, use `archivebox manage createsuperuser`.
 
-*See the [Configuration Wiki](https://github.com/ArchiveBox/ArchiveBox/wiki/Configuration#permissions) and [Security Wiki](https://github.com/ArchiveBox/ArchiveBox/wiki/Security-Overview#archiving-private-content) for more info...*
+*See the [Configuration Wiki](https://github.com/ArchiveBox/ArchiveBox/wiki/Configuration#permissions) and [Security Wiki](https://github.com/ArchiveBox/ArchiveBox/wiki/Security-Overview#archiving-content-behind-log-ins--advanced-users-only) for more info...*
 
 Or if you prefer to generate a [static HTML index](https://github.com/ArchiveBox/ArchiveBox#static-archive-exporting) instead of using the built-in web server, you can run `archivebox list --html --with-headers > ./index.html` and then open `./index.html` in a browser.  You should see something [like this](https://demo.archivebox.io).
 
@@ -206,7 +197,7 @@ Set up the official [ArchiveBox Browser Extension](https://github.com/ArchiveBox
    - [Firefox](https://addons.mozilla.org/en-US/firefox/addon/archivebox-exporter/)
 
 2. Log into your ArchiveBox server's admin UI in the same browser where you installed the extension, e.g.  
-   [`http://localhost:5797/admin/`](http://localhost:5797/admin/) or `https://demo.archivebox.io/admin/`<br>
+   [`http://localhost:5797/admin/`](http://localhost:5797/admin/) or `https://demo.archivebox.io/admin/`
    The extension will re-use your admin UI login session to submit URLs to your server, so *make sure to log in!*  
    . . .   
    *Alternatively:* You can configure Archivebox to [allow submitting URLs without requiring log-in](https://github.com/ArchiveBox/ArchiveBox/wiki/Configuration#public_index--public_snapshots--public_add_view)  
@@ -272,8 +263,8 @@ Simply back up the entire `data/` folder to back up your archive, e.g. `zip -r d
 For more info about ArchiveBox's database/filesystem layout and troubleshooting steps:
 - https://github.com/ArchiveBox/ArchiveBox/wiki/Security-Overview#output-folder
 - https://github.com/ArchiveBox/ArchiveBox/wiki/Upgrading-or-Merging-Archives
-- https://github.com/ArchiveBox/ArchiveBox/wiki/Upgrading-or-Merging-Archives#modify-the-archivebox-sqlite3-db-directly
-- https://github.com/ArchiveBox/ArchiveBox/wiki/Upgrading-or-Merging-Archives#database-troubleshooting
+- https://github.com/ArchiveBox/ArchiveBox/wiki/Usage#sql-shell-usage
+- https://github.com/ArchiveBox/ArchiveBox/wiki/Troubleshooting#database
 
 
 ### Large Archives
@@ -298,7 +289,7 @@ which are already in the index.
 
 For more info about troubleshooting filesystem permissions, performance, or issues when running on a NAS:
 - https://github.com/ArchiveBox/ArchiveBox/wiki/Security-Overview#output-folder
-- https://github.com/ArchiveBox/ArchiveBox/wiki/Upgrading-or-Merging-Archives#database-troubleshooting
+- https://github.com/ArchiveBox/ArchiveBox/wiki/Troubleshooting#database
 
 <br/>
 
@@ -322,9 +313,9 @@ UPDATE auth_user SET email = 'someNewEmail@example.com' WHERE username = 'someUs
 ```
 
 More info:
-- https://github.com/ArchiveBox/ArchiveBox#-sqlpythonfilesystem-usage
-- https://github.com/ArchiveBox/ArchiveBox/wiki/Upgrading-or-Merging-Archives#modify-the-archivebox-sqlite3-db-directly
-- https://github.com/ArchiveBox/ArchiveBox/wiki/Upgrading-or-Merging-Archives#database-troubleshooting
+- https://github.com/ArchiveBox/ArchiveBox#usage
+- https://github.com/ArchiveBox/ArchiveBox/wiki/Usage#sql-shell-usage
+- https://github.com/ArchiveBox/ArchiveBox/wiki/Troubleshooting#database
 - https://stackoverflow.com/questions/1074212/how-can-i-see-the-raw-sql-queries-django-is-running
 - https://adamobeng.com/wddbfs-mount-a-sqlite-database-as-a-filesystem/
 
@@ -361,7 +352,7 @@ $ archivebox shell
 ```
 
 For more info and example usage:
-- https://github.com/ArchiveBox/ArchiveBox/wiki/Upgrading-or-Merging-Archives#example-adding-a-new-user-with-a-hashed-password
+- https://github.com/ArchiveBox/ArchiveBox/wiki/Setting-up-Authentication#username--password-the-default
 - https://github.com/ArchiveBox/ArchiveBox/blob/dev/archivebox/cli/
 - https://github.com/ArchiveBox/ArchiveBox/blob/dev/archivebox/config/common.py
 - https://github.com/ArchiveBox/ArchiveBox/blob/dev/archivebox/core/models.py
@@ -389,6 +380,7 @@ os.chdir(DATA_DIR)
 
 # you must import and setup django first to establish a DB connection
 from archivebox.config.django import setup_django
+
 setup_django(check_db=True)
 
 # then import the specific API you need

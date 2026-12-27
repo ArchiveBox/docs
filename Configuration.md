@@ -11,12 +11,15 @@ TIMEOUT=120
 env TIMEOUT=120 archivebox add ~/Downloads/bookmarks_export.html
 ```
 
-Configuration resolves in order of lowest to highest precedence:
+Configuration resolves from schema defaults → `ArchiveBox.conf` → environment → Machine → Persona → Crawl → Snapshot → explicit runtime overrides, subject to each field's scope. Personas store overrides, not copies of system defaults; the Default persona passes through unchanged values. At creation, a crawl stores the resolved `crawl_frozen` settings, including explicit crawl overrides. Persona-owned plugin settings remain inherited unless explicitly overridden on the crawl: later persona edits and credential rotation must reach subsequent snapshots in long-running crawls. Core settings already captured on the crawl remain stable (e.g. `USER_AGENT`); `crawl_execution` settings such as binaries and browser runtime paths are resolved live. Snapshot config contains only local overrides, not another full copy.
 
-> `defaults` →   
->    `ArchiveBox.conf` → `env` → `Machine.config` → `Persona.config` → `Crawl.config` → `Snapshot.config`
+Resolve sources once, then project for the consumer without mutating source mappings or the process environment. Server/worker configuration keeps server settings; crawl records and hook environments exclude them, including inherited environment aliases. `BASE_URL`, `SONIC_DIR`, and `OPENCODE_STATE_DIR` remain available for capture. Internal-URL checks use current server routing settings rather than storing them on every crawl. Hooks receive necessary plugin credentials; saved process records redact them separately. Re-read persona/crawl settings between snapshots, preserve the existing browser-profile/cookie lifecycle, and add no config history or per-result copies.
 
-Most config can be changed on a `Persona` or `Crawl` mid-crawl, and it will apply on the next Snapshot captured. Server and dependency config settings may require restarting the ArchiveBox server to take effect.
+```text
+new crawl: resolved capture defaults + persona + explicit crawl overrides → stored Crawl.config
+next snapshot: stored crawl + live inherited/execution settings + sparse snapshot overrides → hook env
+persona TWOCAPTCHA_API_KEY changes → next snapshot sees it; explicit crawl value wins
+```
 
 For more examples see [Usage: Configuration](https://github.com/ArchiveBox/ArchiveBox/wiki/Usage#run-archivebox-with-configuration-options).
 
@@ -145,7 +148,7 @@ archivebox add --persona=personal https://members.example.com/feed
 **Possible Values:** [`Default`]/`personal`/`work`/...
 The persona profile used when no explicit persona is selected for a new crawl. The selected persona is stored on the Crawl row; `DEFAULT_PERSONA` is not duplicated into `Crawl.config`. Personas bundle a Chrome user-data-dir, a `cookies.txt`, auth state, a user-agent, and any other per-identity config into a single named profile, letting you swap between archiving contexts (logged-out vs. signed-into-work-account vs. signed-into-personal-account) without manually juggling files.
 
-ArchiveBox auto-creates the named persona on disk if it doesn't already exist. See the [Personas wiki page](https://github.com/ArchiveBox/ArchiveBox/wiki/Personas) for the full directory layout.
+ArchiveBox auto-creates the named persona on disk if it doesn't already exist. See the [Chromium profile setup guide](https://github.com/ArchiveBox/ArchiveBox/wiki/Chromium-Install#setting-up-a-chromium-user-profile) for profile setup instructions.
 
 *Related options:*
 [`COOKIES_FILE`](#cookies_file)
@@ -157,7 +160,7 @@ ArchiveBox auto-creates the named persona on disk if it doesn't already exist. S
 
 Regex pattern matched against every URL discovered during a crawl. Any matching URL is **excluded** from archiving — useful for blocking tracking pixels, ad networks, CDN-hosted CSS/fonts, or arbitrary file extensions you don't want to capture.
 
-The default skips common static assets (CSS, fonts, Google Fonts CDN) so they aren't re-fetched as separate Snapshots during recursive crawls — the parent page's `singlefile`/`dom` output already inlines them.
+The default skips common static assets (CSS, fonts, Google Fonts CDN) so they aren't re-fetched as separate Snapshots during recursive crawls — the parent page's `singlefile`/`dom` output already inlines them. It also excludes Hacker News vote and hide actions using `^https?://news\.ycombinator\.com/(?:vote|hide)/?(?:[?#]|$)`, while preserving stories, comments, profiles, and domain listings. Existing crawls retain their saved filter configuration.
 
 *Note: This option is also recognized under its legacy alias `URL_BLACKLIST`.*
 
@@ -188,7 +191,7 @@ Regex character class used to split tag strings (e.g. `news,politics; longform`)
 **Possible Values:** [`0`]/`50`/`500`/...
 Maximum number of unique URLs (Snapshots) a single crawl is allowed to produce. `0` means unlimited. Counts both seed URLs you submitted and URLs discovered by recursive crawlers (`parse_dom_outlinks`, `parse_html_urls`, etc.).
 
-Once the cap is reached, recursive crawlers stop emitting new Snapshots and the crawl is marked with `stop_reason = "crawl_max_urls"`. **Raising the cap later and re-queuing the crawl will resume discovery** — the limit state is persisted in `<crawl_dir>/.abx-dl/limits.json` and re-evaluated each tick.
+ArchiveBox enforces this cap when admitting URLs and creating Snapshot rows in its database. Hooks still emit discoveries; reaching the cap prevents additional Snapshot rows from being created. Raising the cap and re-queuing the crawl allows further discovery. The standalone `abx-dl` downloader does not enforce crawl-wide limits.
 
 > [!NOTE]
 > Use this as a safety net for recursive crawls (`--depth=N`) that could otherwise blow up to thousands of pages on link-heavy sites.
@@ -201,7 +204,7 @@ Once the cap is reached, recursive crawlers stop emitting new Snapshots and the 
 **Possible Values:** [`0`]/`50MB`/`5GB`/`104857600`/...
 Maximum cumulative output size (in bytes) a single crawl is allowed to produce across all of its Snapshots. `0` means unlimited.
 
-Accepts a raw byte count (`104857600`) or a unit-suffixed string (`100MB`, `5GB`, `1TiB`). Sizes are accumulated by the extractor service as each `ArchiveResult` writes its outputs to disk; once the cap is exceeded, in-flight Snapshots finish but no new ones are admitted and the crawl stops with `stop_reason = "crawl_max_size"`.
+Accepts a raw byte count (`104857600`) or a unit-suffixed string (`100MB`, `5GB`, `1TiB`). ArchiveBox sums the output sizes recorded on its Snapshot rows. Once the cap is reached, in-flight Snapshots finish but no new ones start, and the crawl reports `stop_reason = "crawl_max_size"`. This is a scheduling budget, not a hard filesystem quota; concurrent captures and cleanup can exceed it.
 
 > [!NOTE]
 > Bounds the **disk footprint** of a crawl, not the wire transfer — a 2MB HTML page can produce 50MB of screenshots, PDFs, SingleFile bundles, and media downloads, and this cap applies to the on-disk total.
@@ -211,13 +214,13 @@ Accepts a raw byte count (`104857600`) or a unit-suffixed string (`100MB`, `5GB`
 
 ---
 #### `CRAWL_TIMEOUT`
-**Possible Values:** [`0`]/`300`/`3600`/...
-Maximum total wall-clock runtime for a single crawl in seconds. `0` means unlimited.
+**Possible Values:** [`2592000`]/`0`/`300`/`3600`/...
+The default time limit for a crawl is 30 days (2,592,000 seconds). Set `0` for unlimited time. Existing crawls keep the limit saved when they were created.
 
-Distinct from [`TIMEOUT`](#timeout): `TIMEOUT` caps one extractor invocation on one Snapshot; `CRAWL_TIMEOUT` caps the *entire crawl* — all Snapshots, all extractors, all retries, all recursive discovery passes — together. Once exceeded the crawl is marked `stop_reason = "crawl_timeout"` and queued Snapshots are skipped.
+Distinct from [`TIMEOUT`](#timeout): `TIMEOUT` caps one extractor invocation on one Snapshot; `CRAWL_TIMEOUT` caps the *entire crawl* — all Snapshots, all extractors, all retries, all recursive discovery passes — together. The clock uses the earliest Snapshot `created_at` timestamp in the crawl and persists across resumes. Time spent queued after that Snapshot was created counts toward the budget; a crawl with no Snapshots has not started its clock. At Snapshot boundaries, an exhausted budget prevents queued Snapshots from starting and reports `stop_reason = "crawl_timeout"`; in-flight captures and cleanup can finish.
 
 > [!NOTE]
-> Useful as a hard ceiling for unattended/scheduled crawls (e.g. "spend at most 1 hour archiving Hacker News tonight"). Pair with `CRAWL_MAX_URLS` and `CRAWL_MAX_SIZE` for belt-and-suspenders bounds.
+> Useful as a scheduling budget for unattended/scheduled crawls (e.g. "spend at most 1 hour archiving Hacker News tonight"). Pair with `CRAWL_MAX_URLS` and `CRAWL_MAX_SIZE` for belt-and-suspenders bounds.
 
 *Related options:*
 [`TIMEOUT`](#timeout), [`CRAWL_MAX_URLS`](#crawl_max_urls), [`CRAWL_MAX_SIZE`](#crawl_max_size)
@@ -237,7 +240,7 @@ A positive value sets an explicit per-crawl ceiling; resource admission can stil
 **Possible Values:** [`0`]/`10MB`/`500MB`/...
 Maximum cumulative output size (in bytes) **per individual Snapshot**. `0` means unlimited. Same unit-suffix parsing as `CRAWL_MAX_SIZE` (`10MB`, `2GB`, raw bytes, etc.).
 
-Where `CRAWL_MAX_SIZE` is a *crawl-wide* budget, `SNAPSHOT_MAX_SIZE` puts a ceiling on any *one* page's output. Once a Snapshot's outputs exceed the cap, remaining extractors for that Snapshot are skipped and the Snapshot is tagged with `stop_reason = "snapshot_max_size"` — but the rest of the crawl continues normally.
+Where `CRAWL_MAX_SIZE` is a *crawl-wide* budget, `SNAPSHOT_MAX_SIZE` puts a ceiling on any *one* page's output. The downloader tracks reported output metadata in memory for the current run, counting each plugin/path once. At hook boundaries, reaching the cap stops additional hooks from starting; background cleanup still runs to preserve recordings. Retrying starts fresh accounting and preserves partial files until the hooks overwrite them. Unrun hooks receive no ArchiveResult rows, and the rest of the crawl continues normally.
 
 > [!NOTE]
 > Particularly useful when crawling sites with occasional huge pages (e.g. a forum where most threads are small but a few are 500MB media galleries) — it caps the outliers without throttling the whole crawl.
@@ -415,6 +418,8 @@ ArchiveBox splits its surfaces across three logical hosts: `admin.*` (Django adm
 
 SingleFile output is served as ordinary HTML in every mode; it remains usable in no-JS modes because SingleFile removes the page's scripts during capture. ArchiveWeb.page/ReplayWeb.page and MHTML use their existing trusted preview templates. ArchiveBox always attempts to load these viewers, including when the incoming request is plain HTTP, because HTTPS may be terminated by an upstream proxy. Browser service-worker rules still require ReplayWeb.page to be reached through HTTPS or localhost for replay to initialize.
 
+Trusted preview wrappers allow embedding by their own origin and the configured web/admin origins, so the collection UI can display snapshot-host previews without opening them to arbitrary embedding sites. PDF previews use a document frame rather than an object/embed, retaining `object-src 'none'` on the wrapper. Allowing a trusted viewer's scripts does not exempt the archived documents inside it from their replay policy; the MHTML viewer keeps its archived child document sandboxed without scripts.
+
 > [!WARNING]
 > Switching to any mode whose name starts with `unsafe-` or `danger-` is logged at startup and surfaces a banner in the UI. **Don't use these modes on a public hostname** — archived JavaScript will run on the same origin as your admin session.
 
@@ -587,9 +592,12 @@ When `True`, every LDAP user who successfully authenticates is auto-promoted to 
 
 ## Storage Settings
 
-To choose a remote provider, test the connection or set a local cache limit, open [Admin → Machine → Storage setup](Setting-Up-Storage) as a superuser. Restart each server after saving the connection.
+To choose a provider, test the connection or set a local cache limit, open [Admin → Machine → Storage setup](Setting-Up-Storage.md) as a superuser. Restart each server after saving the connection.
 
 *Options for the on-disk layout, file permissions, and temp/lib directories that ArchiveBox reads and writes during archiving.*
+
+> [!NOTE]
+> Docker-only [`PUID` and `PGID`](https://github.com/ArchiveBox/ArchiveBox/wiki/Troubleshooting#docker-permissions-issues) are entrypoint environment variables, not ArchiveBox configuration keys.
 
 ---
 <a id="dir_output_permissions"></a>
@@ -625,7 +633,7 @@ If ArchiveBox detects the configured `TMP_DIR` is unwritable or too long, it wil
 ---
 #### `ABXPKG_LIB_DIR`
 **Possible Values:** [`<user-config>/abx/lib`]/`/opt/archivebox/lib`/`~/.config/abx/lib`/...
-Path for installed binary dependencies (`chromium`, `single-file`, `yt-dlp`, `ripgrep`, etc.) managed by `abxpkg`. The default is the platform-standard user-config location (`~/.config/abx/lib` on Linux, `~/Library/Application Support/abx/lib` on macOS, `%APPDATA%\abx\lib` on Windows) so a single binary installation can be shared across multiple collections on the same machine without re-downloading.
+Path for installed binary dependencies (`chromium`, `single-file`, `yt-dlp`, etc.) managed by `abxpkg`. The default is the platform-standard user-config location (`~/.config/abx/lib` on Linux, `~/Library/Application Support/abx/lib` on macOS, `%APPDATA%\abx\lib` on Windows) so a single binary installation can be shared across multiple collections on the same machine without re-downloading.
 
 > [!NOTE]
 > `ABXPKG_LIB_DIR` can grow to several GB. Put it on a fast local disk — running extractors off a network-mounted `ABXPKG_LIB_DIR` will be painfully slow.
@@ -665,7 +673,7 @@ ArchiveBox stores all of its index metadata in a single SQLite database file (`i
 > These are advanced operator tuning options. If you are not actively diagnosing `database is locked` errors or planning a non-default storage layout, you can safely leave everything in this section at its default.
 
 *Learn more:*
-- https://github.com/ArchiveBox/ArchiveBox/wiki/Troubleshooting#sqlite-database-is-locked
+- https://github.com/ArchiveBox/ArchiveBox/wiki/Troubleshooting#database-and-filesystem-contention-issues-when-running-multiple-archivebox-processes
 - https://www.sqlite.org/wal.html
 - https://www.sqlite.org/pragma.html
 
@@ -779,21 +787,20 @@ Lower values retry more aggressively (useful if you expect locks to clear quickl
 ArchiveBox can index Snapshot text/HTML output into searchable indexes that power the search bar in the Web UI and the `archivebox search <query>` CLI command. Multiple backend engines can be enabled at once; `SEARCH_BACKEND_ENGINE` selects the default used by the UI and CLI.
 
 > [!NOTE]
-> Each backend has its own tuning knobs (e.g. [Sonic](https://plugins.archivebox.io/#search_backend_sonic) host/port, [ripgrep](https://plugins.archivebox.io/#search_backend_ripgrep) flags, [SQLite FTS](https://plugins.archivebox.io/#search_backend_sqlite) database path). Those backend-specific options now live with the plugin that implements them — see the [abx-plugins docs](https://plugins.archivebox.io/) for the full per-backend schema.
+> Each backend has its own tuning knobs (e.g. [Sonic](https://plugins.archivebox.io/#search_backend_sonic) host/port, [SQLite FTS](https://plugins.archivebox.io/#search_backend_sqlite) database path). Those backend-specific options now live with the plugin that implements them — see the [abx-plugins docs](https://plugins.archivebox.io/) for the full per-backend schema.
 
 ---
 #### `SEARCH_BACKEND_ENGINE`
-**Possible Values:** [`ripgrep`]/`sqlite`/`sonic`
+**Possible Values:** [`sonic`]/`sqlite`
 
 Which search backend engine to use when running `archivebox search` and rendering the Web UI search bar.
 
-- **`ripgrep`** — Pure filesystem grep across each Snapshot's archived output (HTML, text, metadata) via the [`search_backend_ripgrep`](https://plugins.archivebox.io/#search_backend_ripgrep) plugin. No extra daemon, no extra database to maintain — just install `rg` and it works. Slow on very large collections (each query re-scans the disk) but always 100% correct: results reflect what's actually on disk *right now*, no stale index. ArchiveBox keeps it enabled as the fallback when Sonic is unavailable.
 
 - **`sonic`** *(default)* — Fast, suggest-style fuzzy search via a running [Sonic](https://github.com/valeriansaliou/sonic) daemon (configured via the [`search_backend_sonic`](https://plugins.archivebox.io/#search_backend_sonic) plugin). ArchiveBox pushes text into Sonic at index time and queries it at search time. Sub-millisecond queries even at very large scale; ArchiveBox starts the managed service automatically when this backend is selected.
 
-- **`sqlite`** — FTS5 full-text index stored alongside ArchiveBox's main `index.sqlite3`, configured via the [`search_backend_sqlite`](https://plugins.archivebox.io/#search_backend_sqlite) plugin. No extra processes, no extra binary — uses the SQLite already shipped with Python. Faster than `ripgrep` on large collections, slightly slower than `sonic`, but no daemon to babysit. Good middle ground for users who want a real index without operational overhead.
+- **`sqlite`** — FTS5 full-text index stored alongside ArchiveBox's main `index.sqlite3`, configured via the [`search_backend_sqlite`](https://plugins.archivebox.io/#search_backend_sqlite) plugin. No extra processes, no extra binary — uses the SQLite already shipped with Python. Good middle ground for users who want a real index without operational overhead.
 
-*Note: Backend-specific tuning ([Sonic](https://plugins.archivebox.io/#search_backend_sonic) host/port/password, [ripgrep](https://plugins.archivebox.io/#search_backend_ripgrep) flag overrides, [SQLite FTS](https://plugins.archivebox.io/#search_backend_sqlite) database path, indexer batch size, etc.) lives in each search-backend plugin's own config schema — see the [abx-plugins docs](https://plugins.archivebox.io/) for the full per-backend option list.*
+*Note: Backend-specific tuning ([Sonic](https://plugins.archivebox.io/#search_backend_sonic) host/port/password, [SQLite FTS](https://plugins.archivebox.io/#search_backend_sqlite) database path, indexer batch size, etc.) lives in each search-backend plugin's own config schema — see the [abx-plugins docs](https://plugins.archivebox.io/) for the full per-backend option list.*
 
 ---
 
@@ -1003,11 +1010,6 @@ SHOW_PROGRESS=False archivebox add < urls.txt
 <a id="responses-settings"></a>
 <a id="responses_enabled"></a>
 <a id="responses_timeout"></a>
-<a id="ripgrep-search-settings"></a>
-<a id="ripgrep_args"></a>
-<a id="ripgrep_args_extra"></a>
-<a id="ripgrep_binary"></a>
-<a id="ripgrep_timeout"></a>
 <a id="rss-url-parser-settings"></a>
 <a id="screenshot-settings"></a>
 <a id="screenshot_enabled"></a>

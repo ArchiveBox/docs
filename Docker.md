@@ -1,21 +1,25 @@
 # Docker
 
+For desktop browser cookies and bookmarks, see [Chrome profile setup](Chromium-Install.md#import-an-existing-browser-profile).
+
 ## Overview
+
+For remote storage, keep the standard data volume and open [Admin → Machine → Storage setup](Setting-Up-Storage.md) after signing in as a superuser.
 
 Running ArchiveBox with Docker allows you to manage it in a container without exposing it to the rest of your system. ArchiveBox generally works the same in Docker as it does outside Docker. You can even use `uv`-installed ArchiveBox and Docker ArchiveBox in tandem, as they both share the same data directory format.
 
 <img src="https://imgur.zervice.io/qFAPRwC.png" width="20%" align="right"/>
 
-- [Overview](#Overview)
+- [Overview](#overview)
 - [Docker Compose](#docker-compose) ⭐️ (recommended)
   - [Setup](#setup)
-  - [Upgrading](https://github.com/ArchiveBox/ArchiveBox/wiki/Upgrading-or-Merging-Archives#upgrading-with-docker-compose-%EF%B8%8F)
+  - [Upgrading](https://github.com/ArchiveBox/ArchiveBox/wiki/Upgrading#upgrading-with-docker-compose-%EF%B8%8F)
   - [Usage](#usage)
   - [Accessing the data](#accessing-the-data)
   - [Configuration](#configuration)
 - [Plain Docker](#docker)
   - [Setup](#setup-1)
-  - [Upgrading](https://github.com/ArchiveBox/ArchiveBox/wiki/Upgrading-or-Merging-Archives#upgrading-with-plain-docker)
+  - [Upgrading](https://github.com/ArchiveBox/ArchiveBox/wiki/Upgrading#upgrading-with-plain-docker)
   - [Usage](#usage-1)
   - [Accessing the data](#accessing-the-data-1)
   - [Configuration](#configuration-1)
@@ -31,16 +35,15 @@ docker pull archivebox/archivebox:dev
 - [`docker-compose.yml`](https://github.com/ArchiveBox/ArchiveBox/blob/dev/docker-compose.yml)
 
 Published [Docker tags](https://hub.docker.com/r/archivebox/archivebox/tags):
-- `:dev` and `:dev-unstable` for nightly/hourly bleeding-edge builds (breaks often, only for developers and willing beta testers)
-- `:x.xrcN` and `:x.x.xrcN` for tagged pre-release alpha versions
+- `:dev` for unstable alpha builds (breaks often, only for developers and willing beta testers)
+- `:x.xrcN` and `:x.x.xrcN` for specific RC versions
 - `:sha-xxxxxxx` for builds of specific git commits (to test or pin specific PRs or commits)
-- `:latest` or `:main` for most recent stable release
 
 <br/>
 
 > [!IMPORTANT]
 > *Make sure Docker is **[installed](https://docs.docker.com/install/#supported-platforms)** and up-to-date before following any instructions below!*  ➡️  
-> Check both commands before continuing: `docker --version` and `docker compose version` (Compose >= v2 is required).
+> Check both commands before continuing: `docker --version` and `docker compose version` (Compose v2 is required).
 
 <br/>
 
@@ -61,7 +64,8 @@ You can uncomment sections within it to enable extra features, or run the basic 
 mkdir -p ~/archivebox/data && cd ~/archivebox
 
 # download the compose file into the directory
-curl -fsSL 'https://raw.githubusercontent.com/ArchiveBox/ArchiveBox/dev/docker-compose.yml' > docker-compose.yml
+curl -fsSL 'https://docker-compose.archivebox.io' > docker-compose.yml
+# (shortcut for getting https://raw.githubusercontent.com/ArchiveBox/ArchiveBox/dev/docker-compose.yml)
 
 # pull and start the current image
 # (the server initializes a new collection automatically)
@@ -71,16 +75,17 @@ docker compose up -d --wait
 
 Open <http://admin.archivebox.localhost:5797> and follow the setup wizard to create the first admin and configure web access. Existing `BASE_URL` and security settings are used as-is, so configured servers skip the web-access wizard.
 
-ArchiveBox installs and enables both ripgrep and [Sonic](https://github.com/valeriansaliou/sonic). Sonic is selected by default in the UI, while ripgrep remains available as the fallback. To select ripgrep explicitly:
+ArchiveBox uses the Sonic full-text index by default. To select SQLite FTS:
+
 ```bash
-docker compose exec archivebox archivebox config --set SEARCH_BACKEND_ENGINE=ripgrep
+docker compose exec archivebox archivebox config --set SEARCH_BACKEND_ENGINE=sqlite
 ```
 
 <br/>
 
 ### Upgrading
 
-See the wiki page on [Upgrading or Merging Archives: Upgrading with Docker Compose](https://github.com/ArchiveBox/ArchiveBox/wiki/Upgrading-or-Merging-Archives#upgrading-with-docker-compose-%EF%B8%8F) for instructions. ➡️
+See the wiki page on [Upgrading or Merging Archives: Upgrading with Docker Compose](https://github.com/ArchiveBox/ArchiveBox/wiki/Upgrading#upgrading-with-docker-compose-%EF%B8%8F) for instructions. ➡️
 
 <br/>
 
@@ -126,9 +131,20 @@ docker compose exec archivebox archivebox add --depth=1 'https://example.com/som
 
 ### Accessing the data
 
-The outputted archive data is stored in `data/` (relative to the project root), or whatever folder path you specified in the `docker-compose.yml` `volumes:` section. The mounted directory must be writable by its current owner; the entrypoint detects that non-root owner and runs ArchiveBox with matching permissions.
+The outputted archive data is stored in `data/` (relative to the project root), or whatever folder path you specified in the `docker-compose.yml` `volumes:` section. The mounted directory must be writable by its current owner; by default the entrypoint detects that non-root owner and runs ArchiveBox with matching permissions.
 
-To access a result directly via the filesystem, follow its backwards-compatible `./data/archive/<timestamp>` symlink, or browse the canonical `./data/archive/users/<user>/snapshots/<date>/<domain>/<uuid>/` tree.
+<a id="puid--pgid"></a>
+#### Docker `PUID` / `PGID`
+
+`PUID` and `PGID` are optional Docker-entrypoint environment variables for mounts with a fixed numeric identity, such as NFS/CIFS/FUSE. They override owner autodetection and are not ArchiveBox config keys: do not put them in `ArchiveBox.conf` or use `archivebox config --set`. Both must be numeric. `PUID=0` is ignored in favor of the detected/default non-root UID so ArchiveBox and Chrome never run as root; `PGID=0` is permitted for a group-writable mount.
+
+```bash
+PUID=1000 PGID=1000 docker compose up -d --wait
+```
+
+Leave them unset for normal local bind mounts. When you do set them, match the effective numeric owner/group or ACL configured by the storage server; container root cannot override server-side permission enforcement such as NFS `root_squash`.
+
+To access a current snapshot directly on disk, browse `./data/archive/users/<username>/snapshots/<YYYYMMDD>/<domain>/<snapshot UUID>/`. The snapshot UUID is written without hyphens. The top-level `./data/archive/<timestamp>` path belongs to the legacy layout.
 
 Alternatively, to use the web UI, start the server with:
 ```bash
@@ -211,13 +227,13 @@ Then open `/admin/` on the hostname or IP used to reach ArchiveBox (local exampl
 
 *(You can create a collection in any directory you want, `~/archivebox/data` is just used as an example here)*
 
-If you encounter permissions issues, make sure the mounted data directory is writable by its intended owner. Docker startup automatically uses the first non-root owner detected from the existing collection, or the default `archivebox` user when the data directory is root-owned.
+If you encounter permissions issues, make sure the mounted data directory is writable by its intended owner. Docker startup uses explicit [`PUID`/`PGID`](#docker-puid--pgid) values when supplied, otherwise the first non-root owner detected from the existing collection or the default `archivebox` user when the data directory is root-owned.
 
 <br/>
 
 ### Upgrading
 
-See the wiki page on [Upgrading or Merging Archives: Upgrading with plain Docker](https://github.com/ArchiveBox/ArchiveBox/wiki/Upgrading-or-Merging-Archives#upgrading-with-plain-docker) for instructions. ➡️
+See the wiki page on [Upgrading or Merging Archives: Upgrading with plain Docker](https://github.com/ArchiveBox/ArchiveBox/wiki/Upgrading#upgrading-with-plain-docker) for instructions. ➡️
 
 <br/>
 
@@ -258,7 +274,7 @@ The `docker run` `-v /path/on/host:/path/inside/container` flag specifies where 
 
 For example to use a folder on an external USB drive (instead of the current directory `$PWD` or `~/archivebox/data`):
 ```bash
-docker run -it -v /media/USB-DRIVE/archivebox/data:/data archivebox/archivebox:dev ...
+docker run -it --ulimit nofile=8192:8192 -v /media/USB-DRIVE/archivebox/data:/data archivebox/archivebox:dev ...
 ```
 
 Then to view your data, you can look in the folder on the host `/media/USB-DRIVE/archivebox/data`, or use the Web UI:

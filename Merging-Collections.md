@@ -1,34 +1,37 @@
 # Merging Collections
 
-Import completed snapshots by copying their archive files into the destination collection and rescanning. Recorded snapshot UUIDs and dates are preserved; the source database is not needed.
+Copy snapshot directories into the destination collection, then explicitly rescan them. Ordinary `archivebox init` and `archivebox update` intentionally avoid discovering current-layout orphan directories: that would make every startup/update scan the entire collection.
 
-Use a current ArchiveBox version and back up both collections before starting. Run these commands with the collections stopped:
+1. Finish active captures and stop the ArchiveBox server and runners in both collections before backing up and copying. Keep the destination stopped until the rescan finishes. Upgrade legacy collections using the normal [Upgrading](https://github.com/ArchiveBox/ArchiveBox/wiki/Upgrading) instructions.
+2. Initialize the destination collection with `archivebox init`.
+3. Copy or drag the contents of each source `archive/` into the destination `archive/`, preserving the `users/<username>/snapshots/<date>/<domain>/<uuid>/` hierarchy and every snapshot's `index.jsonl`. Inspect collisions; do not overwrite different files at the same path. Do not replace the destination SQLite database.
+4. From the destination data directory, run:
 
 ```bash
-mkdir -p /path/to/destination/data
-cd /path/to/destination/data
 archivebox init
-
-rsync -a --ignore-existing /path/to/source/data/archive/ ./archive/
-archivebox update --rescan --migrate-only
+archivebox update --rescan --migrate-only --index-only
 archivebox status
 ```
 
-Keep each snapshot's saved files and `index.jsonl` (or legacy `index.json`) together at their original relative path under `archive/`. This works with both `archive/users/<user>/snapshots/<date>/<domain>/<uuid>/` and legacy `archive/<timestamp>/` directories.
-
-Open the destination's web UI to browse the imported snapshots. To make their saved content searchable, run:
+With Docker Compose:
 
 ```bash
-archivebox update --index-only
+docker compose stop archivebox
+docker compose run --rm archivebox init
+docker compose run --rm archivebox update --rescan --migrate-only --index-only
+docker compose run --rm archivebox status
+docker compose up -d
 ```
 
-For multiple source collections, repeat the copy and rescan steps, keeping distinct captures in separate snapshot directories. You can also import into an existing destination. Rerunning the rescan reuses snapshots already imported.
+`--rescan` deliberately performs an O(N) scan of snapshot directories. It imports sealed orphan snapshots, restores missing archive-result records and tags, and repairs missing metadata files and crawl links for known snapshots. It does not recover missing payload bytes or guess the identity of malformed metadata. Unresolved directories are reported, retained in place, and cause a nonzero exit status. Real legacy `archive/<timestamp>/` directories still use the existing filesystem migration flow.
 
-For Docker Compose, replace `archivebox` with `docker compose run --rm archivebox` and copy the files into the destination's mounted data directory.
+The scan preserves Snapshot, Crawl, and ArchiveResult IDs and the timestamps present in their metadata. ID/URL/timestamp conflicts are reported rather than assigned replacement IDs. Existing destination records take precedence over imported metadata. Missing owners are created as inactive accounts, without importing passwords or granting administrator privileges. Older metadata without permissions imports privately; exports without Crawl records or creation timestamps cannot reproduce those missing fields exactly. Machine-local processes, credentials, schedules, and full user accounts are not synchronized.
 
-After you've confirmed your Snapshots are present in the new index, the old `index.sqlite3`, `index.json`, `index.html`, etc. main index files from the old archives can be safely deleted. You can optionally merge the contents of `ArchiveBox.conf` (your ArchiveBox config options), `sources/` (copies of all URLs imported in their original format), `logs/` (ArchiveBox error logs and debug info), and other root-level items yourself if that data is important to you.
+Stop with Ctrl+C and rerun the same command to resume. There is no checkpoint file or new database state: each successful record is durable, and the scan compares existing IDs/results/tags/links before doing repair work. It discovers orphans before repairing known snapshots, with newest date/UUID names first in each group. Completed imports move to the known group on restart. Add `--reverse` to process oldest first instead. Known snapshot asset checks reuse the existing output manifest scanner. A restart still enumerates directories and reads metadata to find incomplete work; timestamps alone cannot prove completeness because copied files may retain old dates. Filters, `--resume`, and `--continuous` cannot be combined with `--rescan`.
 
-For more information about why Snapshot index files are usually updated lazily, see: https://github.com/ArchiveBox/ArchiveBox/issues/962
+`--rescan` discovers filesystem-only snapshots and implies filesystem maintenance without new captures. `--migrate-only` eagerly finishes pending migrations for known database snapshots; ordinary updates leave them lazy. `--index-only` adds selected sealed snapshots missing from local search indexes. All three explicit modes default to newest first; `--reverse` flips the order. `archivebox update --rescan` is enough when the local indexes are up to date.
+
+For shared remote mounts, first make sure newly written objects have uploaded and the destination's directory cache can see them. Sharing `archive/` does not synchronize independent databases automatically. Confirm imported entries and representative archived files before removing any source or backup copies.
 
 ---
 
