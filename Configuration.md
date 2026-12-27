@@ -1,6 +1,6 @@
 # Configuration
 
-Configuration of ArchiveBox is done by using the `archivebox config` command, modifying the `ArchiveBox.conf` file in the data folder, or by setting environment variables as process defaults. All three methods work in Docker as well.
+Configuration of ArchiveBox is done by using the `archivebox config` command, modifying the `ArchiveBox.conf` file in the data folder, or by setting environment variables. All three methods work in Docker as well.
 
 *Some equivalent examples of setting some configuration options:*
 ```bash
@@ -11,14 +11,14 @@ TIMEOUT=120
 env TIMEOUT=120 archivebox add ~/Downloads/bookmarks_export.html
 ```
 
-Configuration resolves from schema defaults → `ArchiveBox.conf` → environment → Machine → Persona → Crawl → Snapshot → explicit runtime overrides, subject to each field's scope. Personas store overrides, not copies of system defaults; the Default persona passes through unchanged values. At creation, a crawl stores the resolved `crawl_frozen` settings, including explicit crawl overrides. Persona-owned plugin settings remain inherited unless explicitly overridden on the crawl: later persona edits and credential rotation must reach subsequent snapshots in long-running crawls. Core settings already captured on the crawl remain stable (e.g. `USER_AGENT`); `crawl_execution` settings such as binaries and browser runtime paths are resolved live. Snapshot config contains only local overrides, not another full copy.
+**Environment variables have the highest priority**, including values set by Docker Compose or systemd. For each setting, ArchiveBox checks the environment, explicit runtime overrides, Snapshot, Crawl, Persona and Machine in that order, subject to the field’s scope. Before the Machine record is available it reads `ArchiveBox.conf`. Unset fields use their schema defaults. Personas store overrides, not copies of system defaults; the Default persona passes through unchanged values. At creation, a crawl stores the resolved `crawl_frozen` settings, including explicit crawl overrides. Persona-owned plugin settings remain inherited unless explicitly overridden on the crawl: later persona edits and credential rotation must reach subsequent snapshots in long-running crawls. Core settings already captured on the crawl remain stable (e.g. `USER_AGENT`); `crawl_execution` settings such as binaries and browser runtime paths are resolved live. Snapshot config contains only local overrides, not another full copy.
 
 Resolve sources once, then project for the consumer without mutating source mappings or the process environment. Server/worker configuration keeps server settings; crawl records and hook environments exclude them, including inherited environment aliases. `BASE_URL`, `SONIC_DIR`, and `OPENCODE_STATE_DIR` remain available for capture. Internal-URL checks use current server routing settings rather than storing them on every crawl. Hooks receive necessary plugin credentials; saved process records redact them separately. Re-read persona/crawl settings between snapshots, preserve the existing browser-profile/cookie lifecycle, and add no config history or per-result copies.
 
 ```text
 new crawl: resolved capture defaults + persona + explicit crawl overrides → stored Crawl.config
-next snapshot: stored crawl + live inherited/execution settings + sparse snapshot overrides → hook env
-persona TWOCAPTCHA_API_KEY changes → next snapshot sees it; explicit crawl value wins
+next snapshot: stored crawl + live inherited/execution settings + snapshot overrides + worker environment → hook env
+persona TWOCAPTCHA_API_KEY changes → next snapshot sees it; an explicit crawl value wins unless the worker sets it in the environment
 ```
 
 For more examples see [Usage: Configuration](https://github.com/ArchiveBox/ArchiveBox/wiki/Usage#run-archivebox-with-configuration-options).
@@ -191,7 +191,7 @@ Regex character class used to split tag strings (e.g. `news,politics; longform`)
 **Possible Values:** [`0`]/`50`/`500`/...
 Maximum number of unique URLs (Snapshots) a single crawl is allowed to produce. `0` means unlimited. Counts both seed URLs you submitted and URLs discovered by recursive crawlers (`parse_dom_outlinks`, `parse_html_urls`, etc.).
 
-ArchiveBox enforces this cap when admitting URLs and creating Snapshot rows in its database. Hooks still emit discoveries; reaching the cap prevents additional Snapshot rows from being created. Raising the cap and re-queuing the crawl allows further discovery. The standalone `abx-dl` downloader does not enforce crawl-wide limits.
+ArchiveBox enforces this cap when admitting URLs and creating Snapshot rows in its database. Hooks still emit discoveries; reaching the cap prevents additional Snapshot rows from being created. Raising the cap and re-queuing the crawl allows further discovery. The standalone `abx-dl` CLI does not enforce crawl-wide limits.
 
 > [!NOTE]
 > Use this as a safety net for recursive crawls (`--depth=N`) that could otherwise blow up to thousands of pages on link-heavy sites.
@@ -240,7 +240,7 @@ A positive value sets an explicit per-crawl ceiling; resource admission can stil
 **Possible Values:** [`0`]/`10MB`/`500MB`/...
 Maximum cumulative output size (in bytes) **per individual Snapshot**. `0` means unlimited. Same unit-suffix parsing as `CRAWL_MAX_SIZE` (`10MB`, `2GB`, raw bytes, etc.).
 
-Where `CRAWL_MAX_SIZE` is a *crawl-wide* budget, `SNAPSHOT_MAX_SIZE` puts a ceiling on any *one* page's output. The downloader tracks reported output metadata in memory for the current run, counting each plugin/path once. At hook boundaries, reaching the cap stops additional hooks from starting; background cleanup still runs to preserve recordings. Retrying starts fresh accounting and preserves partial files until the hooks overwrite them. Unrun hooks receive no ArchiveResult rows, and the rest of the crawl continues normally.
+Where `CRAWL_MAX_SIZE` is a *crawl-wide* budget, `SNAPSHOT_MAX_SIZE` puts a ceiling on any *one* page's output. `abx-dl` tracks reported output metadata in memory for the current run, counting each plugin/path once. At hook boundaries, reaching the cap stops additional hooks from starting; background cleanup still runs to preserve recordings. Retrying starts fresh accounting and preserves partial files until the hooks overwrite them. Unrun hooks receive no ArchiveResult rows, and the rest of the crawl continues normally.
 
 > [!NOTE]
 > Particularly useful when crawling sites with occasional huge pages (e.g. a forum where most threads are small but a few are 500MB media galleries) — it caps the outliers without throttling the whole crawl.
