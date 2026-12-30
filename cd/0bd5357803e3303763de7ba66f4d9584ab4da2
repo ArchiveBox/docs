@@ -1,0 +1,29 @@
+Rules-Engine.md
+  s_688cf6ba517bc2::t_f828ec74286318 3,7,16-18,25-26,28-31,33-34,38-40,42,44-45,53,90,93,99-100,107
+  s_688cf6ba517bc2::t_edb9550a42f6db 9-11,15,19,27,32,36,41,43,89,109
+  s_06443f41d0b963::t_0abf05441ac91a 35,37
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "cd0bd5357803e3303763de7ba66f4d9584ab4da2",
+  "prompts": {},
+  "sessions": {
+    "s_06443f41d0b963": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2c63b-b898-7de0-bf45-189a5b3b13fc",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Nick Sweeting <git@sweeting.me>"
+    },
+    "s_688cf6ba517bc2": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2c712-e897-7ea0-a67c-6cf96734dced",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Nick Sweeting <git@sweeting.me>"
+    }
+  }
+}
