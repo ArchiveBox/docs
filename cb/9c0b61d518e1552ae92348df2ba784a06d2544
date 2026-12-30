@@ -1,0 +1,19 @@
+Production-Setup.md
+  s_eeff9a43a5d551::t_05502bd40458c4 3,7,10-11,14,17-25,30,33-34,38,41,69,84-85,492-545
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "cb9c0b61d518e1552ae92348df2ba784a06d2544",
+  "prompts": {},
+  "sessions": {
+    "s_eeff9a43a5d551": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2b9b3-db92-77c2-951e-24d23c5317cb",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Nick Sweeting <git@sweeting.me>"
+    }
+  }
+}
