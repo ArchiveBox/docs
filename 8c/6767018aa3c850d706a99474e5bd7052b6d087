@@ -1,0 +1,20 @@
+Web-Archiving-Community.md
+  s_f82a1de83b7428::t_eccc51b0bb6845 15,396-397,402,408,462-466
+  s_f82a1de83b7428::t_3a1253b4cf0a0e 467,494,509,516,535,554,563
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8c6767018aa3c850d706a99474e5bd7052b6d087",
+  "prompts": {},
+  "sessions": {
+    "s_f82a1de83b7428": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2d523-fabf-72d0-9fa7-17c0c24d0ba6",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Nick Sweeting <git@sweeting.me>"
+    }
+  }
+}
